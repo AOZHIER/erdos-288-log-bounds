@@ -1,0 +1,44 @@
+TIME=2026-12-18T12:37:58.6699228+08:00
+CMD=lake build Erdos288.R1Core Erdos288.R1AnalyticCore
+EXIT=0
+DURATION=21.8899946s
+⚠ [18250/18293] Replayed Erdos288.Basic
+warning: Erdos288\Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18251/18293] Ran Erdos288.Basic:irArts
+warning: Erdos288\Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18254/18293] Replayed Erdos288.ShortInterval
+warning: Erdos288/ShortInterval.lean:26:5: Variable name `hq` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hq
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos288/ShortInterval.lean:52:5: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos288/ShortInterval.lean:127:5: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos288/ShortInterval.lean:127:18: Variable name `hmn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hmn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18290/18293] Replayed Erdos288.R1AnalyticCore
+warning: Erdos288\R1AnalyticCore.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18291/18293] Ran Erdos288.R1AnalyticCore:irArts
+warning: Erdos288\R1AnalyticCore.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18292/18293] Built Erdos288.R1Core (16s)
+warning: Erdos288\R1Core.lean: imports `Mathlib.LinearAlgebra.Vandermonde` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos288\R1Core.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18293/18293] Ran Erdos288.R1Core:irArts
+warning: Erdos288\R1Core.lean: imports `Mathlib.LinearAlgebra.Vandermonde` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos288\R1Core.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (18293 jobs).

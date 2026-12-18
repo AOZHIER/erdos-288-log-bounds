@@ -1,0 +1,20 @@
+# Lean 4 / Lake build artifacts
+lean/.lake/
+*.olean
+*.ilean
+*.trace
+*.hash
+*.c.o
+*.c
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# Archives & OS files
+*.zip
+*.tar.gz
+.DS_Store
+Thumbs.db

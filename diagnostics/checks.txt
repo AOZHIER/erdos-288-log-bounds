@@ -1,0 +1,8 @@
+S shift through 16, U shift through 15, F identity through 16 (four parameters): OK
+chosen c(w) coefficients (1, 0, 0) order 5: -512000000000000000000/6461081889226673298932241
+chosen c(w) coefficients (3, -4, 6) order 5: -30208000000000000000000/19383245667680019896796723
+chosen c(w) coefficients (3, -2, 5) order 5: -30208000000000000000000/19383245667680019896796723
+D 1 rank through 9 = 10
+D 2 rank through 14 = 15
+Divisibility grids and four signed cases: OK
+50 remainder ratios: numerical spot checks only, not certified intervals

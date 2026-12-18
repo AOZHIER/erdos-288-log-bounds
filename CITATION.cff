@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "Logarithmic Counts and Scale Separation for Harmonic Intervals (Erdős Problem #288)"
+message: "If you cite this preprint or Lean 4 formalization, please use the metadata below."
+type: software
+authors:
+  - family-names: Ao
+    given-names: Yuan
+version: 0.1.0-preprint
+date-released: 2026-12-18
+license: MIT
+keywords:
+  - Erdos problem 288
+  - Erdos-Graham problem
+  - harmonic numbers
+  - unit fractions
+  - Bombieri-Pila determinant method
+  - Lean 4
+abstract: >-
+  Asymptotic logarithmic counting bounds and two-signed scale separation for
+  integer sums of two harmonic intervals (Erdős–Graham Problem #288), together
+  with an effective-constants companion note and a zero-sorry Lean 4
+  verification of 32 core arithmetic, combinatorial, and analytic lemmas.
