@@ -7,6 +7,7 @@ authors:
     given-names: Yuan
 version: 0.1.0-preprint
 date-released: 2026-12-18
+doi: 10.5281/zenodo.25368936
 license: MIT
 keywords:
   - Erdos problem 288

@@ -192,3 +192,7 @@ Two mathematical distinctions should be kept clear:
 
 - **Theoretical vs. numerical size.** Because the induction in §1.2 executes $1001$ steps and increases the degree multiplier $q\mapsto 202q+80$ at each step, the resulting explicit integers $A$ and $C$ are effectively computable (iterated-exponential in size) but far too large to narrow finite computational searches.
 - **Effective counting bounds vs. effective finiteness.** Effective constants yield computable upper bounds such as $A(X)\le C_1\log X+C_1'$ for all $X\ge 2$, quantifying the density of solutions as $O(\log X/X)$. Because $\log X\to\infty$, this still does not prove finiteness or yield an effective bound on the largest solution; finiteness of Erdős–Graham Problem #288 (including the singleton variant) remains open.
+
+---
+
+**Acknowledgments.** AI systems—specifically **Gemini 4 Neon** (Antigravity), **GPT-6.3 Astra** (Codex), and **DeepSeek V4.1 Flash (1214)** (`dsh`)—assisted with drafting, verification, and Lean 4 formalization of the auxiliary lemmas cited above.

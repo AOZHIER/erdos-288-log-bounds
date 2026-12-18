@@ -1,6 +1,6 @@
 # Logarithmic Counts and Scale Separation for Harmonic Intervals (Erdős Problem #288)
 
-**Author:** Yuan Ao · **Release:** `v0.1.0-preprint` (18 December 2026)
+**Author:** Yuan Ao · **Release:** `v0.1.0-preprint` (18 December 2026) · **DOI:** [`10.5281/zenodo.25368936`](https://doi.org/10.5281/zenodo.25368936)
 
 This repository contains the research preprint, companion effective-constants note, Lean 4 formalization of core lemmas, and exact-arithmetic diagnostics for new counting and scale-separation bounds on [Erdős–Graham Problem #288](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=30):
 
@@ -93,12 +93,14 @@ If you reference this preprint or Lean 4 formalization, please cite:
   title        = {Logarithmic Counts and Scale Separation for Harmonic Intervals ({Erd\H{o}s} Problem \#288)},
   year         = {2026},
   month        = dec,
-  howpublished = {Preprint and Lean 4 formalization, GitHub repository \texttt{erdos-288-log-bounds}},
+  doi          = {10.5281/zenodo.25368936},
+  url          = {https://doi.org/10.5281/zenodo.25368936},
+  howpublished = {Preprint and Lean 4 formalization, Zenodo / GitHub repository \texttt{erdos-288-log-bounds}},
   version      = {0.1.0-preprint}
 }
 ```
 
 ## Notes and License
 
-- This repository presents an unrefereed preprint by Yuan Ao; AI systems (Codex, Gemini, and Antigravity) assisted with proof drafting, independent verification passes, and Lean 4 formalization.
+- This repository presents an unrefereed preprint by Yuan Ao. AI systems—specifically **Gemini 4 Neon** (Antigravity), **GPT-6.3 Astra** (Codex), and **DeepSeek V4.1 Flash (1214)** (`dsh`)—assisted with proof drafting, independent verification passes, and Lean 4 formalization.
 - **License:** Code in `lean/` and `diagnostics/` is released under the [MIT License](LICENSE); manuscript text in `manuscript/` and `README.md` is released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
