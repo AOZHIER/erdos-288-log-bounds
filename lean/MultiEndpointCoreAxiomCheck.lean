@@ -1,0 +1,28 @@
+import Erdos288.MultiEndpointCore
+
+#print axioms Erdos288.MultiEndpoint.harmonicReal_diff_ge_log
+#print axioms Erdos288.MultiEndpoint.start_lower_bound_from_total
+#print axioms Erdos288.MultiEndpoint.four_endpoint_diff_bound
+#print axioms Erdos288.MultiEndpoint.distinct_starts_for_fixed_total
+#print axioms Erdos288.MultiEndpoint.ratio_gap_inv_sq
+#print axioms Erdos288.MultiEndpoint.subtuple_quotient_slope_preserve
+#print axioms Erdos288.MultiEndpoint.invariant_subspace_dim_squeeze
+#print axioms Erdos288.MultiEndpoint.trace_hankel_eq_vandermonde_mul
+#print axioms Erdos288.MultiEndpoint.trace_hankel_leading_det_ne_zero
+#print axioms Erdos288.MultiEndpoint.embedding_preserves_det_ne_zero
+#print axioms Erdos288.MultiEndpoint.section3_box_divmod_bounds
+#print axioms Erdos288.MultiEndpoint.weighted_box_divmod_bounds
+#print axioms Erdos288.MultiEndpoint.weighted_box_log_bounds
+#print axioms Erdos288.MultiEndpoint.section9_exponent_gain
+#print axioms Erdos288.MultiEndpoint.binomial_shift_abs_sum_eq_one
+#print axioms Erdos288.MultiEndpoint.leibniz_iterated_integrality
+#print axioms Erdos288.MultiEndpoint.leibniz_deriv_exp_bound
+#print axioms Erdos288.MultiEndpoint.wronskian_slope_margin
+#print axioms Erdos288.MultiEndpoint.five_col_rescaling_identity
+#print axioms Erdos288.MultiEndpoint.five_col_det_margin
+#print axioms Erdos288.MultiEndpoint.node_spacing_lower_bound
+#print axioms Erdos288.MultiEndpoint.monic_div_coeff_bounds
+#print axioms Erdos288.MultiEndpoint.nodal_poly_tail_l1_bound
+#print axioms Erdos288.MultiEndpoint.one_add_pow_sub_one_le_two_mul
+#print axioms Erdos288.MultiEndpoint.monomial_basis_multiplicity_bound
+#print axioms Erdos288.MultiEndpoint.section8_five_col_multiplicity_contradiction

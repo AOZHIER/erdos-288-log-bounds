@@ -1,0 +1,30 @@
+import Erdos288.SingletonLinearFormCore
+
+#print axioms Erdos288.SingletonForm.lcm_mul_harmonicRat_isInt
+#print axioms Erdos288.SingletonForm.linear_form_contradiction_small_x
+#print axioms Erdos288.SingletonForm.harmonicReal_diff_le_log
+#print axioms Erdos288.SingletonForm.large_x_distance_bound
+#print axioms Erdos288.SingletonForm.floor_div_lt_of_small_x
+#print axioms Erdos288.SingletonForm.singleton_reduced_denom_eq_c
+#print axioms Erdos288.SingletonForm.prime_mul_harmonicRat_split
+#print axioms Erdos288.SingletonForm.corollaryB_large_x_impossible
+#print axioms Erdos288.SingletonForm.zChoose_pascal
+#print axioms Erdos288.SingletonForm.zChoose_vandermonde
+#print axioms Erdos288.SingletonForm.zChoose_mul_factorial
+#print axioms Erdos288.SingletonForm.residueCoeff_middle_zero
+#print axioms Erdos288.SingletonForm.vandermonde_harmonic_clearing
+#print axioms Erdos288.SingletonForm.section3_zone_I1
+#print axioms Erdos288.SingletonForm.section3_zone_I2
+#print axioms Erdos288.SingletonForm.section3_zone_II_III
+#print axioms Erdos288.SingletonForm.section3_zone_IV
+#print axioms Erdos288.SingletonForm.zChoose_lucas_modP
+#print axioms Erdos288.SingletonForm.first_order_lucas_lift
+#print axioms Erdos288.SingletonForm.finite_diff_poly_eq_zero
+#print axioms Erdos288.SingletonForm.block_partition_vanishing
+#print axioms Erdos288.SingletonForm.section5_binom_factorial_identity
+#print axioms Erdos288.SingletonForm.section5_upper_binom_modP
+#print axioms Erdos288.SingletonForm.section6_harmonic_shift_pDiv
+#print axioms Erdos288.SingletonForm.section6_pairing_cancel
+#print axioms Erdos288.SingletonForm.section7_derivative_poly_identity
+#print axioms Erdos288.SingletonForm.section7_F_deriv_bound
+#print axioms Erdos288.SingletonForm.section8_contour_pointwise_bound

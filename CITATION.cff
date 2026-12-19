@@ -1,12 +1,14 @@
 cff-version: 1.2.0
-title: "Logarithmic Counts and Scale Separation for Harmonic Intervals (Erdős Problem #288)"
-message: "If you cite this preprint or Lean 4 formalization, please use the metadata below."
+title: "Harmonic Intervals, Singleton Finiteness, and Multi-Endpoint Counts (Erdős Problem #288)"
+message: "If you cite these preprints or Lean 4 formalizations, please use the metadata below."
 type: software
 authors:
-  - family-names: Ao
-    given-names: Yuan
-version: 0.1.0-preprint
-date-released: 2026-12-18
+  - family-names: Yuan
+    given-names: Ao
+  - family-names: Gao
+    given-names: Qikai
+version: 0.2.0-preprint
+date-released: 2026-12-19
 doi: 10.5281/zenodo.25368936
 license: MIT
 keywords:
@@ -14,10 +16,24 @@ keywords:
   - Erdos-Graham problem
   - harmonic numbers
   - unit fractions
+  - singleton finiteness
+  - linear forms in harmonic numbers
   - Bombieri-Pila determinant method
+  - p-adic multiplicity bound
+  - anti-concentration
   - Lean 4
 abstract: >-
-  Asymptotic logarithmic counting bounds and two-signed scale separation for
-  integer sums of two harmonic intervals (Erdős–Graham Problem #288), together
-  with an effective-constants companion note and a zero-sorry Lean 4
-  verification of 32 core arithmetic, combinatorial, and analytic lemmas.
+  Joint research by Ao Yuan (First Author) and Qikai Gao (Second Author) on
+  Erdős–Graham Problem #288. Release v0.2.0-preprint extends v0.1.0-preprint
+  (two-signed scale separation, logarithmic counting bounds, and effective
+  constants) with: (1) a rational-function linear-form proof of uniform
+  exponential separation ||H_b - H_x|| > exp(-0.99 b) and unconditional
+  finiteness of all h = 1 singleton solutions H_b - H_x + 1/c in Z; (2)
+  multi-endpoint separation and sub-polylogarithmic (log X)^o(1) counts for
+  large totals; (3) an elementary p-adic proof and end-to-end Lean 4
+  formalization of the quadratic vanishing-order bound J_0(d) < 2 d^2
+  (eliminating Gabrielov's Pfaffian black box); (4) the 1/16 to 1/44
+  proportional-length classification chain; and (5) 134 zero-sorry Lean 4.36.0
+  core theorems audited against standard axioms only. Statistical,
+  anti-concentration, and denominator-density components, together with the
+  v11, SE-line, and EX-A1/EX-A2 inspirations, are credited to Qikai Gao.

@@ -1,0 +1,167 @@
+2026-12-19T12:56:06.4401949+08:00
+lake env lean R1CoreAxiomCheck.lean
+'Erdos288.Review.S_common_den_both_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Review.S1_choose_dvd_lcm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Review.S1_lcm_dvd_lcm_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Review.S1_full_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Review.S_signed_prime_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Review.S_moment_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Review.S_moment_pigeonhole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Review.interval_harmonic_int_iff_singleton_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Review.C4_left_pair_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Review.C4_duplicates_le_choose_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Review.C5_D_dvd_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Review.C5_M_dvd_D_choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Review.C5_subtraction_integrality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Review.C5_half_band_prime_prod_dvd_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Review.C5_elementary_den_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Review.C5_uniform_log_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Review.C5_floor_step_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Review.C6_singleton_m_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Review.C6_singleton_le_b_start_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Review.C6_singleton_le_b_prime_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Review.C6_overlap_start_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Review.C6_overlap_odd_prime_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Review.J_pole_factorial_bound_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Review.J_pole_factorial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Review.J_sorted_grid_lagrange_denom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Review.J_factorial_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Review.J_wronskian_derivation_rule' depends on axioms: [propext, Quot.sound]
+'Erdos288.Review.J_effective_gap_ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Review.C2_column_s_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Review.C2_error_column_min_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Review.C2_determinant_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Review.C2_interp_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT=0
+SECONDS=12.9654
+
+2026-12-19T12:56:19.4121799+08:00
+lake env lean V84CoreAxiomCheck.lean
+'Erdos288.V84.known_sol_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.V84.known_sol_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.V84.known_sol_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.V84.h2_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.V84.h2_parabola_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.V84.h3_cubic_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.V84.blockPoly_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.V84.blockPoly_deriv_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.V84.b_pow2_nesting_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.V84.p2_crt_shift_collision_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.V84.p_integral_reciprocal_diff_dvd_p2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.V84.ap_p2_crt_shift_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.V84.cauchy_schwarz_shift_collision_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.V84.cauchy_schwarz_shift_collision_bound_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.V84.cauchy_schwarz_shift_collision_card_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT=0
+SECONDS=8.4748
+
+2026-12-19T12:56:27.8875717+08:00
+lake env lean DividedDiffCertAxiomCheck.lean
+'Erdos288.DividedDiff.kp_strict_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.DividedDiff.strictAnti_min_ge_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.DividedDiff.d_ge_prime_count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.DividedDiff.pair_c_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.DividedDiff.partial_fraction_prod_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.DividedDiff.divided_diff_const_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.DividedDiff.divided_diff_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.DividedDiff.divided_diff_inv_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.DividedDiff.lagrange_sign_alternation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.DividedDiff.cluster_weight_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.DividedDiff.cluster_sum_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.DividedDiff.cluster_sum_inv_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.DividedDiff.cluster_threshold_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.DividedDiff.cluster_c_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.DividedDiff.k3_odd_gcd_ge_two' depends on axioms: [propext, Quot.sound]
+'Erdos288.DividedDiff.k3_lcm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.DividedDiff.k3_even_weight_sum_bound' depends on axioms: [propext, Quot.sound]
+EXIT=0
+SECONDS=8.5295
+
+2026-12-19T12:56:36.4175912+08:00
+lake env lean MultiplicityPadicAxiomCheck.lean
+'Erdos288.Multiplicity.modP_det_eq_det_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Multiplicity.inv_factorial_hasValGeNeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Multiplicity.bHalfSeq_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Multiplicity.bHalfSeq_hasValGeNeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Multiplicity.bHalfSeq_e_add_inv_fact_isPInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Multiplicity.hSeq_hasValGeNeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Multiplicity.modP_p_mul_hSeq_e' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Multiplicity.psExp_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Multiplicity.phi_hasSeriesBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Multiplicity.modP_p_mul_phi_e' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Multiplicity.modP_pow_ke_phi_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Multiplicity.multiplicityMatrix_isPInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Multiplicity.multiplicityMatrix_modP_triangular_and_diag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos288.Multiplicity.multiplicityMatrix_det_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Multiplicity.multiplicity_bound_of_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.Multiplicity.quadratic_multiplicity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT=0
+SECONDS=8.6518
+
+2026-12-19T12:56:45.0700760+08:00
+lake env lean MultiEndpointCoreAxiomCheck.lean
+'Erdos288.MultiEndpoint.harmonicReal_diff_ge_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.MultiEndpoint.start_lower_bound_from_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.MultiEndpoint.four_endpoint_diff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.MultiEndpoint.distinct_starts_for_fixed_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.MultiEndpoint.ratio_gap_inv_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.MultiEndpoint.subtuple_quotient_slope_preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.MultiEndpoint.invariant_subspace_dim_squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.MultiEndpoint.trace_hankel_eq_vandermonde_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.MultiEndpoint.trace_hankel_leading_det_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.MultiEndpoint.embedding_preserves_det_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.MultiEndpoint.section3_box_divmod_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.MultiEndpoint.weighted_box_divmod_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.MultiEndpoint.weighted_box_log_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.MultiEndpoint.section9_exponent_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.MultiEndpoint.binomial_shift_abs_sum_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.MultiEndpoint.leibniz_iterated_integrality' depends on axioms: [propext, Quot.sound]
+'Erdos288.MultiEndpoint.leibniz_deriv_exp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.MultiEndpoint.wronskian_slope_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.MultiEndpoint.five_col_rescaling_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.MultiEndpoint.five_col_det_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.MultiEndpoint.node_spacing_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.MultiEndpoint.monic_div_coeff_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.MultiEndpoint.nodal_poly_tail_l1_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.MultiEndpoint.one_add_pow_sub_one_le_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.MultiEndpoint.monomial_basis_multiplicity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.MultiEndpoint.section8_five_col_multiplicity_contradiction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT=0
+SECONDS=8.6663
+
+2026-12-19T12:56:53.7368472+08:00
+lake env lean SingletonLinearFormCoreAxiomCheck.lean
+'Erdos288.SingletonForm.lcm_mul_harmonicRat_isInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.SingletonForm.linear_form_contradiction_small_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.SingletonForm.harmonicReal_diff_le_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.SingletonForm.large_x_distance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.SingletonForm.floor_div_lt_of_small_x' depends on axioms: [propext, Quot.sound]
+'Erdos288.SingletonForm.singleton_reduced_denom_eq_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.SingletonForm.prime_mul_harmonicRat_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.SingletonForm.corollaryB_large_x_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.SingletonForm.zChoose_pascal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.SingletonForm.zChoose_vandermonde' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.SingletonForm.zChoose_mul_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.SingletonForm.residueCoeff_middle_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.SingletonForm.vandermonde_harmonic_clearing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.SingletonForm.section3_zone_I1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.SingletonForm.section3_zone_I2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.SingletonForm.section3_zone_II_III' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.SingletonForm.section3_zone_IV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.SingletonForm.zChoose_lucas_modP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.SingletonForm.first_order_lucas_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.SingletonForm.finite_diff_poly_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.SingletonForm.block_partition_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.SingletonForm.section5_binom_factorial_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.SingletonForm.section5_upper_binom_modP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.SingletonForm.section6_harmonic_shift_pDiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.SingletonForm.section6_pairing_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.SingletonForm.section7_derivative_poly_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.SingletonForm.section7_F_deriv_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.SingletonForm.section8_contour_pointwise_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT=0
+SECONDS=8.5325

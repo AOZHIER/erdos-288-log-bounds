@@ -1,6 +1,6 @@
 # Effective Constants for Harmonic Interval Counts
 
-**Yuan Ao** · Companion Note to [preprint.md](preprint.md) · 18 December 2026
+**Ao Yuan (袁奥, First Author) and Qikai Gao (高祺凯, Second Author)** · Companion Note to [preprint.md](preprint.md) · 18 December 2026 *(updated 19 December 2026 for joint authorship; see [SOURCES.md](../SOURCES.md))*
 
 ## Overview
 
