@@ -1,0 +1,41 @@
+lean -j 3 -o .lake/b/Erdos288/Cancellation.olean Erdos288/Cancellation.lean
+TIME=12/22/2026 22:53:26 EXIT=0 SEC=13.7683922
+
+lean -j 3 -o .lake/b/Erdos288/Selected.olean Erdos288/Selected.lean
+TIME=12/22/2026 22:40:05 EXIT=0 SEC=22.2079593
+
+lean -j 3 -o .lake/b/Erdos288/Digits.olean Erdos288/Digits.lean
+TIME=12/22/2026 22:42:54 EXIT=0 SEC=9.3738151
+
+lean -j 3 -o .lake/b/Erdos288/Blocks.olean Erdos288/Blocks.lean
+TIME=12/22/2026 22:44:19 EXIT=0 SEC=9.6138914
+
+lean -j 3 -o .lake/b/Erdos288/Clearing.olean Erdos288/Clearing.lean
+TIME=12/22/2026 22:46:23 EXIT=0 SEC=9.3836504
+
+lean -j 3 -o .lake/b/Erdos288/LocalProof.olean Erdos288/LocalProof.lean
+TIME=12/22/2026 22:47:43 EXIT=0 SEC=9.6431425
+
+lean -j 3 -o .lake/b/Erdos288/PositiveQ.olean Erdos288/PositiveQ.lean
+TIME=12/22/2026 22:50:22 EXIT=0 SEC=14.5392419
+
+lean -j 3 -o .lake/b/Erdos288/BinomialBounds.olean Erdos288/BinomialBounds.lean
+TIME=12/22/2026 22:51:59 EXIT=0 SEC=14.6091749
+
+lean -j 3 -o .lake/b/Erdos288/Constants.olean Erdos288/Constants.lean
+TIME=12/22/2026 22:52:20 EXIT=0 SEC=13.4168723
+
+lean -j 3 -o .lake/b/Erdos288/QBound.olean Erdos288/QBound.lean
+TIME=12/22/2026 22:52:47 EXIT=0 SEC=14.6139036
+
+lean -j 3 -o .lake/b/Erdos288/Series.olean Erdos288/Series.lean
+TIME=12/22/2026 22:55:29 EXIT=0 SEC=14.4545403
+
+lean -j 3 -o .lake/b/Erdos288/Peak.olean Erdos288/Peak.lean
+TIME=12/22/2026 22:56:49 EXIT=0 SEC=16.7690225
+
+lean -j 3 -o .lake/b/Erdos288/Size.olean Erdos288/Size.lean
+TIME=12/22/2026 22:57:35 EXIT=0 SEC=20.647356
+
+lean -j 3 -o .lake/b/Erdos288/Statement.olean Erdos288/Statement.lean
+TIME=12/22/2026 22:58:24 EXIT=0 SEC=14.2340771

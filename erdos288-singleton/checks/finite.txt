@@ -1,0 +1,7 @@
+Exact log enclosures, 160 prime subintervals and final strict margins OK
+140 affine vertices for all seven residue classes OK
+50 direct rational functions, partial fractions, positive Q, mass ratios and clearing OK
+3204 first-order lifts, including negative upper entries OK
+2934 local checks, by type I,II,III,IV = [2047, 435, 205, 247], all residues OK
+SymPy rational identities, endpoint derivatives and degree cancellations OK
+PASS: finite checks only, not a formal verification of the theorem

@@ -1,0 +1,27 @@
+lake --no-cache --wfail build
+START=12/22/2026 22:59:41 ELAPSED=362.3251087 EXIT=0
+✔ [2/44] Built Erdos288.SingletonLinearFormCore (25s)
+✔ [4/44] Built Erdos288.Finiteness (15s)
+✔ [6/44] Built Erdos288.PrimeBounds (14s)
+✔ [8/44] Built Erdos288.Bands (21s)
+✔ [10/44] Built Erdos288.Assembly (14s)
+✔ [12/44] Built Erdos288.Cancellation (21s)
+✔ [13/44] Built Erdos288.Local (21s)
+✔ [14/44] Built Erdos288.PositiveQ (17s)
+✔ [18/44] Built Erdos288.BinomialBounds (19s)
+✔ [19/44] Built Erdos288.Digits (68s)
+✔ [21/44] Built Erdos288.Series (68s)
+✔ [24/44] Built Erdos288.Constants (28s)
+✔ [26/44] Built Erdos288.Selected (39s)
+✔ [28/44] Built Erdos288.Peak (23s)
+✔ [29/44] Built Erdos288.QBound (20s)
+✔ [32/44] Built Erdos288.Blocks (18s)
+✔ [34/44] Built Erdos288.Clearing (17s)
+✔ [36/44] Built Erdos288.LocalProof (16s)
+✔ [38/44] Built Erdos288.Size (23s)
+✔ [40/44] Built Erdos288.Statement (16s)
+✔ [42/44] Built Erdos288 (16s)
+Build completed successfully (44 jobs).
+lake env lean -E warning Audit.lean
+START=12/22/2026 23:05:43 ELAPSED=16.6797362 EXIT=0
+See axioms.txt for the complete transcript.

@@ -1,5 +1,12 @@
 # Harmonic Intervals, Singleton Finiteness, and Multi-Endpoint Counts (Erdős Problem #288)
 
+## Full Lean proof of singleton finiteness (P1 v3)
+
+There are only finitely many triples of natural numbers with $0 \le x < b$, $c \ge 1$ and $H_b-H_x+1/c \in \mathbb Z$. This includes $c \le b$. The proof also establishes exponential separation. The general two-interval problem remains open.
+
+See the [standalone Lean project](erdos288-singleton/README.md), [theorem statements](erdos288-singleton/Erdos288/Statement.lean) and [axiom audit](erdos288-singleton/checks/axioms.txt). Run the replay commands from `erdos288-singleton/`. The release details, DOI and verification levels below describe the earlier preprint.
+
+
 **Authors:** **Ao Yuan (袁奥, First Author)** and **Qikai Gao (高祺凯, Second Author)** · **Release:** `v0.2.0-preprint` (19 December 2026; supersedes `v0.1.0-preprint`) · **DOI:** [`10.5281/zenodo.25368936`](https://doi.org/10.5281/zenodo.25368936)
 
 > **Joint Research & Attribution Statement (共同研究成果)**  
