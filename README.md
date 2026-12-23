@@ -4,6 +4,8 @@
 
 There are only finitely many triples of natural numbers with $0 \le x < b$, $c \ge 1$ and $H_b-H_x+1/c \in \mathbb Z$. This includes $c \le b$. The proof also establishes exponential separation. The general two-interval problem remains open.
 
+[中文数学证明 · PDF](singleton-interval/Singleton.pdf) · [Closed-interval theorem in Lean](singleton-interval/SingletonInterval.lean) · [Verification and replay](singleton-interval/README.md)
+
 See the [standalone Lean project](erdos288-singleton/README.md), [theorem statements](erdos288-singleton/Erdos288/Statement.lean) and [axiom audit](erdos288-singleton/checks/axioms.txt). Run the replay commands from `erdos288-singleton/`. The release details, DOI and verification levels below describe the earlier preprint.
 
 

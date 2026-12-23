@@ -1,0 +1,5 @@
+*.pdf binary
+*.lean -text whitespace=cr-at-eol
+*.txt -text whitespace=cr-at-eol
+*.typ text eol=lf
+*.md text eol=lf

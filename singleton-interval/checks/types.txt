@@ -1,0 +1,13 @@
+Erdos288.SingletonForm.singleton_finite_harmonic :
+  {t | t.1 < t.2.1 ∧ 1 ≤ t.2.2 ∧ ∃ m, harmonic t.2.1 - harmonic t.1 + 1 / ↑t.2.2 = ↑m}.Finite
+Erdos288.SingletonForm.separation_harmonic :
+  ∀ᶠ (b : ℕ) in atTop, ∀ x < b, ∀ (m : ℤ), Real.exp (-(99 / 100) * ↑b) < |↑(harmonic b) - ↑(harmonic x) - ↑m|
+'Erdos288.SingletonForm.singleton_finite_harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.SingletonForm.separation_harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Erdos288.SingletonForm.Solutions : Set (ℕ × ℕ × ℕ) :=
+{t |
+  t.1 < t.2.1 ∧
+    1 ≤ t.2.2 ∧
+      ∃ m, Erdos288.SingletonForm.harmonicRat t.2.1 - Erdos288.SingletonForm.harmonicRat t.1 + 1 / ↑t.2.2 = ↑m}
+def harmonic : ℕ → ℚ :=
+fun n => ∑ i ∈ Finset.range n, (↑(i + 1))⁻¹

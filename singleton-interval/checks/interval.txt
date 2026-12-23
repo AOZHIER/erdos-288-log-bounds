@@ -1,0 +1,8 @@
+'Erdos288.IntervalAudit.interval_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.IntervalAudit.encode_bij' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos288.erdos_288.variants.i2_card_eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Erdos288.erdos_288.variants.i2_card_eq_1 : {(I, n₂) |
+    I.1 ≤ I.2 ∧ ∃ n, ∑ n₁ ∈ (Set.Icc I.1 I.2).toFinset, (↑↑n₁)⁻¹ + (↑↑n₂)⁻¹ = ↑↑n}.Finite :=
+id
+  (Set.Finite.of_injOn (Set.BijOn.mapsTo encode_bij) (Set.BijOn.injOn encode_bij)
+    SingletonForm.singleton_finite_harmonic)

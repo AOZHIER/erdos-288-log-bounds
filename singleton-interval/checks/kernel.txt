@@ -1,0 +1,42 @@
+replaying Erdos288.Assembly
+lake env leanchecker -v Erdos288.Assembly EXIT=0 seconds=21.64
+replaying Erdos288.Bands
+lake env leanchecker -v Erdos288.Bands EXIT=0 seconds=17.30
+replaying Erdos288.BinomialBounds
+lake env leanchecker -v Erdos288.BinomialBounds EXIT=0 seconds=17.06
+replaying Erdos288.Blocks
+lake env leanchecker -v Erdos288.Blocks EXIT=0 seconds=17.19
+replaying Erdos288.Cancellation
+lake env leanchecker -v Erdos288.Cancellation EXIT=0 seconds=17.12
+replaying Erdos288.Clearing
+lake env leanchecker -v Erdos288.Clearing EXIT=0 seconds=17.03
+replaying Erdos288.Constants
+lake env leanchecker -v Erdos288.Constants EXIT=0 seconds=17.15
+replaying Erdos288.Digits
+lake env leanchecker -v Erdos288.Digits EXIT=0 seconds=16.98
+replaying Erdos288.Finiteness
+lake env leanchecker -v Erdos288.Finiteness EXIT=0 seconds=16.80
+replaying Erdos288.Local
+lake env leanchecker -v Erdos288.Local EXIT=0 seconds=16.89
+replaying Erdos288.LocalProof
+lake env leanchecker -v Erdos288.LocalProof EXIT=0 seconds=17.12
+replaying Erdos288.Peak
+lake env leanchecker -v Erdos288.Peak EXIT=0 seconds=17.30
+replaying Erdos288.PositiveQ
+lake env leanchecker -v Erdos288.PositiveQ EXIT=0 seconds=16.96
+replaying Erdos288.PrimeBounds
+lake env leanchecker -v Erdos288.PrimeBounds EXIT=0 seconds=18.00
+replaying Erdos288.QBound
+lake env leanchecker -v Erdos288.QBound EXIT=0 seconds=17.21
+replaying Erdos288.Selected
+lake env leanchecker -v Erdos288.Selected EXIT=0 seconds=17.59
+replaying Erdos288.Series
+lake env leanchecker -v Erdos288.Series EXIT=0 seconds=17.04
+replaying Erdos288.SingletonLinearFormCore
+lake env leanchecker -v Erdos288.SingletonLinearFormCore EXIT=0 seconds=18.24
+replaying Erdos288.Size
+lake env leanchecker -v Erdos288.Size EXIT=0 seconds=17.27
+replaying Erdos288.Statement
+lake env leanchecker -v Erdos288.Statement EXIT=0 seconds=121.56
+replaying SingletonInterval
+lake env leanchecker -v SingletonInterval EXIT=0 seconds=80.94
