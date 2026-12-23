@@ -7,9 +7,9 @@ authors:
     given-names: Ao
   - family-names: Gao
     given-names: Qikai
-version: 0.2.0-preprint
-date-released: 2026-12-19
-doi: 10.5281/zenodo.25368936
+version: 0.3.1
+date-released: 2026-12-23
+repository-code: "https://github.com/AOZHIER/erdos-288-log-bounds"
 license: MIT
 keywords:
   - Erdos problem 288
@@ -23,17 +23,10 @@ keywords:
   - anti-concentration
   - Lean 4
 abstract: >-
-  Joint research by Ao Yuan (First Author) and Qikai Gao (Second Author) on
-  Erdős–Graham Problem #288. Release v0.2.0-preprint extends v0.1.0-preprint
-  (two-signed scale separation, logarithmic counting bounds, and effective
-  constants) with: (1) a rational-function linear-form proof of uniform
-  exponential separation ||H_b - H_x|| > exp(-0.99 b) and unconditional
-  finiteness of all h = 1 singleton solutions H_b - H_x + 1/c in Z; (2)
-  multi-endpoint separation and sub-polylogarithmic (log X)^o(1) counts for
-  large totals; (3) an elementary p-adic proof and end-to-end Lean 4
-  formalization of the quadratic vanishing-order bound J_0(d) < 2 d^2
-  (eliminating Gabrielov's Pfaffian black box); (4) the 1/16 to 1/44
-  proportional-length classification chain; and (5) 134 zero-sorry Lean 4.36.0
-  core theorems audited against standard axioms only. Statistical,
-  anti-concentration, and denominator-density components, together with the
-  v11, SE-line, and EX-A1/EX-A2 inspirations, are credited to Qikai Gao.
+  Joint research by Ao Yuan and Qikai Gao on Erdos-Graham Problem 288.
+  Version 0.3.1 adds a Lean proof of the positive-integer closed-interval
+  singleton statement and a bijection with the harmonic-number solution
+  set of version 0.3.0. It includes the declaration-level axiom audit
+  and kernel replay logs. The second interval is a singleton and may
+  overlap the first. The general two-interval case is outside this result.
+  The formalization was prepared with AI assistance.

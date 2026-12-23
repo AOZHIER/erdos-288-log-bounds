@@ -4,12 +4,14 @@
 
 There are only finitely many triples of natural numbers with $0 \le x < b$, $c \ge 1$ and $H_b-H_x+1/c \in \mathbb Z$. This includes $c \le b$. The proof also establishes exponential separation. The general two-interval problem remains open.
 
-[中文数学证明 · PDF](singleton-interval/Singleton.pdf) · [Closed-interval theorem in Lean](singleton-interval/SingletonInterval.lean) · [Verification and replay](singleton-interval/README.md)
+[Closed-interval theorem in Lean](singleton-interval/SingletonInterval.lean) · [Verification and replay](singleton-interval/README.md)
+
+The [v0.3.0 Zenodo archive](https://doi.org/10.5281/zenodo.25532621) contains the original singleton proof. Version v0.3.1 adds the closed-interval statement, the solution-set bijection and the verification logs.
 
 See the [standalone Lean project](erdos288-singleton/README.md), [theorem statements](erdos288-singleton/Erdos288/Statement.lean) and [axiom audit](erdos288-singleton/checks/axioms.txt). Run the replay commands from `erdos288-singleton/`. The release details, DOI and verification levels below describe the earlier preprint.
 
 
-**Authors:** **Ao Yuan (袁奥, First Author)** and **Qikai Gao (高祺凯, Second Author)** · **Release:** `v0.2.0-preprint` (19 December 2026; supersedes `v0.1.0-preprint`) · **DOI:** [`10.5281/zenodo.25368936`](https://doi.org/10.5281/zenodo.25368936)
+**Authors:** **Ao Yuan (袁奥, First Author)** and **Qikai Gao (高祺凯, Second Author)** · **Release:** `v0.2.0-preprint` (19 December 2026; supersedes `v0.1.0-preprint`) · **DOI:** [`10.5281/zenodo.25405572`](https://doi.org/10.5281/zenodo.25405572)
 
 > **Joint Research & Attribution Statement (共同研究成果)**  
 > This entire repository represents joint research by **Ao Yuan (袁奥, First Author)** and **Qikai Gao (高祺凯, Second Author)** on [Erdős–Graham Problem #288, printed p. 34, item (a)](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=30).  
@@ -115,7 +117,7 @@ python -I -B diagnostics/verify_e288_interpolation.py
 
 ## Citation
 
-If you reference these preprints or Lean 4 formalizations, please cite:
+The citation below is for the v0.2.0 preprint. For the Lean supplement, see [all versions on Zenodo](https://doi.org/10.5281/zenodo.25368935).
 
 ```bibtex
 @misc{yuan_gao_2026_erdos288,
@@ -123,8 +125,8 @@ If you reference these preprints or Lean 4 formalizations, please cite:
   title        = {Harmonic Intervals, Singleton Finiteness, and Multi-Endpoint Counts ({Erd\H{o}s} Problem \#288)},
   year         = {2026},
   month        = dec,
-  doi          = {10.5281/zenodo.25368936},
-  url          = {https://doi.org/10.5281/zenodo.25368936},
+  doi          = {10.5281/zenodo.25405572},
+  url          = {https://doi.org/10.5281/zenodo.25405572},
   howpublished = {Preprints and Lean 4 formalization, Zenodo / GitHub repository \texttt{erdos-288-log-bounds}},
   version      = {0.2.0-preprint}
 }

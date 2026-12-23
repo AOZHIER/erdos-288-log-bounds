@@ -1,6 +1,6 @@
 # Erdős #288 · The singleton interval
 
-[中文数学证明（10 页）](Singleton.pdf) · [Typst source](Singleton.typ) · [Lean proof](SingletonInterval.lean) · [Printed theorem and axioms](checks/interval.txt)
+[Lean proof](SingletonInterval.lean) · [Printed theorem and axioms](checks/interval.txt)
 
 There are only finitely many triples of positive integers $(A,b,c)$ satisfying
 
@@ -18,7 +18,7 @@ The [Formal Conjectures statement](https://github.com/google-deepmind/formal-con
 - `encode_bij` proves a bijection of the solution sets via $((A,b),c)\mapsto(A-1,b,c)$. The inverse uses $A=x+1$. Positivity of the sum recovers the positive integer witness.
 - `Erdos288.erdos_288.variants.i2_card_eq_1` proves the singleton variant in the original notation.
 
-The Chinese exposition follows the work of Ao Yuan and Qikai Gao. It uses asymptotic estimates in section 8 and a 2-adic valuation argument in section 9. The formal check covers the Lean declarations. The exposition and formalization were prepared with AI assistance.
+The supplementary Lean proof was prepared with AI assistance. It leaves the original proof by Ao Yuan and Qikai Gao unchanged.
 
 ## Verification and replay
 
