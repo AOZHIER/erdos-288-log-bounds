@@ -1,12 +1,44 @@
 # Harmonic Intervals, Singleton Complete Classification, and Multi-Endpoint Counts (Erdős Problem #288)
 
-**Authors:** **Ao Yuan (袁奥, First Author)** and **Qikai Gao (高祺凯, Second Author)**  
-**Current Release:** `v0.4.0` (25 December 2026, `2026-12-25T03:29:14Z`) · **Version DOI:** [`10.5281/zenodo.25619559`](https://doi.org/10.5281/zenodo.25619559) · **Concept DOI (all versions):** [`10.5281/zenodo.25368935`](https://doi.org/10.5281/zenodo.25368935)  
-**Prior Zenodo Archives:** [`v0.3.1` (`10.5281/zenodo.25552148`)](https://doi.org/10.5281/zenodo.25552148) · [`v0.3.0` (`10.5281/zenodo.25532621`)](https://doi.org/10.5281/zenodo.25532621) · [`v0.2.0-preprint` (`10.5281/zenodo.25405572`)](https://doi.org/10.5281/zenodo.25405572) · [`v0.1.0-preprint` (`10.5281/zenodo.25368936`)](https://doi.org/10.5281/zenodo.25368936)
+**Authors (alphabetical by surname):** **Qikai Gao (高祺凯)** and **Ao Yuan (袁奥)**  
+**Affiliation:** China University of Mining and Technology, Tongshan District, Xuzhou, Jiangsu 221116, China (中国矿业大学，江苏省徐州市铜山区 221116，中国)  
+**Current Release:** `v0.5.0` (25 December 2026) · **Concept DOI (all versions):** [`10.5281/zenodo.25368935`](https://doi.org/10.5281/zenodo.25368935)  
+**Prior Zenodo Archives:** [`v0.4.0` (`10.5281/zenodo.25619559`)](https://doi.org/10.5281/zenodo.25619559) · [`v0.3.1` (`10.5281/zenodo.25552148`)](https://doi.org/10.5281/zenodo.25552148) · [`v0.3.0` (`10.5281/zenodo.25532621`)](https://doi.org/10.5281/zenodo.25532621) · [`v0.2.0-preprint` (`10.5281/zenodo.25405572`)](https://doi.org/10.5281/zenodo.25405572) · [`v0.1.0-preprint` (`10.5281/zenodo.25368936`)](https://doi.org/10.5281/zenodo.25368936)
 
 ---
 
-## New in `v0.4.0` (25 December 2026): Complete Classification of Singleton-Tail Solutions & Journal LaTeX Manuscript
+## New in `v0.5.0` (25 December 2026): Streamlined Proofs, $\kappa_* < 0.980$, Explicit Bound $b < 10{,}000{,}000$, and Bilingual Journal PDFs
+
+Building on `v0.4.0`, **`v0.5.0`** substantially simplifies every analytic and elementary step of the proof while simultaneously tightening all main quantitative bounds, and provides matching publication-ready English and Chinese LaTeX sources and vector PDFs:
+- English manuscript: [`manuscript/singleton-complete-classification.tex`](manuscript/singleton-complete-classification.tex) · [`manuscript/Erdos288_Singleton_Complete_EN.pdf`](manuscript/Erdos288_Singleton_Complete_EN.pdf)
+- Chinese manuscript: [`manuscript/singleton-complete-classification-zh.tex`](manuscript/singleton-complete-classification-zh.tex) · [`manuscript/Erdos288_Singleton_Complete_ZH.pdf`](manuscript/Erdos288_Singleton_Complete_ZH.pdf)
+- Zero-floating-point exact verifier: [`diagnostics/verify_e288_singleton_complete.py`](diagnostics/verify_e288_singleton_complete.py) (replay log [`logs/singleton_complete_verification_v0.5.0_20261225.log`](logs/singleton_complete_verification_v0.5.0_20261225.log), `PASS_TIER_3` in < 2 seconds)
+
+### Main Theorems in `v0.5.0`
+
+1. **Theorem 1.1 (Uniform Exponential Separation):** With $\alpha_* := 2 - t_* = (31 - \sqrt{541})/10$, $\lambda_Q = \log\frac{7^7(6-\alpha_*)^6}{3^3(1-\alpha_*)(7-\alpha_*)^7(3-\alpha_*)^3} = 6.53321530\dots$, and $\lambda_I = -0.32634677\dots$, we obtain
+   $$
+   \kappa_* := \frac{\lambda_Q - \lambda_I}{7} = 0.97993744\dots < 0.980.
+   $$
+   Asymptotically, $\|H_b - H_x\| > \exp(-\kappa b)$ for every $\kappa > \kappa_*$ uniformly in $0 \le x < b$. **Unconditionally and explicitly**, for every integer $b \ge 10{,}000{,}000$ and every $0 \le x < b$,
+   $$
+   \|H_b - H_x\| > \exp(-0.980\, b).
+   $$
+2. **Corollary 1.2 (Exponential Rational-Target Separation):** For $0 \le x \le 3\lfloor b/7\rfloor$, $|H_b - H_x - m/q| > \exp(-\kappa b)$ holds asymptotically up to $1 \le q \le \exp(0.01709\,b)$, and explicitly for all $b \ge 10{,}000{,}000$ and $1 \le q \le \exp(0.0014\, b)$ with $\kappa = 0.980$.
+3. **Theorem 1.3 (Effective Finiteness, Both Signs & Bounded Numerators):** Every integer triple $(x,b,c)$ ($0\le x < b$, $c\ge 1$) satisfying $H_b - H_x + 1/c \in \mathbb{Z}$, or ($H_b - H_x - 1/c \in \mathbb{Z}$ and $b - x \ge 2$), obeys the unconditional bound
+   $$
+   b < 10{,}000{,}000.
+   $$
+   (Extended to coprime $1 \le u \le b^{0.49}$ across all $0 \le x < b$, and up to $u \le \exp(0.020\,b)$ asymptotically / $u \le \exp(0.0058\,b)$ explicitly for $x \le 3\lfloor b/7\rfloor$.)
+4. **Theorem 1.4 (Complete Unconditional Classification over all $\mathbb{Z}_{\ge 1}$):** Combining $b < 10{,}000{,}000$ with exact enumeration for $1 \le b \le 500$ and a rigorous 64-bit integer-interval sorting sieve ($S = 2^{58}$) plus exact `Fraction` Euler–Maclaurin + $\operatorname{atanh}$ certification over $490 \le b \le 10{,}000{,}000$ (eliminating all $490$ survivors in 0.33s; closest pair $(85{,}947,\, 4{,}692{,}574)$ near $m=4$ with $\|H_b - H_x\| \ge 2.6456 \times 10^{-14}$):
+   - $H_b - H_x + 1/c \in \mathbb{Z}$ has **exactly six solutions**: overlapping $(0,1,1), (0,2,2), (1,2,2)$ and **unique three disjoint ($c>b$) solutions $(0,3,6), (1,3,6), (2,6,20)$**.
+   - $H_b - H_x - 1/c \in \mathbb{Z}$ ($b - x \ge 2$, excluding the trivial family $(b-1,b,b)$) has **exactly three solutions**: overlapping $(0,2,2)$ and **unique two disjoint ($c>b$) solutions $(0,4,12), (1,4,12)$**.
+
+**Six key proof simplifications in `v0.5.0`:** (1) exact positive Chu–Vandermonde identity $Q = \sum_{l=0}^a \binom{a}{l}\binom{b}{l}\binom{6a-l}{3a} > 0$ + 1-line binomial theorem bound (eliminating Stirling, integrals, convexity, and 14-pair case checks while lowering $\kappa_*$ below $0.980$); (2) telescoping majorant $\sum_{k=a+1}^\infty \frac{1}{(k+7a-1)(k+7a)} = \frac{1}{8a}$ + concavity of $F$ on $(1,2)$ for $I$ (eliminating the $k=100a$ tail split); (3) direct one-sided Büthe (2018, Thm. 2) bound $0 < x - \vartheta(x) \le 1.95\sqrt{x}$ + Dusart (2018, Thm. 4.2) + Rosser–Schoenfeld (1962, Thm. 9), lowering $b_0$ from $29{,}050{,}000$ to $10{,}000{,}000$; (4) direct application of Erdős–Niven (1946, Thm. 2) for $H_b - H_x \neq 1/c$ ($b-x\ge 2$); (5) analytic Büthe bound ($<10{,}300$) in the $K=80$ monotone-path denominator estimate; (6) direct application of the NIST Handbook (Olver et al., 2010, eq. (5.11.2) and §5.11(ii)) for the alternating Euler–Maclaurin bracket.
+
+---
+
+## Earlier Release `v0.4.0` (25 December 2026, DOI `10.5281/zenodo.25619559`, Archived)
 
 Building directly on our earlier singleton linear-form preprint (`v0.2.0-preprint`) and full Lean 4 formalization of ineffective finiteness (`v0.3.0`/`v0.3.1`), **`v0.4.0`** delivers a complete, journal-submission-ready LaTeX manuscript ([`manuscript/singleton-complete-classification.tex`](manuscript/singleton-complete-classification.tex)) together with a zero-floating-point exact verifier ([`diagnostics/verify_e288_singleton_complete.py`](diagnostics/verify_e288_singleton_complete.py), replay log [`logs/singleton_complete_verification_20261225.log`](logs/singleton_complete_verification_20261225.log), `PASS_TIER_3` in ~2.5s) and detailed Chinese audit report ([`manuscript/receipts/E288_Singleton_Complete_Classification_Audit_20261225_zh.md`](manuscript/receipts/E288_Singleton_Complete_Classification_Audit_20261225_zh.md)).
 
@@ -176,7 +208,9 @@ Use the `v0.4.0` version DOI [`10.5281/zenodo.25619559`](https://doi.org/10.5281
 }
 ```
 
-## Notes and License
+## Notes, Acknowledgements, and License
 
-- This repository presents unrefereed joint preprints and verification artifacts by **Ao Yuan (First Author)** and **Qikai Gao (Second Author)**. AI systems—including **Gemini** (Antigravity), **Codex** (GPT), and **DeepSeek**—assisted with mathematical exploration, proof drafting, independent red-team verification passes, exact verification scripting, and Lean 4 formalization. The authors retain full responsibility for verification and publication decisions.
+- This repository presents independent unrefereed joint research and verification artifacts by **Qikai Gao** and **Ao Yuan** (China University of Mining and Technology, listed alphabetically by surname according to mathematical convention). This work received no external funding.
+- We thank our mathematics instructor **Jun Liu** (刘军, China University of Mining and Technology) for guidance and support, and our class assistant **Fenghe Dong** (董丰赫, China University of Mining and Technology) for helpful suggestions on manuscript writing and exposition.
+- AI systems—specifically **GPT 6.3 Astra** and **Gemini Neon** (as well as earlier exploratory assistance noted in `v0.1.0`–`v0.4.0`)—assisted with mathematical exploration, independent proof checking, exact verification scripting, Lean 4 formalization, and manuscript editing. The authors independently verified all mathematical arguments, citations, and computational outputs and retain full responsibility for the work.
 - **License:** Code in `lean/`, `erdos288-singleton/`, `singleton-interval/`, and `diagnostics/` is released under the [MIT License](LICENSE); manuscript text in `manuscript/`, `README.md`, `SOURCES.md`, and `AUDIT.md` is released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

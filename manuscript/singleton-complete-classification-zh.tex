@@ -1,0 +1,1373 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper,UTF8]{ctexart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+
+\renewcommand{\proofname}{\textbf{证明}}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Zp}{\mathbb{Z}_{(p)}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\den}{\operatorname{den}}
+\newcommand{\num}{\operatorname{num}}
+\newcommand{\norm}[1]{\|#1\|}
+
+\numberwithin{equation}{section}
+
+\title{\textbf{区间调和数和的均匀指数分离与\\
+Erd\H{o}s--Graham 问题~\#288 单项尾情形的完全分类}}
+
+\author{高祺凯 \qquad 袁奥\\ 中国矿业大学，江苏省徐州市铜山区 221116，中国}
+
+\date{2026年12月25日}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+设 $H_0 = 0$，$H_n = \sum_{j=1}^n 1/j$ 为第 $n$ 个调和数，并记
+$\|y\| = \min_{m\in\mathbb{Z}} |y - m|$ 为实数 $y \in \mathbb{R}$ 到最近整数的距离。
+由 K\"ursch\'ak 定理可知，对所有满足 $0 \le x < b$ 且 $(x,b) \neq (0,1)$ 的整数均有
+$H_b - H_x \notin \mathbb{Z}$，但这仅给出平凡分母下界
+$\|H_b - H_x\| \ge \operatorname{lcm}(1,\dots,b)^{-1} = \exp(-(1+o(1))b)$。
+本文构造了一个中间极点全部为零的 Pad\'e 型有理函数，并建立了六条素数分数部分带
+（包含针对素数 $p < \lfloor b/7\rfloor$ 且分数部分 $\{\lfloor b/7\rfloor / p\} \in (2/7,1/3)$
+的逐项带，以及模 $p^2$ 的一阶 Lucas 提升），对两个端点均匀地改进了上述下界，证明对一切 $0 \le x < b$ 均有 $\|H_b - H_x\| > \exp(-\kappa b)$：渐近地对任意
+$\kappa > \kappa_* = 0.9799374\dots$ 成立，无条件显式地以 $\kappa = 0.980$ 对一切
+$b \ge 10{,}000{,}000$ 成立。当 $x \le 3\lfloor b/7\rfloor$ 时，同一线性型可将 $H_b - H_x$
+与分母呈指数增长的有理数 $m/q$ 分离。
+
+结合上述显式分离下界、单调路径分母下界、$x > 3\lfloor b/7\rfloor$ 时的 $2$-进障碍、
+Erd\H{o}s--Niven 关于不同区间调和数和的定理，以及覆盖 $b \le 10{,}000{,}000$ 的严格整数区间验证，
+本文无条件分类了整数方程 $H_b - H_x \pm 1/c \in \mathbb{Z}$（$0 \le x < b$，$c \ge 1$）的全部解。
+正号方程恰有六个解，其中 $(0,3,6)$、$(1,3,6)$、$(2,6,20)$ 为仅有的三个不交解（$c > b$）；
+负号方程在 $b - x \ge 2$ 时恰有三个解，其中 $(0,4,12)$ 与 $(1,4,12)$ 为仅有的两个不交解。
+一般双区间 Erd\H{o}s--Graham 问题仍开放。
+
+\medskip
+\noindent\textbf{关键词：}调和数；Erd\H{o}s--Graham 问题；Pad\'e 型线性型；广义 Lucas 同余式；丢番图逼近；埃及分数。
+
+\noindent\textbf{2020 数学主题分类：}主分类 11D68；次分类 11J82, 11A07, 11B65, 11Y50。
+\end{abstract}
+
+% =============================================================================
+\section{引言与主要结果}
+% =============================================================================
+
+设 $H_0 = 0$，$H_n = \sum_{j=1}^n 1/j$（$n \ge 1$）为调和数。Theisinger~\cite{Theisinger1915}
+证明了 $n > 1$ 时 $H_n \notin \Z$；K\"ursch\'ak~\cite{Kurschak1918} 将其推广至任意区间调和数和
+$H_b - H_x = \sum_{j=x+1}^b 1/j$（$0 \le x < b$，$(x,b) \neq (0,1)$）。Erd\H{o}s 与
+Niven~\cite{ErdosNiven1946} 证明了任意两个不同的非空区间不可能具有相等的调和数和。
+
+在文献~\cite[第~34~页]{ErdosGraham1980} 中，Erd\H{o}s 与 Graham 提出如下问题：满足
+\begin{equation}\label{eq:EG288}
+  \sum_{n\in I_1} \frac{1}{n} + \sum_{n\in I_2} \frac{1}{n} \in \Z
+\end{equation}
+的有限非空正整数区间对 $(I_1, I_2)$（$I_1, I_2 \subset \Z_{\ge 1}$）是否仅有有限个。该问题称为 Erd\H{o}s--Graham 问题~\#288。
+即使对于第二区间为单点集 $I_2 = \{c\}$ 的单项尾情形
+\begin{equation}\label{eq:singleton}
+  H_b - H_x + \frac{1}{c} \in \Z \qquad (0 \le x < b,\; c \ge 1),
+\end{equation}
+一般整数 $(x,b,c)$ 的完全分类长期未决；经典已知不交解仅有 $(0,3,6)$、$(1,3,6)$ 与 $(2,6,20)$
+（对应 $H_3 + 1/6 = 2$、$H_3 - H_1 + 1/6 = 1$、$H_6 - H_2 + 1/20 = 1$）。
+
+与之互补的问题是考察 $H_b - H_x$ 对整数的逼近程度。Lim 与
+Steinerberger~\cite{LimSteinerberger2025} 在上逼近方向解决了 Erd\H{o}s--Graham 问题~\#314，
+证明存在无穷多对 $(x_k, b_k)$ 满足 $\lim_{k\to\infty} x_k^2 |H_{b_k} - H_{x_k} - 1| = 0$。
+在相反方向，K\"ursch\'ak 定理仅蕴含分母下界
+\[
+  \norm{H_b - H_x} \ge \frac{1}{\lcm(1,\dots,b)} = \exp\bigl(-(1+o(1))b\bigr)
+  \qquad ((x,b) \neq (0,1)),
+\]
+其中 $\norm{y} = \min_{m\in\Z} |y - m|$。任意满足 $\kappa < 1$ 的均匀下界
+$\norm{H_b - H_x} > \exp(-\kappa b)$ 均可用于控制~\eqref{eq:singleton}：当
+$0 \le x \le 3\lfloor b/7\rfloor$ 时，$(b/K, b]$ 中的素数迫使 $H_b - H_x = m - 1/c$ 的既约分母 $c$
+满足 $\log c \ge (1 - 1/K - o(1))b$，一旦 $1 - 1/K > \kappa$，便与 $1/c > \exp(-\kappa b)$ 矛盾。
+
+为此，我们借鉴丢番图逼近中的分母削减方法~\cite{Hata1990, RhinViola2001, Sondow2003, Zudilin2004}，
+构造适用于一切 $b \bmod 7$ 剩余类及全部起点 $0 \le x < b$ 的 Pad\'e 型有理函数。
+定义 $f(t) = t\log t$（$t > 0$，规定 $f(0) = 0$），设
+$t_* = (\sqrt{541}-11)/10 \in (1.2259406, 1.2259407)$ 为方程 $-5t^2 - 11t + 21 = 0$ 的唯一正根，
+令 $\alpha_* := 2 - t_* = (31 - \sqrt{541})/10 \in (0.7740593, 0.7740594)$（方程
+$5\alpha^2 - 31\alpha + 21 = 0$ 在 $(0,1)$ 中的唯一根），并记
+\begin{align}
+  \lambda_I &:= f(7) + 2f(t_*) - f(t_*-1) - f(t_*+3) + f(t_*+4) - f(t_*+7), \label{eq:lamI}\\
+  \lambda_Q &:= \log\frac{7^7(6-\alpha_*)^6}{3^3(1-\alpha_*)(7-\alpha_*)^7(3-\alpha_*)^3}, \label{eq:lamQ}\\
+  \kappa_*  &:= \frac{\lambda_Q - \lambda_I}{7}. \label{eq:kappastar}
+\end{align}
+经精确有理区间算术可得 $\lambda_I \in (-0.3263468, -0.3263467)$、
+$\lambda_Q \in (6.5332153, 6.5332154)$ 及
+$\kappa_* = 0.97993744\dots < 0.980$。
+
+\begin{theorem}[均匀指数分离]\label{thm:sep}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item 对任意 $\kappa > \kappa_* = 0.97993744\dots$，存在 $b_0(\kappa)$，使得对所有整数
+        $b \ge b_0(\kappa)$ 及所有 $0 \le x < b$，均有
+        \begin{equation}\label{eq:sep-asymp}
+          \norm{H_b - H_x} > \exp(-\kappa b).
+        \end{equation}
+  \item 显式地，对所有整数 $b \ge 10{,}000{,}000$ 及所有整数 $0 \le x < b$，均有
+        \begin{equation}\label{eq:sep-explicit}
+          \norm{H_b - H_x} > \exp(-0.980\, b).
+        \end{equation}
+\end{enumerate}
+\end{theorem}
+
+同一线性型还能将 $H_b - H_x$ 与分母按指数增长的有理数 $m/q$ 分离。计入第~\ref{sec:primes}~节中的
+第六条素数带（第~$\mathrm{II}_0$~带）后，渐近算术权重由 $2.7398017\dots$ 提升至
+$\Phi_\infty = 2.7932859\dots$，渐近收缩余量 $\Phi_\infty - 3 - \lambda_I$ 由 $0.0661$ 增至 $0.1196$。
+
+\begin{corollary}[指数有理靶分离]\label{cor:rat-target}
+记 $\eta_\infty := (\Phi_\infty - 3 - \lambda_I)/7 = 0.0170903\dots$。
+\begin{enumerate}[label=(\alph*)]
+  \item 对任意 $\kappa > \kappa_*$ 及 $0 < \eta < \eta_\infty$，当 $b$ 充分大时，对所有
+        $0 \le x \le 3\lfloor b/7\rfloor$、所有整数 $1 \le q \le \exp(\eta b)$ 及所有 $m \in \Z$，均有
+        \[
+          \left|H_b - H_x - \frac{m}{q}\right| > \exp(-\kappa b).
+        \]
+  \item 显式地，对所有 $b \ge 10{,}000{,}000$、所有 $0 \le x \le 3\lfloor b/7\rfloor$、所有
+        $1 \le q \le \exp(0.0014\, b)$ 及所有 $m \in \Z$，均有
+        \[
+          \left|H_b - H_x - \frac{m}{q}\right| > \exp(-0.980\, b).
+        \]
+\end{enumerate}
+\end{corollary}
+
+将定理~\ref{thm:sep}(b) 与区间 $(b/80, b]$ 上素数的显式分母下界以及 $x > 3\lfloor b/7\rfloor$ 时的
+初等障碍相结合，即可给出正负两号单项尾解的有效上界。
+
+\begin{theorem}[单项尾的有效有限性]\label{thm:effective}
+设整数三元组 $(x,b,c)$ 满足 $0 \le x < b$、$c \ge 1$，且满足下列条件之一：
+\begin{equation}\label{eq:both-signs}
+  H_b - H_x + \frac{1}{c} \in \Z
+  \qquad\text{或}\qquad
+  \left(H_b - H_x - \frac{1}{c} \in \Z \;\text{ 且 }\; b - x \ge 2\right),
+\end{equation}
+则必有
+\begin{equation}\label{eq:B0}
+  b < 10{,}000{,}000.
+\end{equation}
+更一般地，满足 $0 \le x < b$、$c \ge 1$、$\gcd(u,c) = 1$、$1 \le u \le b^{0.49}$ 且
+$H_b - H_x + u/c \in \Z$ 的整数四元组 $(x,b,c,u)$ 仅有有限个。若限制
+$0 \le x \le 3\lfloor b/7\rfloor$，则对正负两号 $\pm u/c$ 满足 $1 \le u \le \exp(0.020\, b)$
+的上述四元组亦仅有有限个，且凡满足 $1 \le u \le \exp(0.0058\, b)$ 者必有 $b < 10{,}000{,}000$。
+\end{theorem}
+
+上界~\eqref{eq:B0} 的证明不依赖黎曼猜想，仅使用 B\"uthe~\cite{Buthe2018}、Dusart~\cite{Dusart2018}
+及 Rosser 与 Schoenfeld~\cite{RosserSchoenfeld1962} 的已发表 Chebyshev 估计。由于 $10{,}000{,}000$
+完全处于直接计算可覆盖的范围，第~\ref{sec:classification}~节通过精确整数区间筛与有理
+Euler--Maclaurin 括弧验证了全部 $1 \le b \le 10{,}000{,}000$，从而得到如下完全分类。
+
+\begin{theorem}[单项尾解的完全分类]\label{thm:complete}
+设 $0 \le x < b$ 与 $c \ge 1$ 为整数。
+\begin{enumerate}[label=(\roman*)]
+  \item 方程 $H_b - H_x + 1/c \in \Z$ 恰有六个解：
+        \begin{align*}
+          \text{重叠解（$c \le b$）：}\quad &(0,1,1),\; (0,2,2),\; (1,2,2),\\
+          \text{不交解（$c > b$）：}\quad &(0,3,6),\; (1,3,6),\; (2,6,20).
+        \end{align*}
+  \item 除平凡族 $(b-1, b, b)$（$b \ge 1$，满足 $H_b - H_{b-1} - 1/b = 0$）外，方程
+        $H_b - H_x - 1/c \in \Z$ 在 $b - x \ge 2$ 时恰有三个解：
+        \begin{align*}
+          \text{重叠解（$c \le b$）：}\quad &(0,2,2),\\
+          \text{不交解（$c > b$）：}\quad &(0,4,12),\; (1,4,12).
+        \end{align*}
+\end{enumerate}
+\end{theorem}
+
+\subsection*{与已有文献的关系}
+调和数分母的算术性质由 Eswarathasan 与 Levine~\cite{EswarathasanLevine1991}、
+Boyd~\cite{Boyd1994}、Shiu~\cite{Shiu2016}、Sanna~\cite{Sanna2016} 以及 Wu 与
+Chen~\cite{WuChen2018} 研究。定理~\ref{thm:sep} 表明，分子中的素数约消无法在
+$b \ge 10{,}000{,}000$ 时将 $H_b - H_x$ 到最近整数的距离缩小至 $\exp(-0.980\,b)$ 以下。
+在已发表的调和数与 Erd\H{o}s--Graham 问题~\#288 文献中，尚无第三方工作给出 $\kappa < 1$ 的均匀指数下界、
+方程~\eqref{eq:both-signs} 中 $b$ 的显式上界或完全分类定理~\ref{thm:complete}。
+对于 $|I_2| = h \ge 2$ 的一般双区间方程~\eqref{eq:EG288}，本文方法不能直接适用，因为
+$\sum_{n\in I_2} 1/n$ 的既约分母 $d$ 仅满足 $h\log d \ge (1 - o(1))b$，不足以推出
+$\sum_{n\in I_2} 1/n < \exp(-0.980\,b)$。
+
+\subsection*{文章结构}
+第~\ref{sec:elementary}~节证明 $2$-进长度界、$b \ge 77$ 时的 $x > 3\lfloor b/7\rfloor$ 排除
+（负号情形直接应用 Erd\H{o}s 与 Niven~\cite[定理~2]{ErdosNiven1946}）以及 $K = 80$ 的单调路径分母下界。
+第~\ref{sec:form}~节引入有理函数 $R(z)$ 与线性型 $I = Q H_b - P$。
+第~\ref{sec:primes}~节定义六条素数分数部分带（含第~$\mathrm{II}_0$~带），验证其仿射余数不等式，
+将 $Q$ 与 $DP$ 的整除性归约为分块同余，并建立 $\log G$ 与 $\log D$ 的两区间显式 Chebyshev 界。
+第~\ref{sec:modp}、\ref{sec:modp2}、\ref{sec:largep}~节依次证明一阶分块整除性、基于模 $p^2$
+Lucas 提升的第~$\mathrm{III}$~带二阶分块整除性以及 $p > 3a$ 的配对论证。
+第~\ref{sec:analytic}~节利用 Robbins 形式的 Stirling 不等式与伸缩控制级数给出 $I$ 的显式上下界，
+并通过精确 Chu--Vandermonde 展开与二项式定理证明 $Q$ 的正性与紧上界。
+第~\ref{sec:assembly}~节完成定理~\ref{thm:sep}、定理~\ref{thm:effective} 与推论~\ref{cor:rat-target} 的证明。
+第~\ref{sec:classification}~节以精确整数与有理数算术验证 $1 \le b \le 10{,}000{,}000$ 并证明
+定理~\ref{thm:complete}。第~\ref{sec:remarks}~节说明代码可复现性、Lean~4 形式化范围及开放问题。
+
+% =============================================================================
+\section{初等障碍与单调路径分母下界}
+\label{sec:elementary}
+% =============================================================================
+
+全文以 $v_p(q)$ 记非零有理数 $q \in \Q^\times$ 的 $p$-进赋值，并记
+$\Zp := \{r/s \in \Q : p \nmid s\}$ 为 $p$-整有理数环。对既约分数 $q = r/s$
+（$s \ge 1$，$\gcd(r,s) = 1$），记 $\num(q) = r$ 与 $\den(q) = s$。
+
+\begin{lemma}[K\"ursch\'ak $2$-进长度界]\label{lem:2adic}
+设整数 $0 \le x < b$、$c \ge 1$、$u \in \Z$ 满足 $H_b - H_x + u/c \in \Z$，则 $b - x < 2c$。
+\end{lemma}
+
+\begin{proof}
+令 $e = \max\{v_2(k) : x < k \le b\}$。若 $e = 0$，则 $(x,b]$ 中不含偶数，故 $b - x = 1 < 2 \le 2c$。
+设 $e \ge 1$。沿用 K\"ursch\'ak~\cite{Kurschak1918} 的论证，区间 $(x,b]$ 中存在唯一整数 $n_0$
+满足 $v_2(n_0) = e$：若 $n_1 < n_2$ 在 $(x,b]$ 中均满足 $v_2 = e$，写 $n_j = 2^e q_j$
+（$q_1 < q_2$ 为奇数），则 $q_1 + 1 \in (q_1, q_2)$ 为偶数，于是 $2^e(q_1+1) \in (x,b]$
+满足 $v_2 \ge e+1$，矛盾。因此 $v_2(H_b - H_x) = -e$。由 $c(H_b - H_x) \in \Z$ 得 $v_2(c) \ge e$，
+即 $c \ge 2^e$。又 $(x,b]$ 不含 $2^{e+1}$ 的倍数，故 $b - x \le 2^{e+1} - 1 < 2c$。
+\end{proof}
+
+\begin{proposition}[$b \ge 77$ 的大起点排除]\label{prop:large-start}
+设 $b \ge 77$，$a = \lfloor b/7\rfloor$，且 $3a < x < b$。
+\begin{enumerate}[label=(\alph*)]
+  \item $1/b \le H_b - H_x < 0.9$，从而 $\norm{H_b - H_x} \ge 1/b > \exp(-\kappa_* b) > \exp(-0.980\,b)$。
+  \item 不存在满足~\eqref{eq:both-signs} 的整数 $c \ge 1$。
+  \item 若互素正整数 $u, c \ge 1$ 满足 $H_b - H_x + u/c \in \Z$，则 $b \le 200 u^2 + 20 u$。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+因为 $a \ge 11$、$x \ge 3a + 1$ 且 $b \le 7a + 6$（又
+$(7a+6)/(3a+1) = 7/3 + 11/(3(3a+1))$ 随 $a$ 递减），由积分比较得
+\[
+  \frac{1}{b} \le H_b - H_x = \sum_{k=x+1}^b \frac{1}{k} < \int_x^b \frac{\mathrm{d}t}{t}
+  = \log\frac{b}{x} \le \log\frac{7a+6}{3a+1} \le \log\frac{83}{34} < 0.8925 < 0.9.
+\]
+又 $1/b \le 1/77 < 0.1$，故 $1 - (H_b - H_x) > 0.1 > 1/b$，从而
+$\norm{H_b - H_x} \ge 1/b > \exp(-\kappa_* b) > \exp(-0.980\,b)$（因
+$\log 77 < 4.35 < 75.45 < 77\kappa_*$ 且 $\kappa_* b - \log b$ 对 $b \ge 77$ 递增），(a) 得证。
+
+为证 (c)（取 $u = 1$ 即得 (b) 的正号情形），设 $H_b - H_x + u/c = m \in \Z$。由正性知 $m \ge 1$，
+从而 $u/c = m - (H_b - H_x) > 1 - 0.9 = 1/10$，即 $c < 10 u$。由引理~\ref{lem:2adic}，
+$b - x < 2c \le 20u - 2$。另一方面，因 $H_b - H_x > 0$，有
+$H_b - H_x = (mc - u)/c \ge 1/c > 1/(10u)$。若 $b > 200 u^2 + 20 u$，则
+$x + 1 = b - (b-x) + 1 > b - 20u > 200u^2$，于是
+\[
+  H_b - H_x \le \frac{b - x}{x + 1} < \frac{20u}{200 u^2} = \frac{1}{10u} < H_b - H_x,
+\]
+矛盾。当 $u = 1$ 时，$0 < H_b - H_x + 1/c < 0.9 + 1 = 1.9$ 迫使 $m = 1$；再由
+$H_b - H_x = 1 - 1/c > 0$ 知 $2 \le c \le 9$，故 $b - x \le 17$ 且
+$H_b - H_x = 1 - 1/c \ge 1/2$，而对 $b \ge 77$ 有 $H_b - H_x \le 17/(b-16) \le 17/61 < 1/2$，
+证得 (b) 的正号情形。
+对 (b) 的负号情形，$0 < H_b - H_x < 0.9$ 推出 $-1 < H_b - H_x - 1/c < 0.9$，迫使
+$H_b - H_x = 1/c$。因 $b - x \ge 2$，不可能有 $x < c \le b$（否则平凡有 $H_b - H_x > 1/c$）；
+于是 $(x,b]$ 与 $\{c\}$ 是两个不交的非空正整数区间且具有相等的调和数和，与 Erd\H{o}s 与
+Niven~\cite[定理~2]{ErdosNiven1946} 矛盾。
+\end{proof}
+
+接下来在余下范围 $0 \le x \le 3\lfloor b/7\rfloor$ 内，通过控制不整除 $\den(H_b - H_x)$ 的例外素数总对数权重，
+建立 $\den(H_b - H_x)$ 的下界。记第一、第二 Chebyshev 素数计数函数为
+$\vartheta(y) := \sum_{p \le y} \log p$ 与 $\psi(y) := \sum_{p^k \le y} \log p$
+（后者求和遍及所有素数幂 $p^k \le y$，故对任意正整数 $n$ 有 $\log\lcm(1,\dots,n) = \psi(n)$）。
+
+\begin{proposition}[单调路径分母下界]\label{prop:denom}
+设整数 $K \ge 2$，$b > K^2$，且 $0 \le x \le 3\lfloor b/7\rfloor$。记 $d = \den(H_b - H_x)$，则
+\begin{equation}\label{eq:denom-general}
+  \log d \ge \vartheta(b) - \vartheta(b/K)
+    - \bigl(K + \lfloor 3K/7\rfloor\bigr)\bigl(\psi(K) + \log H_K\bigr).
+\end{equation}
+特别地，取 $K = 80$，对一切 $b > 6{,}400$ 有
+\begin{equation}\label{eq:denom-80}
+  \log d \ge \vartheta(b) - \vartheta(b/80) - 10{,}300.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+设素数 $p \in (b/K, b]$。由 $b > K^2$ 知 $p > K$ 且 $p^2 > b$。令 $k = \lfloor b/p\rfloor$，
+$l = \lfloor x/p\rfloor$，则 $1 \le k < K$，且 $0 \le l < k$：若 $p > b/2$，则
+$p > 3\lfloor b/7\rfloor \ge x$，故 $l = 0 < 1 = k$；若 $p \le b/2$，则 $kp > b - p \ge b/2 > x$，
+故 $l < k$。分离 $H_b - H_x$ 中 $p$ 的倍数项与非倍数项，得
+\[
+  p(H_b - H_x) = (H_k - H_l) + p \sum_{\substack{x < t \le b\\ p \nmid t}} \frac{1}{t}.
+\]
+因 $p > K > k$，素数 $p$ 不整除 $\den(H_k - H_l)$。故只要 $p \nmid \num(H_k - H_l)$，便有
+$p(H_b - H_x) \equiv H_k - H_l \not\equiv 0 \pmod{p\Zp}$，从而 $v_p(H_b - H_x) = -1$ 且 $p \mid d$。
+
+现对满足 $p \mid \num(H_{\lfloor b/p\rfloor} - H_{\lfloor x/p\rfloor})$ 的例外素数 $p \in (b/K, b]$
+估计 $\sum \log p$。当 $p$ 在 $(b/K, b]$ 中递减时，$k = \lfloor b/p\rfloor$ 与 $l = \lfloor x/p\rfloor$
+均为单调不减整数函数，满足 $1 \le l + k \le (K - 1) + \lfloor 3K/7\rfloor$（因 $k \ge 1$、
+$k \le K - 1$ 且 $l \le \lfloor Kx/b\rfloor \le \lfloor 3K/7\rfloor$）。每出现一个新对时
+$l + k$ 至少增加 $1$，因此 $(l,k)$ 至多取 $(K - 1) + \lfloor 3K/7\rfloor < K + \lfloor 3K/7\rfloor$
+个不同值。对每个固定 $(l,k)$
+（$0 \le l < k \le K$），所有实现 $(l,k)$ 的例外素数均整除正整数 $\num(H_k - H_l)$，故其对数和不超过
+\[
+  \log \num(H_k - H_l) \le \log\bigl(\lcm(1,\dots,k)(H_k - H_l)\bigr)
+  \le \psi(K) + \log H_K.
+\]
+对至多 $K + \lfloor 3K/7\rfloor$ 个实现值求和即得~\eqref{eq:denom-general}。当 $K = 80$ 时，
+$K + \lfloor 3K/7\rfloor = 114$；由 B\"uthe~\cite[定理~2]{Buthe2018} 得
+$\psi(80) \le 80 + 0.94\sqrt{80} < 88.41$，由积分比较得
+$H_{80} < 1 + \log 80 < 5.39$（故 $\log H_{80} < 1.69$），于是
+$114 \times (88.41 + 1.69) = 10{,}271.4 < 10{,}300$。
+\end{proof}
+
+% =============================================================================
+\section{消去中间极点的有理函数与线性型}
+\label{sec:form}
+% =============================================================================
+
+在第~\ref{sec:form}--\ref{sec:assembly}~节中，固定整数 $b \ge 7$ 并记
+\begin{equation}\label{eq:params}
+  a := \lfloor b/7\rfloor,\qquad
+  r := b - 7a \in \{0,1,\dots,6\},\qquad
+  g := b - 6a - 1 = a + r - 1 \ge 0.
+\end{equation}
+令 $D := \lcm(1,\dots,3a)$。对 $z \in \C$ 与 $j \in \Z_{\ge 0}$，采用多项式二项式系数记号
+$\binom{z}{j} := z(z-1)\cdots(z-j+1)/j!$（$\binom{z}{0} = 1$）。定义
+\begin{equation}\label{eq:ER-def}
+  E(z) := \binom{z-1}{a}\binom{z+b-3a-1}{g}, \qquad
+  R(z) := \frac{b!\,E(z)}{\prod_{i=0}^{b}(z+i)}.
+\end{equation}
+因子 $\binom{z+b-3a-1}{g}$ 恰好在 $z = -i$（$3a+1 \le i \le b-3a-1$）处为零，从而消去
+$\prod_{i=0}^b (z+i)$ 的全部中间极点：
+\begin{equation}\label{eq:R-partial}
+  R(z) = \frac{b!}{a!\,g!}
+         \frac{\prod_{j=1}^a (z-j)}{\prod_{i=0}^{3a}(z+i)\prod_{i=b-3a}^b (z+i)}
+       = \sum_{i=0}^{b} \frac{C_i}{z+i},
+\end{equation}
+其中留数为整数
+\begin{equation}\label{eq:Ci}
+  C_i = (-1)^i \binom{b}{i} E(-i)
+      = (-1)^{i+a} \binom{b}{i}\binom{i+a}{a}\binom{b-3a-1-i}{g} \in \Z.
+\end{equation}
+特别地，当 $3a+1 \le i \le b-3a-1$ 时 $C_i = 0$。由于 $\deg E = a + g = 2a + r - 1$，
+而~\eqref{eq:ER-def} 中 $R(z)$ 的分母次数为 $b + 1 = 7a + r + 1$，故当 $|z| \to \infty$ 时
+$R(z) = O_b(|z|^{-5a-2})$，从而 $\sum_{i=0}^b C_i = 0$。
+
+定义
+\begin{equation}\label{eq:IQP}
+  I := \sum_{k=1}^{\infty} R(k),\qquad
+  Q := \sum_{i=0}^{3a} C_i,\qquad
+  P := \sum_{i=0}^{3a} C_i H_i + \sum_{i=b-3a}^{b} C_i (H_i - H_b).
+\end{equation}
+
+\begin{lemma}[线性型恒等式与分母清除]\label{lem:form-basic}
+对任意 $b \ge 7$，有：
+\begin{enumerate}[label=(\alph*)]
+  \item 对 $1 \le k \le a$ 有 $R(k) = 0$，对一切 $k \ge a + 1$ 有 $R(k) > 0$；
+  \item $I = -\sum_{i=0}^b C_i H_i = Q H_b - P > 0$；
+  \item $DP \in \Z$。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) 直接由~\eqref{eq:R-partial} 得出。由于 $\sum_{i=0}^b C_i = 0$，对每个 $N \ge 1$ 有
+\[
+  \sum_{k=1}^{N} R(k)
+  = \sum_{i=0}^{b} C_i (H_{N+i} - H_i)
+  = -\sum_{i=0}^{b} C_i H_i + \sum_{i=0}^{b} C_i (H_{N+i} - H_N).
+\]
+令 $N \to \infty$，对每个固定 $i \in [0,b]$ 有 $H_{N+i} - H_N \to 0$，得
+$I = -\sum_{i=0}^b C_i H_i > 0$。结合 $(3a, b-3a)$ 上 $C_i = 0$ 及 $\sum_{i=b-3a}^b C_i = -Q$，有
+\[
+  -\sum_{i=0}^{b} C_i H_i
+  = -\sum_{i=0}^{3a} C_i H_i - \sum_{i=b-3a}^{b} C_i (H_i - H_b)
+    - H_b \sum_{i=b-3a}^{b} C_i
+  = Q H_b - P,
+\]
+证得 (b)。对 (c)，当 $0 \le i \le 3a$ 时显然 $D H_i \in \Z$。对第二项求和令 $j = b - i \in [0,3a]$，
+将 Vandermonde 恒等式 $\binom{b+t}{j} = \sum_{l=0}^j \binom{b}{j-l}\binom{t}{l}$ 在 $t = 0$ 处求导
+（利用 $\left.\frac{\mathrm{d}}{\mathrm{d}t}\binom{b+t}{j}\right|_{t=0} = \binom{b}{j}(H_b - H_{b-j})$ 与
+$l \ge 1$ 时的 $\left.\frac{\mathrm{d}}{\mathrm{d}t}\binom{t}{l}\right|_{t=0} = (-1)^{l-1}/l$），得
+\begin{equation}\label{eq:vandermonde}
+  \binom{b}{j}(H_b - H_{b-j}) = \sum_{l=1}^{j} \frac{(-1)^{l-1}}{l}\binom{b}{j-l}.
+\end{equation}
+两边乘以 $D$ 清除所有分母 $1 \le l \le j \le 3a$。又在~\eqref{eq:Ci} 中 $\binom{b}{b-j} = \binom{b}{j}$
+整除 $C_{b-j}$，故 $DP$ 各项均为整数。
+\end{proof}
+
+\begin{lemma}[线性型分离判别原理]\label{lem:criterion}
+设 $b \ge 7$、$0 \le x \le 3a$、$q \ge 1$、$m \in \Z$，且正整数 $G \ge 1$ 满足 $G \mid Q$ 与 $G \mid DP$。
+若 $\Delta > 0$ 满足
+\begin{equation}\label{eq:crit-hyp}
+  |Q|\,\Delta < I \qquad\text{且}\qquad \frac{qD}{G}\bigl(I + |Q|\,\Delta\bigr) < 1,
+\end{equation}
+则 $|H_b - H_x - m/q| > \Delta$。
+\end{lemma}
+
+\begin{proof}
+反设 $|H_b - H_x - m/q| \le \Delta$，令
+\[
+  \Lambda := \frac{qD}{G}\Bigl[I - Q\Bigl(H_b - H_x - \frac{m}{q}\Bigr)\Bigr]
+           = \frac{Q}{G}\cdot D(q H_x + m) - q\,\frac{DP}{G}.
+\]
+由 $x \le 3a$ 知 $D H_x \in \Z$，再由 $G \mid Q$ 与 $G \mid DP$ 知 $\Lambda \in \Z$。但~\eqref{eq:crit-hyp}
+给出 $I - |Q|\Delta > 0$ 及 $\Lambda \le \frac{qD}{G}(I + |Q|\Delta) < 1$，即 $0 < \Lambda < 1$，矛盾。
+\end{proof}
+
+% =============================================================================
+\section{六带素数选取与显式 Chebyshev 下界}
+\label{sec:primes}
+% =============================================================================
+
+固定边界余量参数 $\varepsilon \in (0, 1/1000]$ 与截断深度 $J \ge 1$；显式定理中取
+$\varepsilon = 1/15000$ 与 $J = 13$。考虑表~\ref{tab:zones} 所列的六条素数分数部分带。
+
+\begin{table}[ht]
+\centering
+\caption{关于 $a/p = j + t$（$t \in [L+\varepsilon,\, U-\varepsilon]$，$j_0 \le j < J$）的六条素数分数部分带，
+其中第~$\mathrm{II}_0$~带取 $j_0 = 1$，其余五带取 $j_0 = 0$。
+第~$\mathrm{III}$~带包含于第~$\mathrm{II}$~带内，额外贡献第二次幂 $p$；其余各带两两不交。}
+\label{tab:zones}
+\begin{tabular}{@{}lcrccl@{}}
+\toprule
+带号 & $L$ & $U$ & $j$ 范围 & 幂次 & 整除机制 \\
+\midrule
+$\mathrm{I}_1$   & $1/5$ & $2/7$ & $0 \le j < J$ & $+1$ & 模 $p$ 分块和（第~\ref{sec:modp}~节）+ $j=0$ 配对（第~\ref{sec:largep}~节） \\
+$\mathrm{II}_0$  & $2/7$ & $1/3$ & $1 \le j < J$ & $+1$ & 逐项模 $p$（第~\ref{sec:modp}~节）；$p < a < 3a \implies p\mid D$ \\
+$\mathrm{I}_2$   & $2/5$ & $3/7$ & $0 \le j < J$ & $+1$ & 模 $p$ 分块和（第~\ref{sec:modp}~节） \\
+$\mathrm{II}$    & $4/7$ & $2/3$ & $0 \le j < J$ & $+1$ & 逐项模 $p$（第~\ref{sec:modp}~节） \\
+$\mathrm{III}$   & $3/5$ & $2/3$ & $0 \le j < J$ & $+1$ & 在 $\mathrm{II}$ 之上模 $p^2$ 分块和（第~\ref{sec:modp2}~节） \\
+$\mathrm{IV}$    & $4/5$ & $1$   & $0 \le j < J$ & $+1$ & 逐项模 $p$（第~\ref{sec:modp}~节） \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+对每个素数 $p$，记 $s_p \in \{0,1,2\}$ 为表~\ref{tab:zones} 中（按各带起始指标 $j_0 \in \{0,1\}$）
+使 $p$ 落入半开区间
+\begin{equation}\label{eq:prime-interval}
+  \frac{a}{j + U - \varepsilon} < p \le \frac{a}{j + L + \varepsilon}
+  \qquad (\text{存在 } j_0 \le j < J)
+\end{equation}
+的带数，定义公因子
+\begin{equation}\label{eq:G-def}
+  G = G_{J,\varepsilon}(a) := \prod_{p} p^{s_p}.
+\end{equation}
+由于每条带均有 $0 < L + \varepsilon < U - \varepsilon < 1$，满足~\eqref{eq:prime-interval} 的素数 $p$
+自动满足 $j = \lfloor a/p\rfloor$ 与 $t := (a \bmod p)/p \in [L+\varepsilon,\, U-\varepsilon)$。
+又每个被选素数满足 $p > a/(J-\varepsilon)$，因此只要
+$a/(J-\varepsilon) \ge \max(7/\varepsilon,\, \sqrt{7a+6+a}+1)$，截断条件
+\begin{equation}\label{eq:p-cutoff}
+  p > \max\!\left(\frac{7}{\varepsilon},\; \sqrt{b+a}\right)
+\end{equation}
+对所有 $p \mid G$ 成立。
+
+\subsection{仿射余数不等式}
+对任意满足~\eqref{eq:p-cutoff} 的被选素数 $p$，记 $u = a \bmod p$、$e = g \bmod p$、$w = 3a \bmod p$、
+$z = (b-3a-1) \bmod p$、$v = b \bmod p$，均取 $\{0,\dots,p-1\}$ 中的最小非负剩余。
+此时 $u = pt$。由 $t \in [L+\varepsilon, U-\varepsilon) \subset [\varepsilon, 1-\varepsilon)$、
+$0 \le r \le 6$ 与 $7/p < \varepsilon$（故 $6 < \varepsilon p$），有
+$e = u + r - 1 \in [0, p-1]$、$\lfloor g/p\rfloor = j$，且由 $b - 3a - 1 = 3a + g$ 得
+$z = (w + e) \bmod p$。
+
+\begin{lemma}[仿射余数表]\label{lem:affine}
+设素数 $p$ 满足~\eqref{eq:prime-interval} 与~\eqref{eq:p-cutoff}，则对每个 $r \in \{0,1,\dots,6\}$，
+余数组 $(u,e,w,z,v)$ 满足：
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{第~$\mathrm{I}_1$~带：} $v = 7u + r - p$，$w = 3u$，$v > u + e$，$w + e + u \ge p - 1$，
+        $p < b < 2p$（$j=0$），且 $5u + r > p$（$j=0$ 时 $b - 2a > p$）。
+  \item \emph{第~$\mathrm{II}_0$~带（$j \ge 1$）：} $v = 7u + r - 2p$，$w = 3u$，
+        $z = 4u + r - 1 - p$，$0 \le v < z < e < p$，且 $p < a < 3a$。
+  \item \emph{第~$\mathrm{I}_2$~带：} $v = 7u + r - 2p$，$w = 3u - p$，
+        $v > u + e$，$w + e + u \ge p - 1$，且 $p < 3a$。
+  \item \emph{第~$\mathrm{II}$~带：} $v = 7u + r - 4p$，$w = 3u - p$，
+        $z = 4u + r - 1 - 2p$，$0 \le v < z < e < p$，$v < w$，且 $p < 3a$。
+  \item \emph{第~$\mathrm{III}$~带：} 除满足 \emph{(iv)} 外，有 $z \ge p - 1 - u$，
+        $\ell := z - v = e - 1 - z = 2p - 3u - 1 \ge 0$，且 $2\ell < p - 1 - u$。
+  \item \emph{第~$\mathrm{IV}$~带：} $w = 3u - 2p$，$z = 4u + r - 1 - 3p$，
+        $p - 1 - u \le z < e < p$，且 $p < 3a$。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+将各不等式除以 $p$，令 $t = u/p \in [L+\varepsilon, U-\varepsilon]$ 与 $\gamma = 1/p \in (0, \varepsilon/7)$。
+对每个固定 $r \in \{0,\dots,6\}$，各关系式关于 $(t, \gamma)$ 均为仿射函数，故只需核对四个顶点
+$(t,\gamma) \in \{L+\varepsilon, U-\varepsilon\}\times\{0,\varepsilon/7\}$。
+例如，在第~$\mathrm{II}_0$~带中 $t \in [2/7+\varepsilon, 1/3-\varepsilon]$，故
+$2 + 7\varepsilon \le 7t + r\gamma \le 7/3 - 7\varepsilon + 6\varepsilon/7 < 3$，
+$1 + 1/7 + 4\varepsilon - \gamma \le 4t + (r-1)\gamma \le 4/3 - 4\varepsilon + 5\varepsilon/7 < 2$，
+$z - v = p - 3u - 1 \ge (3\varepsilon - \gamma)p > 0$，且 $e - z = p - 3u > 0$。
+在第~$\mathrm{III}$~带中，
+$z - v = (4u+r-1-2p)-(7u+r-4p) = 2p-3u-1$ 与
+$e - 1 - z = (u+r-2)-(4u+r-1-2p) = 2p-3u-1$，而 $2\ell < p - 1 - u \iff 5u > 3p - 1$，
+由 $5t \ge 3 + 5\varepsilon$ 保证。全部 $6 \times 7 \times 4 = 168$ 个顶点均可直接核对（并由配套脚本以精确有理数验证）。
+最后，对第~$\mathrm{II}_0$~带（$j \ge 1$）有 $p \le a/(9/7) < a < 3a$；对第
+$\mathrm{I}_2, \mathrm{II}, \mathrm{III}, \mathrm{IV}$ 带均有 $L \ge 2/5 > 1/3$，故 $p < 5a/2 < 3a$。
+\end{proof}
+
+\subsection{分块整除归约}
+对每个被选素数 $p$，将 $[0,b]$ 划分为长度为 $p$ 的块
+$B_h := \{i \in [0,b] : \lfloor i/p\rfloor = h\}$（$h \ge 0$），并记
+$B_h^- := B_h \cap [0,3a]$ 与 $B_h^+ := B_h \cap [b-3a, b]$。
+第~\ref{sec:modp}--\ref{sec:modp2}~节将证明，每个满足~\eqref{eq:p-cutoff} 的被选素数均满足
+\begin{equation}\label{eq:block-target}
+  p^{s_p - 1} \mid C_i \quad (0 \le i \le b), \qquad
+  \sum_{i\in B_h^\pm} C_i \equiv 0 \pmod{p^{s_p}} \quad (\forall\, h \ge 0).
+\end{equation}
+
+\begin{lemma}[由分块同余推得 $G\mid Q$ 与 $G\mid DP$]\label{lem:block-to-QDP}
+设满足~\eqref{eq:p-cutoff} 的被选素数 $p$ 满足~\eqref{eq:block-target}，则 $p^{s_p} \mid Q$；
+若同时满足 $p \le 3a$，则 $p^{s_p} \mid DP$。
+\end{lemma}
+
+\begin{proof}
+对所有 $h \ge 0$ 将 $B_h^-$ 上的同余式求和即得 $Q = \sum_h \sum_{i\in B_h^-} C_i \equiv 0 \pmod{p^{s_p}}$。
+下设 $p \le 3a$。由 $p^2 > b$ 知 $p \mid D$、$\lfloor b/p\rfloor < p$，且对任意 $0 \le i \le b$
+（记 $h = \lfloor i/p\rfloor$），
+\[
+  p H_i - H_h = p \sum_{\substack{1\le t\le i\\ p\nmid t}} \frac{1}{t} \in p\Zp,
+\]
+其中 $H_h \in \Zp$（因 $h < p$）。结合 $p^{s_p - 1} \mid C_i$，对每个 $i \in B_h$ 均有
+$C_i(p H_i) \equiv C_i H_h \pmod{p^{s_p}\Zp}$ 与
+$C_i(p H_i - p H_b) \equiv C_i(H_h - H_{\lfloor b/p\rfloor}) \pmod{p^{s_p}\Zp}$。
+分别在 $B_h^-$ 与 $B_h^+$ 上求和并应用~\eqref{eq:block-target}，得 $pP \in p^{s_p}\Zp$。
+由于 $D/p \in \Z$ 且 $DP \in \Z$（引理~\ref{lem:form-basic}(c)），故
+$DP = (D/p)(pP) \in p^{s_p}\Zp \cap \Z = p^{s_p}\Z$。
+\end{proof}
+
+由引理~\ref{lem:affine}，唯一满足 $p > 3a$ 的被选素数出现在第~$\mathrm{I}_1$~带 $j = 0$ 层（$s_p = 1$）。
+对这些素数 $p \nmid D$，第~\ref{sec:largep}~节将直接证明 $P \in p\Zp$，从而同样有 $DP \in p\Zp \cap \Z = p\Z$。
+
+\subsection{$\log G$ 与 $\log D$ 的渐近界与显式界}
+对任意固定 $J$ 与 $\varepsilon$，由素数定理得
+\[
+  \lim_{a\to\infty} \frac{\log G_{J,\varepsilon}(a)}{a}
+  = \Phi_{J,\varepsilon}
+  := \sum_{\text{六带}} \sum_{j=j_0}^{J-1}
+     \left(\frac{1}{j + L + \varepsilon} - \frac{1}{j + U - \varepsilon}\right).
+\]
+当 $J \to \infty$ 且 $\varepsilon \to 0^+$ 时，该和收敛至
+\begin{equation}\label{eq:Phi-inf}
+  \Phi_\infty
+  = \sum_{\substack{\mathrm{I}_1,\mathrm{I}_2,\mathrm{II},\\ \mathrm{III},\mathrm{IV}}}
+    \bigl(\psi_{\Gamma}(U) - \psi_{\Gamma}(L)\bigr)
+    + \bigl(\psi_{\Gamma}(4/3) - \psi_{\Gamma}(9/7)\bigr)
+  = 2.79328592\dots,
+\end{equation}
+其中 $\psi_{\Gamma}(s) = \Gamma'(s)/\Gamma(s)$ 为双伽马函数（第~$\mathrm{II}_0$~带贡献
+$\psi_{\Gamma}(4/3) - \psi_{\Gamma}(9/7) = 0.0534842\dots$）。
+
+在显式定理中取 $J = 13$ 与 $\varepsilon = 1/15000$，应用三条无条件已发表 Chebyshev 估计：
+\begin{itemize}
+  \item B\"uthe~\cite[定理~2]{Buthe2018}：对 $11 < x \le 10^{19}$ 有 $|\psi(x) - x| \le 0.94\sqrt{x}$，
+        对 $1423 \le x \le 10^{19}$ 有 $0 < x - \vartheta(x) \le 1.95\sqrt{x}$；
+  \item Dusart~\cite[定理~4.2]{Dusart2018}：对一切 $x \ge 2$ 有 $|\vartheta(x) - x| \le 151.3\,x/(\log x)^4$；
+  \item Rosser 与 Schoenfeld~\cite[定理~9]{RosserSchoenfeld1962}：对一切 $u > 0$ 有
+        $\vartheta(u) < 1.01624\,u < 2u$。
+\end{itemize}
+对 $x \ge 10^{19}$，Dusart 定理给出
+$|\vartheta(x) - x|/x \le 151.3/(\log 10^{19})^4 < 4.14 \times 10^{-5} < 4.2 \times 10^{-5}$，
+再由 Rosser 与 Schoenfeld 的上界得
+\[
+  \psi(x) - \vartheta(x)
+  = \sum_{k=2}^{\lfloor \log_2 x\rfloor} \vartheta(x^{1/k})
+  < 2\bigl(x^{1/2} + (\log_2 x)\, x^{1/3}\bigr) < 10^{-6} x,
+\]
+故对一切 $x \ge 10^{19}$ 均有 $\psi(x) < (1 + 4.3 \times 10^{-5})x$。
+
+\begin{proposition}[$\log G$ 与 $\log D$ 的显式界]\label{prop:GD-explicit}
+取 $J = 13$、$\varepsilon = 1/15000$ 与 $a_0 = 1{,}428{,}571$（注意 $b \ge 10{,}000{,}000$ 蕴含
+$a = \lfloor b/7\rfloor \ge a_0$）。对一切整数 $a \ge a_0$：
+\begin{enumerate}[label=(\alph*)]
+  \item 每个满足 $p \mid G_{13,\varepsilon}(a)$ 的素数均满足~\eqref{eq:p-cutoff}。
+  \item 若 $a_0 \le a \le 2\times 10^{18}$（区间~1），则
+        \[
+          \frac{\log G_{13,\varepsilon}(a)}{a} \ge 2.685166, \qquad
+          \frac{\log D}{a} \le 3.001363.
+        \]
+  \item 若 $a > 2\times 10^{18}$（区间~2），则
+        \[
+          \frac{\log G_{13,\varepsilon}(a)}{a} \ge 2.746363, \qquad
+          \frac{\log D}{a} \le 3.000129.
+        \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+对 $a \ge a_0$，最小带端点满足
+$a/(13 - \varepsilon) \ge a_0/(13 - \varepsilon) > 109{,}890 > \max(1423,\, 7/\varepsilon = 105{,}000)$
+及 $a/(13 - \varepsilon) > \sqrt{8a+6} + 1$（在 $a = a_0$ 处因 $109{,}890 > 3{,}382$ 成立，
+且对一切 $a \ge a_0$ 有 $1/(13-\varepsilon) > 4/\sqrt{8a+6}$），
+最大带端点满足 $a/(1/5 + \varepsilon) < 5a$，此即 (a)。由~\eqref{eq:prime-interval}--\eqref{eq:G-def}，
+\[
+  \log G_{13,\varepsilon}(a)
+  = \sum_{\text{六带}} \sum_{j=j_0}^{12}
+    \left(\vartheta\!\left(\frac{a}{j+L+\varepsilon}\right)
+        - \vartheta\!\left(\frac{a}{j+U-\varepsilon}\right)\right).
+\]
+精确有理求和给出 $\Phi_{13,\varepsilon} = 2.74856376\dots$，
+$S_{\mathrm{lin}} := \sum \bigl(\frac{1}{j+L+\varepsilon} + \frac{1}{j+U-\varepsilon}\bigr) < 52.3852$，
+以及 $S_{\mathrm{sq}}^+ := \sum (j+L+\varepsilon)^{-1/2} < 38.8584$。
+
+在区间~1（$a_0 \le a \le 2\times 10^{18}$）内，$\vartheta$ 的每个自变量（至多为 $5a \le 10^{19}$）
+以及 $3a \le 6\times 10^{18} < 10^{19}$ 均落于 $[1423, 10^{19}]$。对每条带应用 B\"uthe 的单侧界
+$\vartheta(x_+) \ge x_+ - 1.95\sqrt{x_+}$ 与 $-\vartheta(x_-) > -x_-$，得
+\[
+  \frac{\log G}{a} \ge \Phi_{13,\varepsilon} - \frac{1.95\, S_{\mathrm{sq}}^+}{\sqrt{a_0}}
+  > 2.6851668, \qquad
+  \frac{\log D}{a} \le 3 + \frac{0.94\sqrt{3}}{\sqrt{a_0}} < 3.0013622.
+\]
+在区间~2（$a > 2\times 10^{18}$）内，$\vartheta$ 的每个自变量 $x$ 满足 $x > a/13 > 1.53\times 10^{17}$：
+若 $x \le 10^{19}$，B\"uthe 给出 $|\vartheta(x)-x|/x \le 1.95/\sqrt{1.53\times 10^{17}} < 5\times 10^{-9} < 4.2\times 10^{-5}$；
+若 $x > 10^{19}$，Dusart 给出 $|\vartheta(x)-x|/x < 4.2\times 10^{-5}$。
+同理，$3a > 6\times 10^{18}$，无论 $3a \le 10^{19}$（B\"uthe 给出
+$(\psi(3a)-3a)/(3a) < 0.94/\sqrt{6\times 10^{18}} < 4\times 10^{-10}$）还是 $3a > 10^{19}$
+（Dusart 与 Rosser--Schoenfeld 给出 $< 4.3\times 10^{-5}$），均有 $\psi(3a) < 3a(1 + 4.3\times 10^{-5})$。从而
+\[
+  \frac{\log G}{a} \ge \Phi_{13,\varepsilon} - 4.2\times 10^{-5}\, S_{\mathrm{lin}}
+  > 2.7463635, \qquad
+  \frac{\log D}{a} \le 3 + 3\times 4.3\times 10^{-5} = 3.000129. \qedhere
+\]
+\end{proof}
+
+% =============================================================================
+\section{一阶分块整除性与不完整分块拆分}
+\label{sec:modp}
+% =============================================================================
+
+先回顾 Lucas 同余式~\cite{Lucas1878} 在任意（含非正）整数上指标上的推广。
+
+\begin{lemma}[广义 Lucas 同余式]\label{lem:lucas}
+设 $p$ 为素数，$M \in \Z$，$l \ge 0$，$0 \le s, e' < p$，则
+\begin{equation}\label{eq:lucas}
+  \binom{Mp+s}{lp+e'} \equiv \binom{M}{l}\binom{s}{e'} \pmod{p}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+在形式幂级数环 $\mathbb{F}_p[[X]]$ 中，$(1+X)^p = 1 + X^p$ 可逆，故对任意 $M \in \Z$ 均有
+$(1+X)^{Mp+s} = (1+X^p)^M (1+X)^s$。比较 $X^{lp+e'}$ 系数即得~\eqref{eq:lucas}。
+\end{proof}
+
+下文亦使用标准高阶差分恒等式：在任意交换环中，对次数 $< N$ 的多项式 $f(Y)$ 均有
+\begin{equation}\label{eq:findiff}
+  \sum_{y=0}^{N} (-1)^y \binom{N}{y} f(y) = 0.
+\end{equation}
+
+\begin{proposition}[全部六条带的一阶整除性]\label{prop:modp}
+设被选素数 $p$ 满足~\eqref{eq:p-cutoff}。
+\begin{enumerate}[label=(\alph*)]
+  \item 若 $p$ 属于第~$\mathrm{II}_0$、$\mathrm{II}$ 或 $\mathrm{IV}$ 带，则对一切 $0 \le i \le b$ 有 $p \mid C_i$。
+  \item 若 $p$ 属于第~$\mathrm{I}_1$ 或 $\mathrm{I}_2$ 带，则对每个 $h \ge 0$ 有
+        $\sum_{i\in B_h} C_i \equiv \sum_{i\in B_h^-} C_i \equiv \sum_{i\in B_h^+} C_i \equiv 0 \pmod{p}$。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+写 $i = hp + y$（$0 \le y < p$），约定 $i > b$ 时 $C_i = 0$。对~\eqref{eq:Ci} 中的三个二项式系数
+$\binom{b}{i}$、$\binom{i+a}{a}$、$\binom{b-3a-1-i}{g}$ 应用引理~\ref{lem:lucas}，可知
+$C_{hp+y} \not\equiv 0 \pmod{p}$ 必须同时满足
+\begin{equation}\label{eq:nonzero-cond}
+  y \le v, \qquad y \le p - 1 - u, \qquad (z - y)\bmod p \ge e.
+\end{equation}
+确切地，$\binom{b}{hp+y} \equiv \binom{\lfloor b/p\rfloor}{h}\binom{v}{y}\pmod p$ 在 $y > v$ 时为零；
+若 $y > p - 1 - u$ 则 $y + u \ge p$，故 $i + a$ 的 $p$-进制末位为 $y + u - p < u$，使
+$\binom{i+a}{a} \equiv 0\pmod p$；而 $b - 3a - 1 - i$ 的 $p$-进制末位为 $(z - y)\bmod p$，必须不小于
+$e = g \bmod p$。
+
+\emph{(a) 的证明。} 在第~$\mathrm{II}_0$ 与 $\mathrm{II}$ 带中，引理~\ref{lem:affine}(ii),(iv) 给出
+$0 \le v < z < e < p$，于是对一切 $0 \le y \le v$ 有 $0 < z - v \le z - y \le z < e$，违反~\eqref{eq:nonzero-cond}
+的第三个条件。在第~$\mathrm{IV}$~带中，引理~\ref{lem:affine}(vi) 给出 $p - 1 - u \le z < e < p$，
+故对一切 $0 \le y \le p - 1 - u$ 仍有 $0 \le z - y \le z < e$。因此对全部 $0 \le i \le b$ 均有 $p \mid C_i$。
+
+\emph{(b) 的证明。} 设 $p$ 属于第~$\mathrm{I}_1$ 或 $\mathrm{I}_2$ 带。令
+$m_0 := \lfloor (b - 3a - 1)/p\rfloor$，使 $b - 3a - 1 = m_0 p + z$。
+对 $0 \le y \le \min(v, p - 1 - u)$，有 $y + u \le p - 1$，故由引理~\ref{lem:lucas} 得
+$\binom{i+a}{a} \equiv \binom{h+j}{j}\binom{u+y}{u} \pmod p$；分两种情形讨论：
+\begin{itemize}
+  \item 若 $w + e < p$，则 $z = w + e$。由引理~\ref{lem:affine}(i),(iii) 知
+        $z = w + e \ge p - 1 - u \ge y$，故 $b - 3a - 1 - i = (m_0 - h)p + (z - y)$ 在整个块 $B_h$ 上
+        具有常数高位 $m_0 - h$ 与末位 $z - y$，非零条件为 $z - y \ge e$，即 $y \le w$。
+  \item 若 $w + e \ge p$，则 $z = w + e - p < e$。当 $y \le z$ 时，真实末位 $z - y$ 与
+        $\binom{z-y}{e}$ 模 $p$ 均为零（因 $0 \le z - y < e$）。当 $y > z$ 时，
+        $b - 3a - 1 - i = (m_0-h-1)p + (p+z-y)$ 在整个块 $B_h$ 上具有常数高位 $m_0 - h - 1$ 与末位
+        $p + z - y$，后者 $\ge e$ 当且仅当 $y \le w$。又由 $e < p$ 知
+        $\binom{p+z-y}{e} \equiv \binom{z-y}{e}\pmod p$。
+\end{itemize}
+两种情形下，对每个 $h \ge 0$，所有满足 $C_{hp+y} \not\equiv 0 \pmod p$ 的项均满足 $y \le w$，且
+$\sum_{i\in B_h} C_i \bmod p$ 等于一个仅依赖 $h$ 的常数乘以
+\[
+  \sum_{y=0}^{v} (-1)^y \binom{v}{y}\binom{u+y}{u}\binom{z-y}{e}.
+\]
+将求和上限从 $\min(v, p - 1 - u)$ 延拓至 $v$ 合法，因为 $p - u \le y < p$ 时
+$\binom{u+y}{u} \equiv 0 \pmod p$，且末块 $h = \lfloor b/p\rfloor$ 亦止于 $y = v$。
+因为 $\binom{u+y}{u}\binom{z-y}{e}$ 是关于 $y$ 次数为 $u + e < v$ 的多项式（引理~\ref{lem:affine}(i),(iii)），
+由~\eqref{eq:findiff} 得对一切 $h \ge 0$ 有 $\sum_{i\in B_h} C_i \equiv 0 \pmod p$。
+
+再考察左截断块 $B_h^- = B_h \cap [0, 3a]$。对不含 $3a$ 的块 $B_h$，必有 $B_h^- = B_h$ 或
+$B_h^- = \emptyset$。对含 $3a$ 的唯一块 $B_{h_0}$，其端点余数为 $3a \bmod p = w$；由于 $B_{h_0}$ 中
+所有满足 $y > w$ 的项模 $p$ 为零，故 $\sum_{i\in B_{h_0}^-} C_i \equiv \sum_{i\in B_{h_0}} C_i \equiv 0 \pmod p$。
+最后，因 $(3a, b - 3a)$ 上 $C_i = 0$ 恒成立，每个块 $B_h$（包括 $3a$ 与 $b - 3a$ 落入同一块的情形）
+均满足划分恒等式
+\begin{equation}\label{eq:block-split}
+  \sum_{i\in B_h^-} C_i + \sum_{i\in B_h^+} C_i = \sum_{i\in B_h} C_i,
+\end{equation}
+相减即得 $\sum_{i\in B_h^+} C_i \equiv 0 \pmod p$。
+\end{proof}
+
+% =============================================================================
+\section{第~$\mathrm{III}$~带的二阶分块整除性}
+\label{sec:modp2}
+% =============================================================================
+
+为证第~$\mathrm{III}$~带素数满足 $s_p = 2$ 时的~\eqref{eq:block-target}，我们需要适用于任意
+（含非正）上指标 $M$ 的模 $p^2$ 一阶 Lucas 提升。
+
+\begin{lemma}[模 $p^2$ 的一阶 Lucas 提升]\label{lem:lift}
+设 $p$ 为素数，$M \in \Z$，$j \ge 0$，且 $0 \le s < e < p$。则 $p \mid \binom{Mp+s}{jp+e}$，且
+\begin{equation}\label{eq:lift}
+  \frac{1}{p}\binom{Mp+s}{jp+e}
+  \equiv M\binom{M-1}{j}\frac{(-1)^{e-1-s}\,s!\,(e-1-s)!}{e!} \pmod{p}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+记 $(1+X)^p = 1 + X^p + p F(X)$，其中 $F(X) = \sum_{k=1}^{p-1}\frac{1}{p}\binom{p}{k} X^k \in \Z[X]$
+的次数为 $p - 1$。由于 $1 + X^p$ 在 $(\Z/p^2\Z)[[X]]$ 中可逆，按模 $p^2$ 展开
+$(1+X)^{Mp+s} = (1+X)^s (1 + X^p + pF(X))^M$ 得
+\[
+  (1+X)^{Mp+s} \equiv (1+X)^s (1+X^p)^M + p M (1+X^p)^{M-1} (1+X)^s F(X) \pmod{p^2}.
+\]
+因 $s < e < p$，第一项不含 $X^{jp+e}$。在第二项中，$\deg\bigl((1+X)^s F(X)\bigr) = s + p - 1 < p + e$，
+故 $(1+X^p)^{M-1}$ 中仅有 $(X^p)^j$ 对 $X^{jp+e}$ 有贡献。因此
+\[
+  \frac{1}{p}\binom{Mp+s}{jp+e} \equiv M\binom{M-1}{j} [X^e]\bigl((1+X)^s F(X)\bigr) \pmod{p}.
+\]
+取 $M = 1$、$j = 0$ 得 $[X^e]\bigl((1+X)^s F(X)\bigr) = \frac{1}{p}\binom{p+s}{e}$。
+展开 $\binom{p+s}{e} = \frac{1}{e!}\prod_{t=0}^{e-1}(p+s-t)$ 并分离 $t = s$ 处唯一被 $p$ 整除的因子，得
+\[
+  \frac{1}{p}\binom{p+s}{e}
+  = \frac{1}{e!}\prod_{t=0}^{s-1}(p+s-t)\prod_{t=s+1}^{e-1}(p+s-t)
+  \equiv \frac{s!\,(-1)^{e-1-s}(e-1-s)!}{e!} \pmod{p}. \qedhere
+\]
+\end{proof}
+
+\begin{proposition}[第~$\mathrm{III}$~带的二阶整除性]\label{prop:modp2}
+设 $p$ 为满足~\eqref{eq:p-cutoff} 的第~$\mathrm{III}$~带素数。则对一切 $0 \le i \le b$ 有 $p \mid C_i$，
+且对每个 $h \ge 0$ 有
+\[
+  \sum_{i\in B_h} C_i \equiv \sum_{i\in B_h^-} C_i \equiv \sum_{i\in B_h^+} C_i \equiv 0 \pmod{p^2}.
+\]
+\end{proposition}
+
+\begin{proof}
+因第~$\mathrm{III}$~带包含于第~$\mathrm{II}$~带，命题~\ref{prop:modp}(a) 已给出对全部 $i$ 有 $p \mid C_i$。
+令 $N := p - 1 - u$。由引理~\ref{lem:affine}(iv)--(v)，有 $0 \le v < z < e < p$、$v < w$、
+$N \le z$、$\ell := z - v = e - 1 - z \ge 0$ 及 $2\ell < N$。
+
+固定一块 $B_h$ 并写 $i = hp + y$（$0 \le y < p$）。先确定可能满足 $p^2 \nmid C_{hp+y}$ 的下标 $y$：
+若 $y \le z$，则 $0 \le z - y < e$，故 $\binom{b-3a-1-i}{g}$ 已被 $p$ 整除；若同时 $y > \min(v, N)$，
+则 $\binom{b}{i}$ 或 $\binom{i+a}{a}$ 亦被 $p$ 整除，从而 $p^2 \mid C_{hp+y}$。若 $y > z$，则同时有
+$y > v$ 与 $y > N$，于是 $\binom{b}{i}$ 与 $\binom{i+a}{a}$ 均被 $p$ 整除，仍有 $p^2 \mid C_{hp+y}$。
+故仅 $0 \le y \le \min(v, N)$ 可能对 $\sum_{i\in B_h} (C_i / p) \bmod p$ 有非零贡献。
+
+对 $0 \le y \le \min(v,N) \le v < z$，令 $m_0 := \lfloor (b - 3a - 1)/p\rfloor$，
+使 $b - 3a - 1 = m_0 p + z$，则 $b - 3a - 1 - i = (m_0 - h)p + (z - y)$ 具有常数高位
+$m_0 - h \in \Z$ 与末位 $s = z - y \in [0, e-1]$。注意 $g = jp + e$（$j = \lfloor a/p\rfloor$），
+且 $y \le N = p - 1 - u$ 蕴含 $y + u \le p - 1$，故 $\binom{i+a}{a} \equiv \binom{h+j}{j}\binom{u+y}{u} \pmod p$。
+对 $\binom{b-3a-1-i}{g}$ 应用引理~\ref{lem:lift}，对 $\binom{b}{i}$ 与
+$\binom{i+a}{a}$ 应用引理~\ref{lem:lucas}，来自 $(-1)^{i+a}$ 的 $(-1)^y$ 与来自~\eqref{eq:lift} 的
+$(-1)^{e-1-(z-y)}$ 中关于 $y$ 的符号抵消，从而 $\sum_{i\in B_h} (C_i/p) \bmod p$ 等于一个与 $y$ 无关的常数乘以
+\begin{equation}\label{eq:row3-sum}
+  \sum_{y=0}^{\min(v,N)} \binom{v}{y}\binom{u+y}{u}(z-y)!\,(e-1-z+y)!.
+\end{equation}
+由 $\ell = z - v = e - 1 - z$，对 $0 \le y \le v$ 有恒等式
+\[
+  \binom{v}{y}(z-y)!\,(e-1-z+y)!
+  = \frac{v!}{y!(v-y)!}(v+\ell-y)!(\ell+y)!
+  = v!\,(\ell!)^2 \binom{z-y}{\ell}\binom{\ell+y}{\ell},
+\]
+而对 $0 \le y \le N$ 有同余式
+\[
+  \binom{u+y}{u}
+  = \frac{1}{y!}\prod_{t=0}^{y-1} (u+1+t)
+  = \frac{1}{y!}\prod_{t=0}^{y-1}\bigl(p-(N-t)\bigr)
+  \equiv \frac{(-1)^y}{y!}\prod_{t=0}^{y-1}(N-t)
+  = (-1)^y \binom{N}{y} \pmod{p}.
+\]
+分两种情形：
+\begin{itemize}
+  \item 若 $v \le N$，则对一切 $v < y \le N$ 有 $0 \le z - y < z - v = \ell$，故
+        $\binom{z-y}{\ell} = 0$，将求和上限延拓至 $y = N$ 仅增加零项。
+  \item 若 $N < v$，则 $\min(v,N) = N$ 本身即止于 $y = N$，且在末块 $h = \lfloor b/p\rfloor$
+        （覆盖 $0 \le y \le v$）中也已包含全部 $0 \le y \le N$。
+\end{itemize}
+两种情形下，\eqref{eq:row3-sum} 模 $p$ 均同余于某常数乘以
+\[
+  \sum_{y=0}^{N} (-1)^y \binom{N}{y}\binom{z-y}{\ell}\binom{\ell+y}{\ell} = 0,
+\]
+其为零由~\eqref{eq:findiff} 保证（$\binom{z-y}{\ell}\binom{\ell+y}{\ell}$ 的次数为 $2\ell < N$）。
+故对每个 $h \ge 0$ 有 $\sum_{i\in B_h} C_i \equiv 0 \pmod{p^2}$。
+
+最后，所有满足 $p^2 \nmid C_{hp+y}$ 的项均满足 $y \le \min(v,N) \le v < w$，故在 $3a$（余数 $w$）处截断
+保持 $\sum_{i\in B_h^-} C_i \equiv 0 \pmod{p^2}$，再由~\eqref{eq:block-split} 得
+$\sum_{i\in B_h^+} C_i \equiv 0 \pmod{p^2}$。
+\end{proof}
+
+% =============================================================================
+\section{超越 $3a$ 的大素数}
+\label{sec:largep}
+% =============================================================================
+
+\begin{proposition}[$p > 3a$ 时 $DP$ 的整除性]\label{prop:largep}
+设 $p$ 为满足~\eqref{eq:p-cutoff} 的第~$\mathrm{I}_1$~带 $j = 0$ 层素数，则 $p > 3a$，$s_p = 1$，
+$p \mid Q$，且 $p \mid DP$。
+\end{proposition}
+
+\begin{proof}
+由引理~\ref{lem:affine}(i)，有 $b = p + v$（$0 < v < p$）、$p > 3a$（因 $a/p < 2/7 < 1/3$）、
+$a < p$、$g < p$、$v = b - p < b - 3a$ 与 $b - 2a > p$。命题~\ref{prop:modp}(b) 与
+引理~\ref{lem:block-to-QDP} 已给出 $p \mid Q$ 及 $\sum_{y=0}^v C_y \equiv \sum_{i\in B_0} C_i \equiv 0 \pmod p$
+（因 $v < y < p$ 时 $\binom{p+v}{y} \equiv 0 \pmod p$）。由于 $p \nmid D$ 且 $DP \in \Z$，只需证 $P \in p\Zp$。
+
+因 $a, g < p$，多项式 $E$ 的系数在 $\Zp$ 中，故对一切 $0 \le y \le v$ 有
+$E(-p-y) \equiv E(-y) \pmod p$。由引理~\ref{lem:lucas} 及 $p$ 为奇数得
+\begin{equation}\label{eq:pairing}
+  C_{p+y} = (-1)^{p+y}\binom{p+v}{p+y} E(-p-y)
+  \equiv -(-1)^y \binom{v}{y} E(-y) = -C_y \pmod{p}.
+\end{equation}
+
+在左和 $\sum_{i=0}^{3a} C_i H_i$ 中，每个 $i \le 3a < p$ 满足 $H_i \in \Zp$。若 $v < 3a$，
+则 $v < i \le 3a$ 的项满足 $p \mid \binom{p+v}{i}$ 从而 $p \mid C_i$；若 $v \ge 3a$，
+则 $3a < i \le v$ 的项落于 $(3a, b-3a)$（因 $v < b - 3a$），从而 $C_i = 0$。故两种情形均有
+\[
+  \sum_{i=0}^{3a} C_i H_i \equiv \sum_{y=0}^{v} C_y H_y \pmod{p\Zp}.
+\]
+
+在右和 $\sum_{i=b-3a}^b C_i (H_i - H_b)$ 中，先考察 $b - 3a \le i < p$：由
+$b - 3a - v = p - 3a > 0$ 知 $i > v$（故 $p \mid \binom{p+v}{i}$），且
+$p < b - 2a \le i + a < p + a$，从而 $(i+a)\bmod p = i + a - p < a$，
+由引理~\ref{lem:lucas} 得 $p \mid \binom{i+a}{a}$，于是 $p^2 \mid C_i$。又因 $i < p < b < 2p$，
+和式 $H_b - H_i = \sum_{k=i+1}^b 1/k$ 仅含 $p$ 这一个 $p$ 的倍数，故 $v_p(H_i - H_b) = -1$，
+得 $C_i(H_i - H_b) \in p\Zp$。
+
+对余下下标 $i = p + y$（$\max(0, b-3a-p) \le y \le v$），凡 $0 \le y < b - 3a - p$ 均满足
+$3a < p + y < b - 3a$，从而 $C_{p+y} = 0$。此外，对一切 $0 \le y \le v$ 有
+\[
+  H_{p+y} - H_b = -\sum_{k=y+1}^{v} \frac{1}{p+k}
+  \equiv -\sum_{k=y+1}^{v} \frac{1}{k} = H_y - H_v \pmod{p\Zp}
+\]
+（因 $1 \le k \le v < p$）。结合~\eqref{eq:pairing} 得
+\[
+  P \equiv \sum_{y=0}^{v} C_y H_y - \sum_{y=0}^{v} C_y (H_y - H_v)
+    = H_v \sum_{y=0}^{v} C_y \equiv 0 \pmod{p\Zp},
+\]
+其中用到了 $H_v \in \Zp$（$v < p$）及 $\sum_{y=0}^v C_y \equiv 0 \pmod p$。
+\end{proof}
+
+% =============================================================================
+\section{$I$ 与 $Q$ 的显式解析界}
+\label{sec:analytic}
+% =============================================================================
+
+下面导出关于 $I$ 的显式上下界以及 $Q$ 的精确正项展开与紧上界，对全部七个剩余类
+$r \in \{0,\dots,6\}$ 均匀成立。对 $I$ 的估计使用 Robbins 的显式 Stirling
+不等式~\cite{Robbins1955}：对每个整数 $n \ge 1$，
+\begin{equation}\label{eq:robbins}
+  \sqrt{2\pi n}\left(\frac{n}{e}\right)^n < n!
+  < \sqrt{2\pi n}\left(\frac{n}{e}\right)^n \exp\!\left(\frac{1}{12n}\right).
+\end{equation}
+对 $Q$ 的估计则无需任何 Stirling 近似或积分。
+
+\subsection{正级数 $I$ 的显式界}
+沿用第~1~节记号 $f(t) = t\log t$，定义
+\[
+  F(t) := f(7) + 2f(t) - f(t-1) - f(t+3) + f(t+4) - f(t+7) \qquad (t > 1).
+\]
+其导数为
+\[
+  F'(t) = \log\frac{t^2(t+4)}{(t-1)(t+3)(t+7)},
+\]
+符号与 $t^2(t+4) - (t-1)(t+3)(t+7) = -5t^2 - 11t + 21$ 相同。故 $F$ 在 $(1,\infty)$ 上于
+$t_* = (\sqrt{541}-11)/10 \in (1.2259406, 1.2259407)$ 处取唯一极大值 $\lambda_I = F(t_*)$。
+此外，在 $(1,2)$ 上有 $2/t < 1/(t-1)$ 与 $1/(t+4) < 1/(t+3)$，故
+\[
+  F''(t) = \left(\frac{2}{t} - \frac{1}{t-1}\right)
+         + \left(\frac{1}{t+4} - \frac{1}{t+3}\right) - \frac{1}{t+7} < 0,
+\]
+从而 $F'$ 在 $(1,2)$ 上严格递减。经精确有理区间算术在 $t_*$ 的有理括弧处求值，得
+\begin{equation}\label{eq:Fstar-bounds}
+  -0.3263468 < \lambda_I = F(t_*) < -0.3263467.
+\end{equation}
+
+\begin{proposition}[$I$ 的显式上下界]\label{prop:I-bounds}
+对一切 $b = 7a + r$（$a \ge 1000$，$0 \le r \le 6$），均有
+\begin{equation}\label{eq:I-explicit}
+  a^{-3/2}\exp(a\lambda_I - 4)
+  < I
+  < \frac{1.5\times 10^5}{\sqrt{a}}\exp(a\lambda_I).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+记 $b = 7a + r$ 对应的 $R(k)$ 为 $R_r(k)$。对 $k \ge a + 1$，由~\eqref{eq:R-partial} 有
+\[
+  R_r(k) = \frac{b!}{a!\,g!}\,
+           \frac{((k-1)!)^2 (k+4a+r-1)!}{(k-a-1)!\,(k+3a)!\,(k+7a+r)!},
+\]
+与 $R_0(k)$（$b = 7a$，$g = a - 1$）作比得
+\[
+  \frac{R_r(k)}{R_0(k)}
+  = \prod_{j=1}^{r} \frac{(7a+j)(k+4a-1+j)}{(a-1+j)(k+7a+j)}.
+\]
+对任意 $a \ge 1$、$k \ge a + 1$ 及 $1 \le j \le 6$，有恒等式
+$(7a+j)(k+4a-1+j) - (a-1+j)(k+7a+j) = (6a+1)k + 3a(7a+j) > 0$，故每个因子均大于 $1$；
+同时 $\frac{k+4a-1+j}{k+7a+j} < 1$、$\frac{7a+1}{a} \le 8$，且对 $j \ge 2$ 有
+$\frac{7a+j}{a-1+j} \le 7$（因 $7 \le 6j$）。由此得
+\begin{equation}\label{eq:Rr-R0}
+  1 \le \frac{R_r(k)}{R_0(k)} \le 8\cdot 7^5 \qquad (0 \le r \le 6,\; k \ge a + 1).
+\end{equation}
+
+将 $R_0(k)$ 改写为无偏移阶乘比（各阶乘自变量均 $\ge 1$）：
+\[
+  R_0(k) = \frac{a(k-a)}{k^2(k+4a)}\,
+           \frac{(7a)!\,(k!)^2\,(k+4a)!}{(a!)^2\,(k-a)!\,(k+3a)!\,(k+7a)!}.
+\]
+因为 $7a + 2k + (k+4a) = 2a + (k-a) + (k+3a) + (k+7a)$，\eqref{eq:robbins} 中的 $e$ 与 $a^a$
+幂次完全抵消，得
+\begin{equation}\label{eq:R0-robbins}
+  R_0(k) = \frac{1}{\sqrt{2\pi}}
+           \sqrt{\frac{7a(k-a)}{k^2(k+4a)(k+3a)(k+7a)}}\,
+           \exp\bigl(a F(k/a) + \eta(k)\bigr),
+\end{equation}
+其中 $-\frac{1}{12}\bigl(\frac{2}{a} + \frac{1}{k-a} + \frac{1}{k+3a} + \frac{1}{k+7a}\bigr) < \eta(k) < \frac{1}{12}\bigl(\frac{1}{7a} + \frac{2}{k} + \frac{1}{k+4a}\bigr)$。
+
+先证上界。令 $t := k/a > 1$。因
+$(t-1)(t+7) = t^2 + 6t - 7 < t^2 + 7t + 12 = (t+3)(t+4)$ 且 $(t+7)/t < 8$，将~\eqref{eq:R0-robbins}
+乘以 $(k+7a-1)(k+7a) < a^2(t+7)^2$ 得
+\[
+  (k+7a-1)(k+7a)\sqrt{\frac{7a(k-a)}{k^2(k+4a)(k+3a)(k+7a)}}
+  < \sqrt{a}\sqrt{7\cdot\frac{(t-1)(t+7)}{(t+3)(t+4)}\cdot\left(\frac{t+7}{t}\right)^2}
+  < \sqrt{448\,a}.
+\]
+对 $a \ge 1000$ 与 $k \ge a + 1$，有
+$\eta(k) < \frac{1}{12a}\bigl(\frac{1}{7} + 2 + \frac{1}{5}\bigr) < \frac{1}{4a} \le \frac{1}{4000}$，
+故 $e^{\eta(k)} < 1.001$。利用 $F(k/a) \le \lambda_I$、伸缩级数
+$\sum_{k=a+1}^\infty \frac{1}{(k+7a-1)(k+7a)} = \frac{1}{8a}$ 以及~\eqref{eq:Rr-R0}，得
+\[
+  I \le 8\cdot 7^5 \sum_{k=a+1}^{\infty} R_0(k)
+    < 8\cdot 7^5 \cdot \frac{\sqrt{448/(2\pi)}\cdot 1.001\,\sqrt{a}}{8a}\,e^{a\lambda_I}
+    < \frac{1.5\times 10^5}{\sqrt{a}}\,e^{a\lambda_I}.
+\]
+
+再证下界。取 $k_0 := \lfloor t_* a\rfloor$。当 $a \ge 1000$ 时，有
+$k_0/a \in (t_* - 1/a, t_*] \subset [1.2249, 1.2260]$（从而 $k_0 \ge a + 1$）。
+由于 $F'$ 在 $(1,2)$ 上严格递减，对一切 $t \in [k_0/a, t_*]$ 均有
+$0 \le F'(t) \le F'(1.224) < 0.01$，由中值定理得 $a(\lambda_I - F(k_0/a)) < 0.01$。
+又 $k_0 - a \ge 0.2249\,a$ 给出 $\eta(k_0) > -1/a \ge -0.001$，且~\eqref{eq:R0-robbins} 中的平方根因子大于
+$\frac{1}{\sqrt{2\pi}}\sqrt{\frac{7\cdot 0.2249}{1.226^2 \cdot 5.226\cdot 4.226\cdot 8.226}}\, a^{-3/2} > 0.030\, a^{-3/2} > e^{-3.55} a^{-3/2}$。
+故 $I > R_r(k_0) \ge R_0(k_0) > a^{-3/2}\exp(a\lambda_I - 4)$。
+\end{proof}
+
+\subsection{$Q$ 的精确正性与二项式上界}
+我们利用 Chu--Vandermonde 恒等式将 $Q$ 化为全正二项式乘积之和（该恒等式最初在配套 Lean~4 包
+\texttt{v0.3.0} 中形式化），再由二项式定理一步给出紧上界。
+
+\begin{proposition}[$Q$ 的精确正性与显式上界]\label{prop:Q-bound}
+对一切整数 $b = 7a + r \ge 7$（$a = \lfloor b/7\rfloor \ge 1$，$0 \le r \le 6$），均有精确恒等式
+\begin{equation}\label{eq:Q-vand}
+  Q = \sum_{l=0}^{a} \binom{a}{l}\binom{b}{l}\binom{6a-l}{3a} > 0,
+\end{equation}
+以及显式上界
+\begin{equation}\label{eq:Q-explicit}
+  0 < Q < 3(a+1)\exp(a\lambda_Q),
+\end{equation}
+其中 $\alpha_* = (31-\sqrt{541})/10$，
+$\lambda_Q = \log\frac{7^7(6-\alpha_*)^6}{3^3(1-\alpha_*)(7-\alpha_*)^7(3-\alpha_*)^3} \in (6.5332153, 6.5332154)$。
+\end{proposition}
+
+\begin{proof}
+对每个 $0 \le i \le 3a$，有 $b - 3a - 1 - i = g + (3a - i)$ 且 $3a - i \ge 0$，由多项式二项式系数的上指标反转得
+\[
+  \binom{b-3a-1-i}{g} = \binom{g + 3a - i}{3a - i} = (-1)^{3a-i}\binom{-g-1}{3a-i}.
+\]
+因 $(-1)^{i+a}(-1)^{3a-i} = (-1)^{4a} = 1$，\eqref{eq:Ci} 化为
+$C_i = \binom{b}{i}\binom{i+a}{a}\binom{-g-1}{3a-i}$。按 Chu--Vandermonde 恒等式展开
+$\binom{i+a}{a} = \sum_{l=0}^a \binom{a}{l}\binom{i}{l}$（利用 $\binom{a}{a-l} = \binom{a}{l}$），
+并代入 $\binom{b}{i}\binom{i}{l} = \binom{b}{l}\binom{b-l}{i-l}$（$i < l$ 时 $\binom{i}{l} = 0$），
+交换求和次序得
+\[
+  Q = \sum_{l=0}^{a} \binom{a}{l}\binom{b}{l}
+      \sum_{i=l}^{3a} \binom{b-l}{i-l}\binom{-g-1}{(3a-l)-(i-l)}.
+\]
+对内层求和取 $X = b - l$、$Y = -g - 1$、$n = 3a - l$ 应用多项式 Chu--Vandermonde 恒等式
+$\sum_{m=0}^n \binom{X}{m}\binom{Y}{n-m} = \binom{X+Y}{n}$，并利用恒等关系 $b - g - 1 = 6a$，
+得内层和为 $\binom{6a-l}{3a-l} = \binom{6a-l}{3a}$，即证~\eqref{eq:Q-vand}。
+
+为证~\eqref{eq:Q-explicit}，注意对任意整数 $0 \le k \le n$ 与任意实数 $p \in (0,1)$，
+二项式定理给出 $\binom{n}{k} p^k (1-p)^{n-k} \le (p + (1-p))^n = 1$，即
+$\binom{n}{k} \le p^{-k}(1-p)^{-(n-k)}$。取
+\[
+  p_1 := \alpha_*,\qquad
+  p_2 := \frac{\alpha_*}{7},\qquad
+  p_3 := \frac{3}{6 - \alpha_*},
+\]
+三者均属于 $(0,1)$。对~\eqref{eq:Q-vand} 中每一项的三个二项式因子分别应用该不等式
+（利用 $b = 7a + r$ 与 $(6a - l) - 3a = 3a - l$），得
+\[
+  \binom{a}{l}\binom{b}{l}\binom{6a-l}{3a}
+  \le (1-p_2)^{-r}
+      \left[\frac{1}{(1-p_1)(1-p_2)^7 p_3^3 (1-p_3)^3}\right]^a
+      \left[\frac{(1-p_1)(1-p_2)(1-p_3)}{p_1 p_2}\right]^l.
+\]
+由于 $5\alpha_*^2 - 31\alpha_* + 21 = 0$，有精确恒等式
+\[
+  (1-\alpha_*)(7-\alpha_*)(3-\alpha_*) - \alpha_*^2(6-\alpha_*)
+  = 5\alpha_*^2 - 31\alpha_* + 21 = 0,
+\]
+故 $l$ 次幂的底数恒等于 $\frac{(1-\alpha_*)(7-\alpha_*)(3-\alpha_*)}{\alpha_*^2(6-\alpha_*)} = 1$。
+$a$ 次幂的底数直接化简为
+$\frac{7^7(6-\alpha_*)^6}{3^3(1-\alpha_*)(7-\alpha_*)^7(3-\alpha_*)^3} = e^{\lambda_Q}$。
+最后，$(1-p_2)^{-r} \le (1-p_2)^{-6} = (7/(7-\alpha_*))^6 < 2.0201 < 3$。
+对全部 $a + 1$ 个下标 $l = 0, \dots, a$ 求和即得~\eqref{eq:Q-explicit}。
+\end{proof}
+
+% =============================================================================
+\section{定理~\ref{thm:sep}、定理~\ref{thm:effective} 与推论~\ref{cor:rat-target} 的证明}
+\label{sec:assembly}
+% =============================================================================
+
+\begin{proof}[定理~\ref{thm:sep} 与推论~\ref{cor:rat-target} 的证明]
+当 $3a < x < b$ 时，定理~\ref{thm:sep}(a)--(b) 对一切 $b \ge 77$ 已由命题~\ref{prop:large-start}(a) 证得。
+下设 $0 \le x \le 3a$。
+
+\emph{显式部分（$b \ge 10{,}000{,}000$，即 $a \ge a_0 = 1{,}428{,}571$）。}
+取 $J = 13$、$\varepsilon = 1/15000$ 及 $G = G_{13,\varepsilon}(a)$。由命题~\ref{prop:GD-explicit}(a)，
+每个 $p \mid G$ 满足~\eqref{eq:p-cutoff}，故引理~\ref{lem:block-to-QDP} 及命题~\ref{prop:modp}、
+\ref{prop:modp2}、\ref{prop:largep} 给出 $G \mid Q$ 与 $G \mid DP$。取
+$\Delta := \exp(-0.980\,b) \le \exp(-6.860\,a)$。由命题~\ref{prop:I-bounds}、\ref{prop:Q-bound}、
+\eqref{eq:Fstar-bounds} 以及 $(\log(3(a+1)) + \frac{3}{2}\log a + 4)/a$ 在 $a \ge a_0$ 上递减
+（在 $a = a_0$ 处 $< 41/a_0 < 2.9\times 10^{-5}$），有
+\[
+  \frac{\log(Q\Delta) - \log I}{a}
+  < \lambda_Q - 6.860 - \lambda_I + \frac{41}{a_0}
+  < 6.5332154 - 6.860 + 0.3263468 + 0.000029
+  < -0.0004 < 0,
+\]
+故 $Q\Delta < I$，从而 $I + Q\Delta < 2I < \frac{3\times 10^5}{\sqrt{a}} e^{a\lambda_I}$。
+因 $3\times 10^5/\sqrt{a_0} < 251 < e^6$，由命题~\ref{prop:GD-explicit}(b)--(c) 与~\eqref{eq:Fstar-bounds}，
+在区间~1 与区间~2 中均有
+\[
+  \frac{1}{a}\log\left(\frac{D}{G}(I + Q\Delta)\right)
+  < \frac{\log D}{a} - \frac{\log G}{a} + \lambda_I + \frac{6}{a_0}
+  < -0.0101.
+\]
+故对任意整数 $1 \le q \le \exp(0.0014\, b)$（由 $b \le 7a + 6 \le (7 + 6/a_0)a$ 得
+$(\log q)/a \le 0.0014(7 + 6/a_0) < 0.00981 < 0.0101$，含 $q = 1$），有
+$\frac{qD}{G}(I + Q\Delta) < 1$。由引理~\ref{lem:criterion} 得定理~\ref{thm:sep}(b) 与
+推论~\ref{cor:rat-target}(b)。
+
+\emph{渐近部分。} 固定 $\kappa > \kappa_*$ 与 $0 < \eta < \eta_\infty$。取充分大的 $J$ 与充分小的
+$\varepsilon > 0$ 使 $\Phi_{J,\varepsilon} - 3 - \lambda_I > 7\eta$。当 $a$ 充分大时，每个素数
+$p \mid G_{J,\varepsilon}(a)$ 均满足 $p > a/(J-\varepsilon) > \max(7/\varepsilon, \sqrt{8a+6})$，
+故~\eqref{eq:p-cutoff} 成立，从而 $G_{J,\varepsilon}(a) \mid Q$ 且 $G_{J,\varepsilon}(a) \mid DP$。
+素数定理给出 $\log G_{J,\varepsilon}(a) = (\Phi_{J,\varepsilon} + o(1))a$ 与
+$\log D = (3 + o(1))a$，命题~\ref{prop:I-bounds} 与~\ref{prop:Q-bound} 给出
+$\log I = (\lambda_I + o(1))a$ 与 $\log Q \le (\lambda_Q + o(1))a$。令 $\Delta = \exp(-\kappa b) \le \exp(-7\kappa a)$，由
+$7\kappa > 7\kappa_* = \lambda_Q - \lambda_I$ 得
+$Q\Delta / I \le \exp\bigl((\lambda_Q - \lambda_I - 7\kappa + o(1))a\bigr) \to 0$ 及
+$\frac{qD}{G}(I + Q\Delta) \le \exp\bigl((7\eta + 3 - \Phi_{J,\varepsilon} + \lambda_I + o(1))a\bigr) \to 0$。
+引理~\ref{lem:criterion} 完成定理~\ref{thm:sep}(a) 与推论~\ref{cor:rat-target}(a) 的证明。
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:effective} 的证明]
+设 $(x,b,c)$ 满足~\eqref{eq:both-signs} 且 $b \ge b_0 := 10{,}000{,}000$。由命题~\ref{prop:large-start}(b)
+知 $0 \le x \le 3\lfloor b/7\rfloor$。记 $H_b - H_x = m \mp 1/c$（$m \in \Z$）；由
+$\gcd(mc \mp 1, c) = 1$ 得 $\den(H_b - H_x) = c$。对命题~\ref{prop:denom} 取 $K = 80$ 得
+\[
+  \log c \ge \vartheta(b) - \vartheta(b/80) - 10{,}300.
+\]
+若 $b_0 \le b \le 10^{19}$，则 $b/80 \ge 125{,}000 \ge 1423$，由 B\"uthe~\cite[定理~2]{Buthe2018}
+（$0 < x - \vartheta(x) \le 1.95\sqrt{x}$）得 $\vartheta(b) \ge b - 1.95\sqrt{b}$ 与
+$-\vartheta(b/80) > -b/80$，从而
+\[
+  \frac{\log c}{b} \ge \frac{79}{80} - \frac{1.95}{\sqrt{b_0}}
+                       - \frac{10{,}300}{b_0} > 0.98585 > 0.980.
+\]
+若 $b > 10^{19}$，则 $b/80 > 1.25\times 10^{17}$，联用 B\"uthe（$b/80 \le 10^{19}$ 时）与
+Dusart~\cite[定理~4.2]{Dusart2018} 得
+\[
+  \frac{\log c}{b} \ge \frac{79}{80} - 4.2\times 10^{-5}\left(1 + \frac{1}{80}\right)
+                       - \frac{10{,}300}{b_0} > 0.98642 > 0.980.
+\]
+从而 $\norm{H_b - H_x} \le 1/c < \exp(-0.980\,b)$，与定理~\ref{thm:sep}(b) 矛盾，证得~\eqref{eq:B0}。
+
+对满足 $\gcd(u,c) = 1$ 与 $H_b - H_x \pm u/c = m \in \Z$ 的四元组 $(x,b,c,u)$，仍有
+$\den(H_b - H_x) = c$，故当 $0 \le x \le 3\lfloor b/7\rfloor$、$b \ge b_0$ 且
+$u \le \exp(0.0058\,b)$ 时有
+$\norm{H_b - H_x} \le |H_b - H_x - m| = u/c \le u\exp(-0.98585\,b) < \exp(-0.980\,b)$，
+与定理~\ref{thm:sep}(b) 矛盾。渐近地，在命题~\ref{prop:denom} 中取充分大的 $K$ 得
+$\log c \ge (1 - 1/K - o(1))b$，与定理~\ref{thm:sep}(a) 对任意 $u \le \exp(0.020\,b)$ 矛盾
+（因 $1 - \kappa_* = 0.02006\dots > 0.020$），从而 $b$ 有界。结合命题~\ref{prop:large-start}(c)
+处理 $x > 3\lfloor b/7\rfloor$（推出 $b \le 200 b^{0.98} + 20 b^{0.49}$），在 $1 \le u \le b^{0.49}$
+时对全部 $0 \le x < b$ 给出 $b$ 的上界。由于每对 $(x,b)$ 唯一确定 $c = \den(H_b - H_x)$ 且限定 $u$
+的范围，上述情形下均仅有有限个四元组 $(x,b,c,u)$。
+\end{proof}
+
+% =============================================================================
+\section{经由精确整数区间验证的完全分类}
+\label{sec:classification}
+% =============================================================================
+
+为由定理~\ref{thm:effective} 导出定理~\ref{thm:complete}，我们仅用精确整数与有理数算术验证整个区间
+$1 \le b \le B := 10{,}000{,}000$。
+
+\begin{lemma}[交错 Euler--Maclaurin 括弧]\label{lem:EM}
+对任意整数 $n \ge 1$，令
+\[
+  S_{10}(n) := \frac{1}{2n} - \frac{1}{12n^2} + \frac{1}{120n^4}
+               - \frac{1}{252n^6} + \frac{1}{240n^8} - \frac{1}{132n^{10}}.
+\]
+设 $\gamma$ 为 Euler 常数，则
+\begin{equation}\label{eq:EM-bracket}
+  S_{10}(n) < H_n - \gamma - \log n < S_{10}(n) + \frac{691}{32{,}760\, n^{12}}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+由 $H_n - \gamma = \psi_{\Gamma}(n) + 1/n$，对双伽马函数应用渐近展开及其余项定理~\cite[式~(5.11.2) 与~\S5.11(ii)]{NIST2010}，得
+\[
+  H_n - \gamma - \log n
+  = \frac{1}{2n} - \sum_{k=1}^{5} \frac{B_{2k}}{2k\, n^{2k}} + R_5(n),
+\]
+其中 $B_{2k}$ 为第 $2k$ 个 Bernoulli 数，且对正实数 $n > 0$，余项 $R_5(n)$ 与首项略去项
+$-B_{12}/(12 n^{12}) = 691/(32{,}760\,n^{12}) > 0$（因 $B_{12} = -691/2730$）同号且绝对值更小。
+代入 $1 \le k \le 5$ 的 $-B_{2k}/(2k)$ 即得 $S_{10}(n)$ 与~\eqref{eq:EM-bracket}。
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:complete} 的证明]
+由定理~\ref{thm:effective}，\eqref{eq:both-signs} 的每个解满足 $b < B = 10{,}000{,}000$。
+分四步验证 $1 \le b \le B$。
+
+\emph{步骤~1：$1 \le b \le 500$ 的精确穷举。}
+对全部 $0 \le x < b \le 500$（$125{,}250$ 对）以精确既约分数计算 $H_b - H_x$，恰得定理~\ref{thm:complete}
+所列 $H_b - H_x + 1/c \in \Z$ 的六个解及 $H_b - H_x - 1/c \in \Z$（$b - x \ge 2$）的三个非平凡解。
+（负号且 $b - x = 1$ 时，$1/b - 1/c \in \Z$ 当且仅当 $b = c$。）
+
+\emph{步骤~2：$490 \le b \le B$ 的大起点排除。}
+由命题~\ref{prop:large-start}(b)，\eqref{eq:both-signs} 不存在 $b \ge 77$ 且 $x > 3\lfloor b/7\rfloor$ 的解。
+
+\emph{步骤~3：$490 \le b \le B$ 且 $0 \le x \le 3\lfloor b/7\rfloor$ 的 $64$ 位整数区间筛。}
+设 $(x,b,c)$ 为该范围内满足~\eqref{eq:both-signs} 的解。每个素数 $p \in (b/2, b]$ 满足
+$x < p \le b < 2p$，故 $p \mid \den(H_b - H_x) = c$，从而 $c \ge \prod_{b/2 < p \le b} p$。
+直接整数计算验证了对 $490 \le b \le 2{,}846$ 有 $\prod_{b/2 < p \le b} p \ge 2^{339} > 2^{58}$；
+对 $2{,}846 \le b \le B$（从而 $1{,}423 \le b/2 < b \le 10^7 < 10^{19}$），B\"uthe~\cite[定理~2]{Buthe2018} 给出
+$\vartheta(b) - \vartheta(b/2) > 0.5b - 1.95\sqrt{b} > 1{,}318 > 58\log 2$。
+故一切情形均存在 $m \in \Z$ 使 $|H_b - H_x - m| = 1/c < 2^{-58}$。
+
+取 $S := 2^{58}$，对 $1 \le k \le B$ 定义精确整数 $a_k := \lfloor S/k\rfloor$ 及前缀和
+$A_0 := 0$、$A_n := \sum_{k=1}^n a_k$（$1 \le n \le B$）。因 $A_B < 17\cdot 2^{58} < 2^{63}$，
+$A_n$ 在无符号 $64$ 位整数中无溢出。由 $a_k/S \le 1/k < (a_k+1)/S$ 对 $x < k \le b$ 求和得
+\[
+  \frac{A_b - A_x}{S} \le H_b - H_x < \frac{A_b - A_x + (b-x)}{S}.
+\]
+联立 $m - 1/S < H_b - H_x < m + 1/S$ 并利用 $A_b - A_x$ 与 $mS$ 的整性，得
+\[
+  mS - (b-x) \le A_b - A_x \le mS.
+\]
+记 $r_n := A_n \bmod S \in [0, S)$，则每个解必满足
+\begin{equation}\label{eq:sieve-cond}
+  0 \le (r_x - r_b) \bmod S \le b - x \le B.
+\end{equation}
+将 $(r_0, r_1, \dots, r_B)$ 非降排序后扫描所有循环间距 $\le B$ 的下标对（含模 $S$ 回绕），
+即可不遗漏地找出全部满足~\eqref{eq:sieve-cond} 的 $(x,b)$（$0 \le x < b \le B$）。
+该算法（\texttt{verify\_e288\_singleton\_complete.py}）耗时不足 $0.5$ 秒，返回 $490$ 个落于
+$490 \le b \le 10{,}000{,}000$ 与 $0 \le x \le 3\lfloor b/7\rfloor$ 的候选对，全部满足 $x \ge 434$。
+
+\emph{步骤~4：全部 $490$ 个候选对的精确有理排除。}
+对每个候选对 $(x,b)$，Euler 常数在
+$H_b - H_x = \log(b/x) + (H_b - \gamma - \log b) - (H_x - \gamma - \log x)$ 中抵消。
+经精确二进缩放 $b/x = 2^e q_0$（$1 \le q_0 \le 2$），写 $\log(b/x) = e\log 2 + \log q_0$，
+用带余项有理 $\operatorname{atanh}$ 级数
+\[
+  0 \le \log q_0 - 2\sum_{i=0}^{M-1}\frac{y^{2i+1}}{2i+1}
+    \le \frac{2 y^{2M+1}}{(2M+1)(1-y^2)}
+  \qquad \left(y = \frac{q_0-1}{q_0+1},\; M = 14\right)
+\]
+（其中 $\log 2$ 由同一级数在 $q_0 = 2$、$y = 1/3$ 处界定）结合引理~\ref{lem:EM}，得到精确有理区间
+$[\alpha_{x,b}, \beta_{x,b}] \ni H_b - H_x$。全部 $490$ 个区间均满足
+$\lfloor\alpha_{x,b}\rfloor = \lfloor\beta_{x,b}\rfloor$，且与左右相邻整数的距离至少为
+$2.6456\times 10^{-14} \gg 2^{-58}$（最接近整数的一对为
+$(x,b) = (85{,}947,\, 4{,}692{,}574)$，靠近 $m = 4$，对应 $e^4$ 的 Lim--Steinerberger 渐近分数）。
+由此证得 $490 \le b \le 10{,}000{,}000$ 中不存在~\eqref{eq:both-signs} 的解。结合步骤~1 与
+定理~\ref{thm:effective}，定理~\ref{thm:complete} 证毕。
+\end{proof}
+
+% =============================================================================
+\section{代码可用性、形式化范围与开放问题}
+\label{sec:remarks}
+% =============================================================================
+
+\subsection*{代码可用性与可复现性}
+配套验证脚本 \texttt{diagnostics/verify\_e288\_singleton\_complete.py} 与论文源码存档于仓库
+\url{https://github.com/AOZHIER/erdos-288-log-bounds}（版本 \texttt{v0.5.0}，概念 DOI
+\texttt{10.5281/zenodo.25368935}；早期使用双边 Chebyshev 界、以 $b_0 = 29{,}050{,}000$、
+$\kappa = 0.982$ 与 $B = 30{,}000{,}000$ 完成的版本存档为 \texttt{v0.4.0}，Zenodo DOI
+\texttt{10.5281/zenodo.25619559}）。执行
+\[
+  \texttt{python -B diagnostics/verify\_e288\_singleton\_complete.py --symbolic}
+\]
+可在 $2$ 秒内完整复现本文简化证明的全部有限有理认证、$168$ 个仿射顶点、精确 Vandermonde 恒等式~\eqref{eq:Q-vand}、
+$b_0 = 10{,}000{,}000$ 与 $\kappa = 0.980$ 两区间常数、$1 \le b \le 500$ 穷举、$490 \le b \le 2{,}846$
+素数乘积验证、$B = 10{,}000{,}000$ 的 $64$ 位整数筛与全部 $490$ 个候选对的精确有理排除，以及 SymPy
+符号校验（退出码~$0$，状态 \texttt{PASS\_TIER\_3}）。
+
+\subsection*{Lean~4 形式化范围}
+方程~\eqref{eq:singleton} 的非有效有限性及充分大 $b$ 的指数分离
+$\norm{H_b - H_x} > \exp(-0.99\,b)$ 已在配套 Lean~4.36.0 / Mathlib 包
+\texttt{erdos288-singleton} 与 \texttt{singleton-interval} 中零 \texttt{sorry} 形式化
+（版本 \texttt{v0.3.0}，DOI \texttt{10.5281/zenodo.25532621}；版本 \texttt{v0.3.1}，DOI
+\texttt{10.5281/zenodo.25552148}），包含 \texttt{Erdos288.SingletonForm.singleton\_finite\_harmonic}、
+\texttt{separation\_harmonic}（$159$ 条经审计声明，仅依赖标准公理）、正项 Vandermonde 展开~\eqref{eq:Q-vand}
+（\texttt{paperQ\_positive\_sum}）以及经 \texttt{leanchecker} 重放检验的闭区间变体
+\texttt{Erdos288.erdos\_288.variants.i2\_card\_eq\_1}。上述形式化未确定最大解。
+本文给出的显式结果（第~$\mathrm{II}_0$~带、$\kappa_* = 0.97993744\dots$、$b \ge 10{,}000{,}000$
+时的 $\kappa = 0.980$、推论~\ref{cor:rat-target}、负号情形及定理~\ref{thm:complete}）通过解析证明与上述精确脚本确立，
+尚未端到端形式化到 Lean~4。
+
+\subsection*{开放问题}
+\begin{enumerate}[label=\arabic*.]
+  \item \emph{双项尾与一般 Erd\H{o}s--Graham 问题~\#288。} 方程
+        $H_b - H_x + \frac{1}{c} + \frac{1}{c+1} \in \Z$ 仍开放，因
+        $\den(\frac{1}{c}+\frac{1}{c+1}) = c(c+1)$ 仅给出 $c \gg \exp(0.5 b)$，
+        弱于 $\exp(0.980\,b)$。
+  \item \emph{降低 $\kappa_*$。} 考虑参数化对称族
+        $E(z) = \binom{z-1}{da}\binom{z+b-Ma-1}{g}$（其中整数 $\beta, M, d \ge 1$ 满足
+        $d < 2M < \beta$，$b = \beta a$，$g = b - 2Ma - 1$；第~\ref{sec:form}~节对应
+        $(\beta, M, d) = (7, 3, 1)$）。对 $5 \le \beta \le 40$
+        的数值优化显示 $(\beta, M, d) = (7, 3, 1)$ 是唯一同时满足
+        $\frac{D}{G}I < 1$ 与 $\kappa_* < 1$ 的参数比。若能构造类似 Rhin 与
+        Viola~\cite{RhinViola2001} 的多变量积分或群作用将 $\kappa_*$ 降至 $1/2$ 以下，
+        即可解决双项尾情形 $h = 2$。
+\end{enumerate}
+
+\subsection*{致谢与声明}
+本文为高祺凯与袁奥的共同研究成果，按数学界惯例依姓氏拼音字母顺序署名。课题中全部统计、密度与反集中视角均归功于高祺凯；
+独立于右区间 $I_2$ 分离 $\norm{H_b - H_x}$ 的思路源于其 \emph{SE} 反集中框架，素数带密度积分~\eqref{eq:Phi-inf}
+源于其 \emph{EX-A1/EX-A2} 分母轮廓框架。作者感谢科任数学老师刘军（中国矿业大学）的指导与支持，
+并感谢班级助理董丰赫（中国矿业大学）对论文写作与表述给出的建议。
+在探索、独立核查、验证脚本编写、配套 Lean~4 形式化与文稿修订过程中使用了 AI 工具（GPT~6.3~Astra 与 Gemini~Neon）；
+作者独立核验了全部数学论证、引文与精确计算输出，并对论文内容承担全部责任。
+本研究系作者自主开展的研究，未获得任何外部基金资助。作者声明无利益冲突。
+
+\begin{thebibliography}{99}
+
+\bibitem{Boyd1994}
+D.~W. Boyd,
+\emph{A $p$-adic study of the partial sums of the harmonic series},
+Experiment.\ Math.\ \textbf{3} (1994), no.~4, 287--302.
+
+\bibitem{Buthe2018}
+J.~B\"uthe,
+\emph{An analytic method for bounding $\psi(x)$},
+Math.\ Comp.\ \textbf{87} (2018), no.~312, 1991--2009.
+
+\bibitem{Dusart2018}
+P.~Dusart,
+\emph{Explicit estimates of some functions over primes},
+Ramanujan J.\ \textbf{45} (2018), no.~1, 227--251.
+
+\bibitem{ErdosGraham1980}
+P.~Erd\H{o}s and R.~L. Graham,
+\emph{Old and New Problems and Results in Combinatorial Number Theory},
+Monographies de L'Enseignement Math\'ematique, vol.~28,
+Universit\'e de Gen\`eve, Geneva, 1980.
+
+\bibitem{ErdosNiven1946}
+P.~Erd\H{o}s and I.~Niven,
+\emph{Some properties of partial sums of the harmonic series},
+Bull.\ Amer.\ Math.\ Soc.\ \textbf{52} (1946), no.~4, 248--251.
+
+\bibitem{EswarathasanLevine1991}
+A.~Eswarathasan and E.~Levine,
+\emph{$p$-integral harmonic sums},
+Discrete Math.\ \textbf{91} (1991), no.~3, 249--257.
+
+\bibitem{Hata1990}
+M.~Hata,
+\emph{Legendre type polynomials and irrationality measures},
+J.\ Reine Angew.\ Math.\ \textbf{407} (1990), 99--125.
+
+\bibitem{Kurschak1918}
+J.~K\"ursch\'ak,
+\emph{A harmonikus sorr\'ol} (\emph{\"Uber die harmonische Reihe}),
+Mat.\ Fiz.\ Lapok \textbf{27} (1918), 299--300.
+
+\bibitem{LimSteinerberger2025}
+J.~Lim and S.~Steinerberger,
+\emph{On differences of two harmonic numbers},
+Mathematika \textbf{71} (2025), no.~2, e70009 (arXiv:2405.11354).
+
+\bibitem{Lucas1878}
+\'E.~Lucas,
+\emph{Th\'eorie des fonctions num\'eriques simplement p\'eriodiques},
+Amer.\ J.\ Math.\ \textbf{1} (1878), no.~2, 184--240; no.~3, 289--321.
+
+\bibitem{NIST2010}
+F.~W.~J. Olver, D.~W. Lozier, R.~F. Boisvert, and C.~W. Clark (eds.),
+\emph{NIST Handbook of Mathematical Functions},
+Cambridge University Press, Cambridge, 2010.
+
+\bibitem{RhinViola2001}
+G.~Rhin and C.~Viola,
+\emph{The group structure for $\zeta(3)$},
+Acta Arith.\ \textbf{97} (2001), no.~3, 269--293.
+
+\bibitem{Robbins1955}
+H.~Robbins,
+\emph{A remark on Stirling's formula},
+Amer.\ Math.\ Monthly \textbf{62} (1955), no.~1, 26--29.
+
+\bibitem{RosserSchoenfeld1962}
+J.~B. Rosser and L.~Schoenfeld,
+\emph{Approximate formulas for some functions of prime numbers},
+Illinois J.\ Math.\ \textbf{6} (1962), no.~1, 64--94.
+
+\bibitem{Sanna2016}
+C.~Sanna,
+\emph{On the $p$-adic valuation of harmonic numbers},
+J.\ Number Theory \textbf{166} (2016), 41--46.
+
+\bibitem{Shiu2016}
+P.~Shiu,
+\emph{The denominators of harmonic numbers},
+arXiv:1607.02863 (2016).
+
+\bibitem{Sondow2003}
+J.~Sondow,
+\emph{Criteria for irrationality of Euler's constant},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{131} (2003), no.~11, 3335--3344.
+
+\bibitem{Theisinger1915}
+L.~Theisinger,
+\emph{Bemerkung \"uber die harmonische Reihe},
+Monatsh.\ Math.\ Phys.\ \textbf{26} (1915), 132--134.
+
+\bibitem{WuChen2018}
+B.-L. Wu and Y.-G. Chen,
+\emph{On the denominators of harmonic numbers},
+C.\ R.\ Math.\ Acad.\ Sci.\ Paris \textbf{356} (2018), no.~2, 129--132.
+
+\bibitem{Zudilin2004}
+W.~Zudilin,
+\emph{Arithmetic of linear forms involving odd zeta values},
+J.\ Th\'eor.\ Nombres Bordeaux \textbf{16} (2004), no.~1, 251--291.
+
+\end{thebibliography}
+
+\end{document}

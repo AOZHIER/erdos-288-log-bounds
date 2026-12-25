@@ -28,13 +28,18 @@
 
 \numberwithin{equation}{section}
 
-\title[Exponential Separation of Harmonic Sums and Erd\H{o}s--Graham \#288]{%
-Uniform Exponential Separation of Interval Harmonic Sums\\
-and Complete Resolution of the Singleton-Tail Case\\
+\title[Exponential separation of harmonic sums and Erd\H{o}s--Graham \#288]{%
+Uniform exponential separation of interval harmonic sums\\
+and complete classification of the singleton-tail case\\
 of Erd\H{o}s--Graham Problem \#288}
 
-\author{Ao Yuan}
 \author{Qikai Gao}
+\address{China University of Mining and Technology, Tongshan District, Xuzhou, Jiangsu 221116, China}
+% \email{}
+
+\author{Ao Yuan}
+\address{China University of Mining and Technology, Tongshan District, Xuzhou, Jiangsu 221116, China}
+% \email{}
 
 \subjclass[2020]{Primary 11D68; Secondary 11J82, 11A07, 11B65, 11Y50.}
 \keywords{Harmonic numbers, Erd\H{o}s--Graham problem, Pad\'e-type linear forms,
@@ -46,193 +51,181 @@ generalized Lucas congruences, Diophantine approximation, Egyptian fractions.}
 
 \begin{abstract}
 Let $H_0 = 0$ and $H_n = \sum_{j=1}^n 1/j$ denote the $n$-th harmonic number,
-and let $\norm{y} = \min_{m\in\Z} |y-m|$ be the distance from $y\in\R$ to the
-nearest integer. By K\"ursch\'ak's theorem, $H_b - H_x \notin \Z$ whenever
-$0\le x<b$ and $(x,b)\neq (0,1)$, which trivially implies
-$\norm{H_b - H_x} \ge \lcm(1,\dots,b)^{-1} = \exp(-(1+o(1))b)$.
-In this paper we break the trivial denominator barrier uniformly in both
-endpoints: we construct a Pad\'e-type rational function with cancelled middle
-poles and establish six fractional-part prime zones (including a newly identified
-pointwise zone $(2/7,1/3)$ for $j\ge 1$ and a mod-$p^2$ first-order Lucas lift)
-yielding
-\[
-  \norm{H_b - H_x} > \exp(-\kappa b)
-\]
-uniformly for all $0\le x<b$, asymptotically for every $\kappa > \kappa_* = 0.9812725\dots$,
-and unconditionally with $\kappa = 0.982$ for every $b \ge 29{,}050{,}000$.
-An analogous separation holds against rational targets $m/q$ with exponentially
-growing denominators $q$.
+and let $\|y\| = \min_{m\in\mathbb{Z}} |y - m|$ be the distance from
+$y \in \mathbb{R}$ to the nearest integer. By K\"ursch\'ak's theorem,
+$H_b - H_x \notin \mathbb{Z}$ for all integers $0 \le x < b$ except
+$(x,b) = (0,1)$, which yields only the trivial denominator lower bound
+$\|H_b - H_x\| \ge \operatorname{lcm}(1,\dots,b)^{-1} = \exp(-(1+o(1))b)$.
+We improve this bound uniformly in both endpoints by constructing a Pad\'e-type
+rational function whose middle poles vanish and establishing divisibility over
+six prime fractional-part intervals, including a pointwise zone for primes
+$p < \lfloor b/7\rfloor$ with fractional part $\{\lfloor b/7\rfloor / p\} \in (2/7,1/3)$
+and a first-order Lucas lift modulo $p^2$. This yields
+$\|H_b - H_x\| > \exp(-\kappa b)$ uniformly for all $0 \le x < b$,
+asymptotically for every $\kappa > \kappa_* = 0.9799374\dots$ and explicitly
+with $\kappa = 0.980$ for all $b \ge 10{,}000{,}000$. The same linear form
+separates $H_b - H_x$ from rational numbers $m/q$ with exponentially growing
+denominators $q$ when $x \le 3\lfloor b/7\rfloor$.
 
-As our principal application, we resolve completely the singleton-tail case of
-Erd\H{o}s--Graham Problem~\#288: combining our explicit separation bound, a
-monotone-path prime denominator lower bound, a $2$-adic large-start obstruction,
-a self-contained proof that $H_b - H_x \neq 1/c$ for $b-x\ge 2$, and a
-rigorous integer-interval verification up to $b \le 30{,}000{,}000$, we prove
-unconditionally that for integers $0\le x<b$ and $c\ge 1$:
-\begin{enumerate}[label=(\roman*)]
-  \item $H_b - H_x + 1/c \in \Z$ has exactly six solutions, of which
-        $(x,b,c) = (0,3,6)$, $(1,3,6)$, and $(2,6,20)$ are the unique three
-        disjoint solutions ($c > b$);
-  \item $H_b - H_x - 1/c \in \Z$ with $b-x\ge 2$ has exactly three solutions,
-        of which $(0,4,12)$ and $(1,4,12)$ are the unique two disjoint solutions.
-\end{enumerate}
-The general two-interval conjecture of Erd\H{o}s and Graham (with both interval
-lengths unbounded) remains open.
+Combining the explicit separation bound with a monotone-path denominator lower
+bound, a $2$-adic obstruction for $x > 3\lfloor b/7\rfloor$, the Erd\H{o}s--Niven
+theorem on distinct harmonic sums, and an exact integer-interval verification
+up to $b \le 10{,}000{,}000$, we classify all integer solutions $(x,b,c)$
+($0 \le x < b$, $c \ge 1$) to $H_b - H_x \pm 1/c \in \mathbb{Z}$.
+For the plus sign there are exactly six solutions, of which $(0,3,6)$,
+$(1,3,6)$, and $(2,6,20)$ are the unique three disjoint solutions ($c > b$).
+For the minus sign with $b - x \ge 2$ there are exactly three solutions, of
+which $(0,4,12)$ and $(1,4,12)$ are the unique two disjoint solutions. The
+general two-interval problem of Erd\H{o}s and Graham remains open.
 \end{abstract}
 
 \maketitle
 
 % =============================================================================
-\section{Introduction and Main Results}
+\section{Introduction and main results}
 % =============================================================================
 
-Let $H_0 = 0$ and $H_n = \sum_{j=1}^n 1/j$ ($n\ge 1$) be the harmonic numbers.
-A classical theorem of Theisinger~\cite{Theisinger1915} states that $H_n$ is
-never an integer for $n>1$, and K\"ursch\'ak~\cite{Kurschak1918} extended this
-to show that no interval harmonic sum $H_b - H_x = \sum_{j=x+1}^b 1/j$ with
-$0\le x<b$ is an integer except $H_1 - H_0 = 1$. Erd\H{o}s and
-Niven~\cite{ErdosNiven1946} proved further that no two distinct interval
-harmonic sums can be equal.
+Let $H_0 = 0$ and $H_n = \sum_{j=1}^n 1/j$ ($n \ge 1$) be the harmonic numbers.
+Theisinger~\cite{Theisinger1915} proved that $H_n \notin \Z$ for every $n > 1$,
+and K\"ursch\'ak~\cite{Kurschak1918} extended this result to all interval
+harmonic sums $H_b - H_x = \sum_{j=x+1}^b 1/j$ ($0 \le x < b$) with
+$(x,b) \neq (0,1)$. Erd\H{o}s and Niven~\cite{ErdosNiven1946} proved that no
+two distinct nonempty intervals have equal harmonic sums.
 
-In their monograph~\cite[p.~34]{ErdosGraham1980}, Erd\H{o}s and Graham asked
-whether there are only finitely many pairs of finite nonempty intervals
-$I_1, I_2 \subset \N$ such that
+In~\cite[p.~34]{ErdosGraham1980}, Erd\H{o}s and Graham asked whether there are
+only finitely many pairs of finite nonempty intervals $I_1, I_2 \subset \Z_{\ge 1}$
+satisfying
 \begin{equation}\label{eq:EG288}
-  \sum_{n\in I_1} \frac{1}{n} + \sum_{n\in I_2} \frac{1}{n} \in \Z,
+  \sum_{n\in I_1} \frac{1}{n} + \sum_{n\in I_2} \frac{1}{n} \in \Z.
 \end{equation}
-a question now commonly known as \emph{Erd\H{o}s--Graham Problem~\#288}.
-Even the natural special case where the second interval is a singleton
-$I_2 = \{c\}$, i.e.\
+This question is known as Erd\H{o}s--Graham Problem~\#288. Even the
+singleton-tail case $I_2 = \{c\}$,
 \begin{equation}\label{eq:singleton}
   H_b - H_x + \frac{1}{c} \in \Z \qquad (0 \le x < b,\; c \ge 1),
 \end{equation}
-has remained open in full generality; three disjoint solutions
-$(x,b,c) = (0,3,6)$, $(1,3,6)$, $(2,6,20)$ are classically known
+has remained open for general $x, b, c$; three disjoint solutions
+$(x,b,c) = (0,3,6)$, $(1,3,6)$, and $(2,6,20)$ are classically known
 ($H_3 + 1/6 = 2$, $H_3 - H_1 + 1/6 = 1$, $H_6 - H_2 + 1/20 = 1$).
 
-A complementary quantitative problem concerns how closely a single interval
-harmonic sum $H_b - H_x$ can approach an integer. Recently, Lim and
-Steinerberger~\cite{LimSteinerberger2025} solved Erd\H{o}s--Graham
-Problem~\#314 in the upper-approximation direction, proving that there exist
-infinitely many pairs $(x_k, b_k)$ with
-$\lim_{k\to\infty} x_k^2 |H_{b_k} - H_{x_k} - 1| = 0$.
-In the opposite direction—uniform lower bounds on
-$\norm{H_b - H_x} = \min_{m\in\Z} |H_b - H_x - m|$—K\"ursch\'ak's theorem gives
-only the trivial denominator bound
+A complementary question asks how closely $H_b - H_x$ can approximate an
+integer. Lim and Steinerberger~\cite{LimSteinerberger2025} resolved
+Erd\H{o}s--Graham Problem~\#314 in the upper-approximation direction by showing
+that there exist infinitely many pairs $(x_k, b_k)$ with
+$\lim_{k\to\infty} x_k^2 |H_{b_k} - H_{x_k} - 1| = 0$. In the opposite
+direction, K\"ursch\'ak's theorem implies only the denominator bound
 \[
   \norm{H_b - H_x} \ge \frac{1}{\lcm(1,\dots,b)} = \exp\bigl(-(1+o(1))b\bigr)
-  \qquad ((x,b)\neq (0,1)).
+  \qquad ((x,b) \neq (0,1)),
 \]
-Any exponent strictly less than $1$ in the exponential lower bound breaks this
-trivial barrier and immediately controls~\eqref{eq:singleton}: when
-$x \le 3\lfloor b/7\rfloor$, primes $p\in(b/K,b]$ force the reduced denominator
-$c$ of $H_b - H_x = m - 1/c$ to satisfy $\log c \ge (1 - 1/K - o(1))b$,
-contradicting $\norm{H_b - H_x} = 1/c > \exp(-\kappa b)$ once $1 - 1/K > \kappa$.
+where $\norm{y} = \min_{m\in\Z} |y - m|$. Any uniform lower bound
+$\norm{H_b - H_x} > \exp(-\kappa b)$ with $\kappa < 1$ controls~\eqref{eq:singleton}:
+for $0 \le x \le 3\lfloor b/7\rfloor$, primes in $(b/K, b]$ force the reduced
+denominator $c$ of $H_b - H_x = m - 1/c$ to satisfy
+$\log c \ge (1 - 1/K - o(1))b$, contradicting $1/c > \exp(-\kappa b)$ once
+$1 - 1/K > \kappa$.
 
-To establish such a uniform exponential separation, we adapt the Pad\'e-type
-rational-function and denominator-reduction machinery developed in Diophantine
-approximation by Hata~\cite{Hata1990}, Rhin and Viola~\cite{RhinViola2001},
-Sondow~\cite{Sondow2003}, and Zudilin~\cite{Zudilin2004}. Unlike irrationality
-proofs for a single fixed constant, our construction must hold uniformly for all
-large $b$ (covering all seven residue classes modulo $7$) and uniformly for all
-starting points $0\le x<b$. Define $f(t) = t\log t$ for $t>0$ (with $f(0)=0$),
-let $t_* = (\sqrt{541}-11)/10 \in (1.2259406, 1.2259407)$ be the unique positive
-root of $-5t^2 - 11t + 21 = 0$, and set
+To obtain such a uniform bound, we construct a Pad\'e-type rational function
+inspired by denominator-reduction methods in Diophantine
+approximation~\cite{Hata1990, RhinViola2001, Sondow2003, Zudilin2004}. Unlike
+irrationality measures for a fixed constant, our construction must hold
+uniformly across all seven residue classes of $b \bmod 7$ and all starting
+points $0 \le x < b$. Define $f(t) = t\log t$ for $t > 0$ (with $f(0) = 0$),
+let $t_* = (\sqrt{541}-11)/10 \in (1.2259406, 1.2259407)$ be the unique
+positive root of $-5t^2 - 11t + 21 = 0$, put
+$\alpha_* := 2 - t_* = (31 - \sqrt{541})/10 \in (0.7740593, 0.7740594)$ (the
+unique root in $(0,1)$ of $5\alpha^2 - 31\alpha + 21 = 0$), and set
 \begin{align}
-  \lambda_I &:= f(7) + 2f(t_*) - f(t_*-1) - f(t_*+3) + f(t_*+4) - f(t_*+7)
-              \in (-0.3263468, -0.3263443), \label{eq:lamI}\\
-  \lambda_Q &:= f(7) + f(9/2) + 2f(1/2) - 3f(7/2)
-              \in (6.5425609, 6.5425610), \label{eq:lamQ}\\
-  \kappa_*  &:= \frac{\lambda_Q - \lambda_I}{7}
-              = 0.98127253\dots. \label{eq:kappastar}
+  \lambda_I &:= f(7) + 2f(t_*) - f(t_*-1) - f(t_*+3) + f(t_*+4) - f(t_*+7), \label{eq:lamI}\\
+  \lambda_Q &:= \log\frac{7^7(6-\alpha_*)^6}{3^3(1-\alpha_*)(7-\alpha_*)^7(3-\alpha_*)^3}, \label{eq:lamQ}\\
+  \kappa_*  &:= \frac{\lambda_Q - \lambda_I}{7}. \label{eq:kappastar}
 \end{align}
+Exact rational interval arithmetic gives $\lambda_I \in (-0.3263468, -0.3263467)$,
+$\lambda_Q \in (6.5332153, 6.5332154)$, and
+$\kappa_* = 0.97993744\dots < 0.980$.
 
-\begin{theorem}[Uniform Exponential Separation]\label{thm:sep}
+\begin{theorem}[Uniform exponential separation]\label{thm:sep}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
-  \item \emph{(Asymptotic form.)} For every $\kappa > \kappa_* = 0.98127253\dots$,
-        there exists $b_0(\kappa)$ such that for all integers $b \ge b_0(\kappa)$
-        and all $0 \le x < b$,
+  \item For every $\kappa > \kappa_* = 0.97993744\dots$, there exists
+        $b_0(\kappa)$ such that for all integers $b \ge b_0(\kappa)$ and all
+        $0 \le x < b$,
         \begin{equation}\label{eq:sep-asymp}
           \norm{H_b - H_x} > \exp(-\kappa b).
         \end{equation}
-  \item \emph{(Explicit unconditional form.)} For every integer
-        $b \ge 29{,}050{,}000$ and every integer $0 \le x < b$,
+  \item Explicitly, for every integer $b \ge 10{,}000{,}000$ and every integer
+        $0 \le x < b$,
         \begin{equation}\label{eq:sep-explicit}
-          \norm{H_b - H_x} > \exp(-0.982\, b).
+          \norm{H_b - H_x} > \exp(-0.980\, b).
         \end{equation}
 \end{enumerate}
 \end{theorem}
 
-The same linear form simultaneously separates $H_b - H_x$ (for $x\le 3\lfloor b/7\rfloor$)
-from rational numbers $m/q$ whose denominators $q$ grow exponentially in $b$.
-With our newly identified sixth prime zone (Row~$\mathrm{II}_0$ in
-Section~\ref{sec:primes}), the asymptotic arithmetic mass reaches
-$\Phi_\infty = 2.7932859\dots$, increasing the $I$-contraction margin
-$-(3 - \Phi_\infty + \lambda_I)$ from $0.0443$ to $0.1196$ (more than a factor
-of $2.7$) and yielding the following extension.
+The same linear form separates $H_b - H_x$ from rational numbers $m/q$ whose
+denominators grow exponentially in $b$. Including the sixth prime zone
+Row~$\mathrm{II}_0$ (Section~\ref{sec:primes}) increases the asymptotic
+arithmetic weight from $2.7398017\dots$ to $\Phi_\infty = 2.7932859\dots$ and
+raises the asymptotic contraction margin $\Phi_\infty - 3 - \lambda_I$ from
+$0.0661$ to $0.1196$.
 
-\begin{corollary}[Exponential Rational-Target Separation]\label{cor:rat-target}
+\begin{corollary}[Exponential rational-target separation]\label{cor:rat-target}
 Let $\eta_\infty := (\Phi_\infty - 3 - \lambda_I)/7 = 0.0170903\dots$.
 \begin{enumerate}[label=(\alph*)]
   \item For every $\kappa > \kappa_*$ and every $0 < \eta < \eta_\infty$,
-        for all sufficiently large $b$, all $0\le x\le 3\lfloor b/7\rfloor$,
-        all integers $1\le q\le \exp(\eta b)$, and all $m\in\Z$,
+        for all sufficiently large $b$, all $0 \le x \le 3\lfloor b/7\rfloor$,
+        all integers $1 \le q \le \exp(\eta b)$, and all $m \in \Z$,
         \[
           \left|H_b - H_x - \frac{m}{q}\right| > \exp(-\kappa b).
         \]
-  \item Explicitly, for all $b \ge 29{,}050{,}000$, all
-        $0\le x\le 3\lfloor b/7\rfloor$, all $1\le q\le \exp(10^{-4} b)$,
-        and all $m\in\Z$,
+  \item Explicitly, for all $b \ge 10{,}000{,}000$, all
+        $0 \le x \le 3\lfloor b/7\rfloor$, all $1 \le q \le \exp(0.0014\, b)$,
+        and all $m \in \Z$,
         \[
-          \left|H_b - H_x - \frac{m}{q}\right| > \exp(-0.982\, b).
+          \left|H_b - H_x - \frac{m}{q}\right| > \exp(-0.980\, b).
         \]
 \end{enumerate}
 \end{corollary}
 
-Combining Theorem~\ref{thm:sep}(b) with an explicit monotone-path denominator
-bound for primes in $(b/80,b]$ and elementary obstructions for $x > 3\lfloor b/7\rfloor$
-gives an unconditional effective bound on all singleton-tail solutions of both signs.
+Combining Theorem~\ref{thm:sep}(b) with an explicit denominator lower bound on
+primes in $(b/80, b]$ and elementary obstructions for $x > 3\lfloor b/7\rfloor$
+gives an explicit upper bound on $b$ for singleton-tail solutions of both signs.
 
-\begin{theorem}[Effective Finiteness for Singleton Tails]\label{thm:effective}
+\begin{theorem}[Effective finiteness for singleton tails]\label{thm:effective}
 Every integer triple $(x,b,c)$ with $0 \le x < b$ and $c \ge 1$ satisfying either
 \begin{equation}\label{eq:both-signs}
   H_b - H_x + \frac{1}{c} \in \Z
   \qquad\text{or}\qquad
   \left(H_b - H_x - \frac{1}{c} \in \Z \;\text{ and }\; b - x \ge 2\right)
 \end{equation}
-obeys the explicit upper bound
+obeys
 \begin{equation}\label{eq:B0}
-  b < 29{,}050{,}000.
+  b < 10{,}000{,}000.
 \end{equation}
-More generally, for any coprime positive integers $u, c$ with $1\le u\le b^{0.49}$,
-there are only finitely many triples $(x,b,c)$ with $0\le x<b$ satisfying
-$H_b - H_x + u/c \in \Z$; restricting to $0\le x\le 3\lfloor b/7\rfloor$, the
-same finiteness holds for both signs $\pm u/c$ uniformly up to
-$1\le u\le \exp(0.018\, b)$ (and explicitly $b < 29{,}050{,}000$ whenever
-$1\le u\le \exp(0.0047\, b)$).
+More generally, there are only finitely many integer quadruples $(x,b,c,u)$
+with $0 \le x < b$, $c \ge 1$, $\gcd(u,c) = 1$, and $1 \le u \le b^{0.49}$
+satisfying $H_b - H_x + u/c \in \Z$. Restricted to
+$0 \le x \le 3\lfloor b/7\rfloor$, there are only finitely many such quadruples
+for either sign $\pm u/c$ with $1 \le u \le \exp(0.020\, b)$, and every such
+quadruple with $1 \le u \le \exp(0.0058\, b)$ satisfies $b < 10{,}000{,}000$.
 \end{theorem}
 
-Because the effective threshold $29{,}050{,}000$ in~\eqref{eq:B0} is remarkably
-small—achieved without assuming the Riemann Hypothesis, using only two-sided
-explicit Chebyshev bounds of B\"uthe~\cite{Buthe2018} and
-Dusart~\cite{Dusart2018}—we are able to close the entire remaining range
-$1 \le b \le 30{,}000{,}000$ by a fast, completely rigorous, zero-floating-point
-integer-interval sorting sieve paired with exact rational Euler--Maclaurin
-enclosures (Section~\ref{sec:classification}). This settles the singleton-tail
-case of Erd\H{o}s--Graham Problem~\#288 completely.
+The bound~\eqref{eq:B0} is proved unconditionally using published Chebyshev
+estimates of B\"uthe~\cite{Buthe2018}, Dusart~\cite{Dusart2018}, and Rosser
+and Schoenfeld~\cite{RosserSchoenfeld1962}. Since $10{,}000{,}000$ lies well
+within direct computational range, we verify the remaining interval
+$1 \le b \le 10{,}000{,}000$ via an exact integer-interval sieve paired with
+certified rational Euler--Maclaurin bounds (Section~\ref{sec:classification}).
 
-\begin{theorem}[Complete Classification of Singleton-Tail Solutions]\label{thm:complete}
-Let $0\le x<b$ and $c\ge 1$ be integers.
+\begin{theorem}[Complete classification of singleton-tail solutions]\label{thm:complete}
+Let $0 \le x < b$ and $c \ge 1$ be integers.
 \begin{enumerate}[label=(\roman*)]
-  \item The equation $H_b - H_x + 1/c \in \Z$ has \emph{exactly six} solutions:
+  \item The equation $H_b - H_x + 1/c \in \Z$ has exactly six solutions:
         \begin{align*}
           \text{overlapping ($c \le b$):}\quad &(0,1,1),\; (0,2,2),\; (1,2,2),\\
           \text{disjoint ($c > b$):}\quad &(0,3,6),\; (1,3,6),\; (2,6,20).
         \end{align*}
-  \item The equation $H_b - H_x - 1/c \in \Z$ has, besides the trivial infinite
-        family $(b-1, b, b)$ ($b\ge 1$, giving $H_b - H_{b-1} - 1/b = 0$),
-        \emph{exactly three} solutions ($b - x \ge 2$):
+  \item Aside from the trivial family $(b-1, b, b)$ ($b \ge 1$, giving
+        $H_b - H_{b-1} - 1/b = 0$), the equation $H_b - H_x - 1/c \in \Z$ with
+        $b - x \ge 2$ has exactly three solutions:
         \begin{align*}
           \text{overlapping ($c \le b$):}\quad &(0,2,2),\\
           \text{disjoint ($c > b$):}\quad &(0,4,12),\; (1,4,12).
@@ -240,230 +233,174 @@ Let $0\le x<b$ and $c\ge 1$ be integers.
 \end{enumerate}
 \end{theorem}
 
-\subsection*{Key methodological improvements}
-Relative to preliminary drafts on singleton finiteness, this paper introduces
-five structural improvements that make both the explicit bound~\eqref{eq:B0}
-and the complete classification Theorem~\ref{thm:complete} possible:
-\begin{enumerate}[label=\arabic*.]
-  \item \emph{Sixth prime zone (Row~$\mathrm{II}_0$).} For $j = \lfloor a/p\rfloor \ge 1$
-        and $a/p - j \in (2/7, 1/3)$, we prove pointwise $p\mid C_i$ with $p\mid D$,
-        raising $\Phi_\infty$ by $\psi(4/3)-\psi(9/7) = 0.05348\dots$ and
-        increasing the $I$-contraction margin by $2.7\times$.
-  \item \emph{Real-part $\arctan$ integral replacing complex contour integration.}
-        In Section~\ref{sec:analytic}, we derive $|Q| \le \frac{b}{4}|R(-b/2)|$
-        directly from $\int_{-\infty}^\infty \frac{u}{u^2+y^2}\,dy = \pi\operatorname{sgn}(u)$,
-        eliminating Cauchy's residue theorem, semicircle arc estimates, and
-        half-integer Gamma asymptotics via a pure-integer factorial majorant $U(b)$.
-  \item \emph{Elementary large-start and minus-sign obstructions.}
-        A $3$-line K\"ursch\'ak $2$-adic bound ($b-x<2c$) eliminates $x>3\lfloor b/7\rfloor$
-        for all $b\ge 77$ without prime estimates, and a $6$-line self-contained
-        binomial/LCM argument proves $H_b - H_x \neq 1/c$ for all $b-x\ge 2$.
-  \item \emph{Monotone-path bad-prime bound.}
-        Instead of requiring $p$ to exceed every numerator of $H_k - H_l$
-        ($k\le 200$, which would require $b > 10^{89}$), we bound the total
-        logarithmic weight of all bad primes along the monotone staircase
-        $p \mapsto (\lfloor x/p\rfloor, \lfloor b/p\rfloor)$ for $K=80$ by
-        $114\times 82 = 9{,}348 < 10{,}000$, reducing this bottleneck below $10^6$.
-  \item \emph{Exact zero-floating-point finite certification.}
-        Using $64$-bit integer floor sums $A_n = \sum_{k=1}^n \lfloor 2^{58}/k\rfloor$
-        and sorting $A_n \bmod 2^{58}$, we exhaustively screen all
-        $4.5\times 10^{14}$ pairs $(x,b)$ with $0\le x<b\le 30{,}000{,}000$ in
-        under one second and certify all $13{,}286$ near-integer survivors in
-        exact rational arithmetic via a $5$-line self-contained alternating
-        Euler--Maclaurin bracket.
-\end{enumerate}
-
-\subsection*{Relation to literature on harmonic denominators and Erd\H{o}s \#288}
-The arithmetic of denominators of harmonic numbers has been studied extensively
+\subsection*{Relation to earlier work}
+The arithmetic of denominators of harmonic numbers has been studied in detail
 by Eswarathasan and Levine~\cite{EswarathasanLevine1991}, Boyd~\cite{Boyd1994},
-Shiu~\cite{Shiu2016}, Sanna~\cite{Sanna2016}, and Wu and Chen~\cite{WuChen2018}.
-Theorem~\ref{thm:sep} shows that, despite the possibility of prime cancellation
-in the numerators of $H_b - H_x$, the reduced denominator cannot cancel enough
-to bring $H_b - H_x$ within $\exp(-0.982\,b)$ of an integer. For the general
-two-interval Erd\H{o}s--Graham problem~\eqref{eq:EG288} with both lengths
-unbounded, our method does not directly apply when $|I_2| = h \ge 2$, because
-the reduced denominator $d$ of $\sum_{n\in I_2} 1/n$ satisfies only
-$h\log d \ge (1-o(1))b$, which does not force $\sum_{n\in I_2} 1/n < \exp(-0.982\,b)$.
+Shiu~\cite{Shiu2016}, Sanna~\cite{Sanna2016}, and Wu and
+Chen~\cite{WuChen2018}. Theorem~\ref{thm:sep} shows that prime cancellations in
+the numerators of $H_b - H_x$ cannot reduce the distance to the nearest integer
+below $\exp(-0.980\,b)$ for $b \ge 10{,}000{,}000$. To the extent documented in
+the published literature on harmonic numbers and Erd\H{o}s--Graham
+Problem~\#288, no prior third-party work proves a uniform exponential lower
+bound with $\kappa < 1$, an explicit upper bound on $b$ for~\eqref{eq:both-signs},
+or the complete classification Theorem~\ref{thm:complete}. For the general
+two-interval equation~\eqref{eq:EG288} with $|I_2| = h \ge 2$, the present
+method does not directly apply, because the reduced denominator $d$ of
+$\sum_{n\in I_2} 1/n$ satisfies only $h\log d \ge (1 - o(1))b$, which does not
+force $\sum_{n\in I_2} 1/n < \exp(-0.980\,b)$.
+
+\subsection*{Organization of the paper}
+Section~\ref{sec:elementary} proves the $2$-adic length bound, the exclusion of
+$x > 3\lfloor b/7\rfloor$ for $b \ge 77$ (using Erd\H{o}s and
+Niven~\cite[Theorem~2]{ErdosNiven1946} for the minus-sign case), and the
+monotone-path denominator lower bound for $K = 80$. Section~\ref{sec:form}
+introduces the rational function $R(z)$ and linear form $I = Q H_b - P$.
+Section~\ref{sec:primes} defines the six fractional-part prime zones (including
+Row~$\mathrm{II}_0$), verifies their affine residue inequalities, reduces
+divisibility of $Q$ and $DP$ to block congruences, and establishes two-regime
+explicit Chebyshev bounds on $\log G$ and $\log D$. Sections~\ref{sec:modp},
+\ref{sec:modp2}, and~\ref{sec:largep} prove first-order block divisibility,
+second-order block divisibility in Row~$\mathrm{III}$ via a modulo $p^2$ Lucas
+lift, and the $p > 3a$ pairing argument. Section~\ref{sec:analytic} bounds $I$
+by Robbins's Stirling inequalities and a telescoping majorant, and proves
+positivity and the sharp upper bound for $Q$ via an exact Chu--Vandermonde
+expansion and the binomial theorem. Section~\ref{sec:assembly} completes the
+proofs of Theorems~\ref{thm:sep}, \ref{thm:effective}, and
+Corollary~\ref{cor:rat-target}. Section~\ref{sec:classification} certifies the
+range $1 \le b \le 10{,}000{,}000$ in exact integer and rational arithmetic to
+prove Theorem~\ref{thm:complete}. Section~\ref{sec:remarks} summarizes
+reproducibility, Lean~4 formalization scope, and open problems.
 
 % =============================================================================
-\section{Elementary Obstructions and the Monotone-Path Denominator Bound}
+\section{Elementary obstructions and the monotone-path denominator bound}
 \label{sec:elementary}
 % =============================================================================
 
-Throughout the paper, $v_p(q)$ denotes the $p$-adic valuation of $q\in\Q^\times$,
-and for a reduced fraction $q = r/s$ with $s\ge 1$ and $\gcd(r,s)=1$ we write
-$\num(q) = r$ and $\den(q) = s$.
+Throughout the paper, $v_p(q)$ denotes the $p$-adic valuation of $q \in \Q^\times$,
+and $\Zp := \{r/s \in \Q : p \nmid s\}$ denotes the ring of $p$-integral
+rationals. For a reduced fraction $q = r/s$ with $s \ge 1$ and $\gcd(r,s) = 1$,
+we write $\num(q) = r$ and $\den(q) = s$.
 
 \begin{lemma}[K\"ursch\'ak $2$-adic length bound]\label{lem:2adic}
-Let $0\le x<b$, $c\ge 1$, and $u\in\Z$ satisfy $H_b - H_x + u/c \in \Z$.
+Let $0 \le x < b$, $c \ge 1$, and $u \in \Z$ satisfy $H_b - H_x + u/c \in \Z$.
 Then $b - x < 2c$.
 \end{lemma}
 
 \begin{proof}
-Let $e = \max\{v_2(k) : x < k \le b\}$. If $e = 0$, then $(x,b]$ contains no
-even integer, so $b - x = 1 < 2 \le 2c$. Suppose $e \ge 1$. There is a unique
-integer $n_0 \in (x,b]$ with $v_2(n_0) = e$: indeed, if $n_1 < n_2$ in $(x,b]$
-both had $v_2 = e$, writing $n_j = 2^e q_j$ with $q_1 < q_2$ odd yields an even
-integer $q_1 + 1 \in (q_1, q_2)$, so $2^e(q_1+1) \in (x,b]$ has $v_2 \ge e+1$,
-a contradiction. Consequently $v_2(H_b - H_x) = -e$. Since
-$c(H_b - H_x) \in \Z$, we have $v_2(c) \ge e$, whence $c \ge 2^e$. Moreover,
-$(x,b]$ contains no multiple of $2^{e+1}$, so $b - x \le 2^{e+1} - 1 < 2c$.
+Set $e = \max\{v_2(k) : x < k \le b\}$. If $e = 0$, then $(x,b]$ contains no
+even integer, so $b - x = 1 < 2 \le 2c$. Suppose $e \ge 1$. Following
+K\"ursch\'ak~\cite{Kurschak1918}, there is a unique integer $n_0 \in (x,b]$
+with $v_2(n_0) = e$: if $n_1 < n_2$ in $(x,b]$ both had $v_2 = e$, writing
+$n_j = 2^e q_j$ with $q_1 < q_2$ odd would yield an even integer
+$q_1 + 1 \in (q_1, q_2)$, so $2^e(q_1+1) \in (x,b]$ would have $v_2 \ge e+1$,
+a contradiction. Hence $v_2(H_b - H_x) = -e$. Since $c(H_b - H_x) \in \Z$, we
+obtain $v_2(c) \ge e$ and $c \ge 2^e$. Because $(x,b]$ contains no multiple of
+$2^{e+1}$, we conclude $b - x \le 2^{e+1} - 1 < 2c$.
 \end{proof}
-
-\begin{proposition}[Self-contained non-unit-fraction theorem]\label{prop:not-unit}
-There are no integers $0\le x<b$ with $L := b - x \ge 2$ and $c \ge 1$ such that
-$H_b - H_x = 1/c$.
-\end{proposition}
-
-\begin{proof}
-Suppose $H_b - H_x = 1/c$ with $L = b - x \ge 2$. Since
-$1/c = \sum_{k=x+1}^b 1/k > L/b$, we have $c < b/L$.
-
-\emph{Case 1: $b > 2x$.} By Bertrand's postulate (valid for all $b\ge 2$), there
-exists a prime $p$ with $b/2 < p \le b$. Then $x < b/2 < p \le b < 2p$, so $p$
-divides a unique integer in $(x,b]$ (namely $p$ itself). Hence
-$v_p(H_b - H_x) = -1$, so $p\mid c$ and $c \ge p > b/2 \ge b/L$, contradicting
-$c < b/L$.
-
-\emph{Case 2: $b \le 2x$.} Then $x \ge b - x = L$, so $b = x + L \ge 2L$.
-For each prime $p$, set $e_p = \max\{v_p(k) : x < k \le b\}$, and define
-\[
-  M_{\mathrm{big}} := \prod_{p^{e_p} > L} p^{e_p}.
-\]
-Whenever $p^{e_p} > L$, the interval $(x,b]$ of length $L$ contains at most one
-multiple of $p^{e_p}$, hence a unique integer $k_p \in (x,b]$ with
-$v_p(k_p) = e_p$. Thus $v_p(H_b - H_x) = -e_p$, so $p^{e_p} \mid c$. By
-coprimality, $M_{\mathrm{big}} \mid c$, and therefore $M_{\mathrm{big}} \le c < b/L$.
-
-Now fix any prime $p$ dividing $\prod_{k=x+1}^b k$, and choose one element
-$k_p \in (x,b]$ with $v_p(k_p) = e_p$. For each $r \ge 1$, the number of
-multiples of $p^r$ in $(x,b]$ is either $\lfloor L/p^r\rfloor$ or
-$\lfloor L/p^r\rfloor + 1$; in the latter case at least one multiple exists, so
-$e_p \ge r$ and $k_p$ itself is counted among them. Hence
-$(x,b]\setminus\{k_p\}$ contains at most $\lfloor L/p^r\rfloor$ multiples of
-$p^r$. Summing over $r\ge 1$ gives
-\[
-  \sum_{k=x+1}^b v_p(k) \le e_p + \sum_{r=1}^\infty \left\lfloor \frac{L}{p^r}\right\rfloor
-  = e_p + v_p(L!).
-\]
-Taking the product over all primes $p$ and separating $p^{e_p} > L$ from
-$p^{e_p} \le L$ yields
-\[
-  \prod_{k=x+1}^b k \le L! \cdot M_{\mathrm{big}} \cdot \prod_{p^{e_p} \le L} p^{e_p}
-  \le L! \cdot M_{\mathrm{big}} \cdot \lcm(1,\dots,L).
-\]
-Dividing by $L!$ and using $M_{\mathrm{big}} < b/L$ and $\binom{b}{L} = \frac{b}{L}\binom{b-1}{L-1}$,
-we obtain
-\[
-  \binom{2L-1}{L-1} \le \binom{b-1}{L-1} < \lcm(1,\dots,L).
-\]
-However, $\binom{2L-1}{L-1} > \lcm(1,\dots,L)$ for every $L\ge 2$: for
-$2\le L\le 11$ this is verified directly (e.g.\ $3>2$, $10>6$, $35>12$, \dots,
-$352{,}716 > 27{,}720$), while for $L\ge 12$ we have
-$\binom{2L-1}{L-1} = \frac{1}{2}\binom{2L}{L} \ge \frac{4^L}{2(2L+1)}$
-and, by Rosser--Schoenfeld~\cite[Theorem~12]{RosserSchoenfeld1962},
-$\lcm(1,\dots,L) = e^{\psi(L)} < e^{1.03883 L} < 2.826^L$, whereas
-$(4/2.826)^L > 4L + 2$ for all $L \ge 12$ (at $L=12$, $(4/2.826)^{12} = 64.66\dots > 50$).
-This contradiction completes the proof.
-\end{proof}
-
-\begin{remark}
-Proposition~\ref{prop:not-unit} is also an immediate corollary of Erd\H{o}s and
-Niven's theorem~\cite[Theorem~2]{ErdosNiven1946} (taking the second interval to
-be $\{c\}$); the $6$-line proof above keeps our treatment of~\eqref{eq:both-signs}
-completely self-contained.
-\end{remark}
 
 \begin{proposition}[Large-start exclusion for $b \ge 77$]\label{prop:large-start}
 Let $b \ge 77$, $a = \lfloor b/7\rfloor$, and $3a < x < b$.
 \begin{enumerate}[label=(\alph*)]
   \item We have $1/b \le H_b - H_x < 0.9$, and hence
-        $\norm{H_b - H_x} \ge 1/b > \exp(-0.982\,b)$.
-  \item There is no integer $c\ge 1$ satisfying~\eqref{eq:both-signs}.
-  \item More generally, if $u,c \ge 1$ with $\gcd(u,c)=1$ satisfy
-        $H_b - H_x + u/c \in \Z$, then $b \le 200 u^2 + 20 u$.
+        $\norm{H_b - H_x} \ge 1/b > \exp(-\kappa_* b) > \exp(-0.980\,b)$.
+  \item No integer $c \ge 1$ satisfies~\eqref{eq:both-signs}.
+  \item If $u, c \ge 1$ with $\gcd(u,c) = 1$ satisfy $H_b - H_x + u/c \in \Z$,
+        then $b \le 200 u^2 + 20 u$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-Since $a \ge 11$, $x \ge 3a+1$, and $b \le 7a+6$, integral comparison gives
+Because $a \ge 11$, $x \ge 3a + 1$, and $b \le 7a + 6$ (and
+$(7a+6)/(3a+1) = 7/3 + 11/(3(3a+1))$ decreases with $a$), integral comparison gives
 \[
   \frac{1}{b} \le H_b - H_x = \sum_{k=x+1}^b \frac{1}{k} < \int_x^b \frac{dt}{t}
   = \log\frac{b}{x} \le \log\frac{7a+6}{3a+1} \le \log\frac{83}{34} < 0.8925 < 0.9.
 \]
-Since $1/b \le 1/77 < 0.1$, we obtain $\norm{H_b - H_x} \ge 1/b > \exp(-0.982\,b)$,
-proving (a).
+Since $1/b \le 1/77 < 0.1$, we have $1 - (H_b - H_x) > 0.1 > 1/b$, and hence
+$\norm{H_b - H_x} \ge 1/b > \exp(-\kappa_* b) > \exp(-0.980\,b)$ (as
+$\log 77 < 4.35 < 75.45 < 77\kappa_*$ and $\kappa_* b - \log b$ increases for
+$b \ge 77$), proving (a).
 
-For (c) (and the plus sign of (b), taking $u=1$), suppose $H_b - H_x + u/c = m\in\Z$.
-Since $H_b - H_x + u/c > 0$, we have $m \ge 1$, so
-$u/c = m - (H_b - H_x) > 1 - 0.9 = 1/10$, hence $c < 10 u$.
-By Lemma~\ref{lem:2adic}, $b - x < 2c \le 20u - 1$. On the other hand,
-$H_b - H_x = (mc - u)/c \ge 1/c > 1/(10u)$ because $H_b - H_x > 0$.
-If $b > 200 u^2 + 20 u$, then $x + 1 = b - (b-x) + 1 > b - 20u > 200u^2$, so
+For (c) (and the plus sign of (b), taking $u = 1$), suppose
+$H_b - H_x + u/c = m \in \Z$. Since $H_b - H_x + u/c > 0$, we have $m \ge 1$,
+so $u/c = m - (H_b - H_x) > 1 - 0.9 = 1/10$, hence $c < 10 u$. By
+Lemma~\ref{lem:2adic}, $b - x < 2c \le 20u - 2$. On the other hand,
+$H_b - H_x = (mc - u)/c \ge 1/c > 1/(10u)$ because $H_b - H_x > 0$. If
+$b > 200 u^2 + 20 u$, then $x + 1 = b - (b-x) + 1 > b - 20u > 200u^2$, so
 \[
   H_b - H_x \le \frac{b - x}{x + 1} < \frac{20u}{200 u^2} = \frac{1}{10u} < H_b - H_x,
 \]
-a contradiction. For $u=1$, $b-x \le 17$ (since $c\le 9$) and $m=1$ forces
-$H_b - H_x = 1 - 1/c \ge 1/2$, while for $b \ge 77$,
-$H_b - H_x \le 17/(b-16) \le 17/61 < 1/2$, proving the plus-sign case of (b).
+a contradiction. When $u = 1$, we have $0 < H_b - H_x + 1/c < 0.9 + 1 = 1.9$,
+forcing $m = 1$; since $H_b - H_x = 1 - 1/c > 0$, we must have $2 \le c \le 9$,
+which gives $b - x \le 17$ and $H_b - H_x = 1 - 1/c \ge 1/2$, whereas for
+$b \ge 77$ we have $H_b - H_x \le 17/(b-16) \le 17/61 < 1/2$, proving the
+plus-sign case of (b).
 For the minus sign in (b), $0 < H_b - H_x < 0.9$ implies
-$-1 < H_b - H_x - 1/c < 0.9$, forcing $H_b - H_x - 1/c = 0$, which is impossible
-for $b-x\ge 2$ by Proposition~\ref{prop:not-unit}.
+$-1 < H_b - H_x - 1/c < 0.9$, forcing $H_b - H_x = 1/c$. Since $b - x \ge 2$,
+we cannot have $x < c \le b$ (otherwise $H_b - H_x > 1/c$ trivially); hence
+$(x,b]$ and $\{c\}$ are disjoint nonempty intervals of positive integers with
+equal harmonic sums, contradicting Erd\H{o}s and
+Niven~\cite[Theorem~2]{ErdosNiven1946}.
 \end{proof}
 
-Next we bound $\den(H_b - H_x)$ from below in the remaining range
-$0\le x\le 3\lfloor b/7\rfloor$, keeping track of bad primes cleanly.
+We next bound $\den(H_b - H_x)$ from below in the remaining range
+$0 \le x \le 3\lfloor b/7\rfloor$ by bounding the total logarithmic weight of
+primes that fail to divide $\den(H_b - H_x)$. Denote Chebyshev's prime-counting
+functions by $\vartheta(y) := \sum_{p \le y} \log p$ and
+$\psi(y) := \sum_{p^k \le y} \log p$ (summing over all prime powers
+$p^k \le y$, so $\log\lcm(1,\dots,n) = \psi(n)$ for every integer $n \ge 1$).
 
 \begin{proposition}[Monotone-path denominator bound]\label{prop:denom}
-Let $K \ge 2$ be an integer, let $b > K^2$, and let $0 \le x \le 3\lfloor b/7\rfloor$.
-Write $d = \den(H_b - H_x)$. Then
+Let $K \ge 2$ be an integer, let $b > K^2$, and let
+$0 \le x \le 3\lfloor b/7\rfloor$. Put $d = \den(H_b - H_x)$. Then
 \begin{equation}\label{eq:denom-general}
   \log d \ge \vartheta(b) - \vartheta(b/K)
-    - \bigl(K + \lfloor 3K/7\rfloor\bigr)\bigl(\log \lcm(1,\dots,K) + \log H_K\bigr),
+    - \bigl(K + \lfloor 3K/7\rfloor\bigr)\bigl(\psi(K) + \log H_K\bigr).
 \end{equation}
-where $\vartheta(y) = \sum_{p\le y}\log p$ is Chebyshev's first function.
 In particular, for $K = 80$ and every $b > 6{,}400$,
 \begin{equation}\label{eq:denom-80}
-  \log d \ge \vartheta(b) - \vartheta(b/80) - 10{,}000.
+  \log d \ge \vartheta(b) - \vartheta(b/80) - 10{,}300.
 \end{equation}
 \end{proposition}
 
 \begin{proof}
-Let $p$ be any prime in $(b/K, b]$. Since $b > K^2$, we have $p > K$ and $p^2 > b$.
-Put $k = \lfloor b/p\rfloor$ and $l = \lfloor x/p\rfloor$. Then $1 \le k < K$,
-and we claim $0 \le l < k$: if $p > b/2$ then $p > 3\lfloor b/7\rfloor \ge x$
-so $l = 0 < 1 = k$; if $p \le b/2$ then $kp > b - p \ge b/2 > x$ so $l < k$.
-Separating multiples of $p$ from non-multiples in $H_b - H_x$ yields
+Let $p$ be a prime in $(b/K, b]$. Since $b > K^2$, we have $p > K$ and
+$p^2 > b$. Set $k = \lfloor b/p\rfloor$ and $l = \lfloor x/p\rfloor$. Then
+$1 \le k < K$, and $0 \le l < k$: if $p > b/2$ then
+$p > 3\lfloor b/7\rfloor \ge x$ so $l = 0 < 1 = k$; if $p \le b/2$ then
+$kp > b - p \ge b/2 > x$ so $l < k$. Separating multiples of $p$ from
+non-multiples in $H_b - H_x$ yields
 \[
   p(H_b - H_x) = (H_k - H_l) + p \sum_{\substack{x < t \le b\\ p \nmid t}} \frac{1}{t}.
 \]
-Because $p > K > k$, $p$ does not divide $\den(H_k - H_l)$. Thus, whenever
-$p \nmid \num(H_k - H_l)$, we have $p(H_b - H_x) \equiv H_k - H_l \not\equiv 0 \pmod{p\Zp}$,
-so $v_p(H_b - H_x) = -1$ and $p \mid d$.
+Because $p > K > k$, the prime $p$ does not divide $\den(H_k - H_l)$. Thus,
+whenever $p \nmid \num(H_k - H_l)$, we have
+$p(H_b - H_x) \equiv H_k - H_l \not\equiv 0 \pmod{p\Zp}$, so
+$v_p(H_b - H_x) = -1$ and $p \mid d$.
 
-It remains to bound $\sum \log p$ over the ``bad'' primes $p\in(b/K,b]$ for which
-$p \mid \num(H_{\lfloor b/p\rfloor} - H_{\lfloor x/p\rfloor})$. As $p$ decreases
-through $(b/K, b]$, both $k = \lfloor b/p\rfloor$ and $l = \lfloor x/p\rfloor$
-are nondecreasing integer functions, starting from $(l,k) = (0,1)$ (or higher)
-and ending at $k \le K - 1$ and $l \le \lfloor K x/b\rfloor \le \lfloor 3K/7\rfloor$.
-Hence the pair $(l,k)$ takes at most
-$1 + (K-1) + \lfloor 3K/7\rfloor = K + \lfloor 3K/7\rfloor$ distinct values as
-$p$ varies over $(b/K, b]$. For each fixed pair $(l,k)$ with $0\le l<k\le K$,
-every bad prime $p$ with $(\lfloor x/p\rfloor, \lfloor b/p\rfloor) = (l,k)$
-divides the positive integer $\num(H_k - H_l)$, so the sum of $\log p$ over all
-such $p$ is at most
+It remains to bound $\sum \log p$ over the exceptional primes $p \in (b/K, b]$
+satisfying $p \mid \num(H_{\lfloor b/p\rfloor} - H_{\lfloor x/p\rfloor})$. As $p$ decreases through $(b/K, b]$, both $k = \lfloor b/p\rfloor$ and
+$l = \lfloor x/p\rfloor$ are nondecreasing integer functions satisfying
+$1 \le l + k \le (K - 1) + \lfloor 3K/7\rfloor$ (since $k \ge 1$, $k \le K - 1$,
+and $l \le \lfloor Kx/b\rfloor \le \lfloor 3K/7\rfloor$). Because $l + k$
+increases strictly at each new pair, $(l,k)$ assumes at most
+$(K - 1) + \lfloor 3K/7\rfloor < K + \lfloor 3K/7\rfloor$ distinct values. For each fixed pair $(l,k)$ with $0 \le l < k \le K$, every
+exceptional prime realizing $(l,k)$ divides the positive integer
+$\num(H_k - H_l)$, so the sum of $\log p$ over all such primes is at most
 \[
   \log \num(H_k - H_l) \le \log\bigl(\lcm(1,\dots,k)(H_k - H_l)\bigr)
-  \le \log \lcm(1,\dots,K) + \log H_K.
+  \le \psi(K) + \log H_K.
 \]
-Summing over all at most $K + \lfloor 3K/7\rfloor$ realized pairs yields~\eqref{eq:denom-general}.
-For $K = 80$, $K + \lfloor 3K/7\rfloor = 114$ and direct exact calculation gives
-$\log \lcm(1,\dots,80) + \log H_{80} < 82$, whence $114\times 82 = 9{,}348 < 10{,}000$
-(a dynamic-programming exact upper bound over all monotone paths is $5{,}773.2$).
+Summing over all at most $K + \lfloor 3K/7\rfloor$ realized pairs
+yields~\eqref{eq:denom-general}. For $K = 80$, we have
+$K + \lfloor 3K/7\rfloor = 114$; B\"uthe~\cite[Theorem~2]{Buthe2018} gives
+$\psi(80) \le 80 + 0.94\sqrt{80} < 88.41$, and integral comparison gives
+$H_{80} < 1 + \log 80 < 5.39$ ($\log H_{80} < 1.69$), whence
+$114 \times (88.41 + 1.69) = 10{,}271.4 < 10{,}300$.
 \end{proof}
 
 % =============================================================================
-\section{The Middle-Pole-Cancelled Rational Function and Linear Form}
+\section{The middle-pole-cancelled rational function and linear form}
 \label{sec:form}
 % =============================================================================
 
@@ -474,9 +411,9 @@ and write
   r := b - 7a \in \{0,1,\dots,6\},\qquad
   g := b - 6a - 1 = a + r - 1 \ge 0.
 \end{equation}
-Set $D := \lcm(1,\dots,3a)$. For $z\in\C$ and $j\in\N$, use the polynomial
-binomial convention $\binom{z}{j} := z(z-1)\cdots(z-j+1)/j!$ (with $\binom{z}{0}=1$).
-Define
+Set $D := \lcm(1,\dots,3a)$. For $z \in \C$ and $j \in \Z_{\ge 0}$, we use the
+polynomial binomial convention $\binom{z}{j} := z(z-1)\cdots(z-j+1)/j!$ (with
+$\binom{z}{0} = 1$). Define
 \begin{equation}\label{eq:ER-def}
   E(z) := \binom{z-1}{a}\binom{z+b-3a-1}{g}, \qquad
   R(z) := \frac{b!\,E(z)}{\prod_{i=0}^{b}(z+i)}.
@@ -493,10 +430,10 @@ where the residues are the integers
   C_i = (-1)^i \binom{b}{i} E(-i)
       = (-1)^{i+a} \binom{b}{i}\binom{i+a}{a}\binom{b-3a-1-i}{g} \in \Z.
 \end{equation}
-In particular, $C_i = 0$ for $3a+1 \le i \le b-3a-1$. Since
+In particular, $C_i = 0$ for $3a+1 \le i \le b-3a-1$. Because
 $\deg E = a + g = 2a + r - 1$ while the denominator of $R(z)$ in~\eqref{eq:ER-def}
 has degree $b + 1 = 7a + r + 1$, we have $R(z) = O_b(|z|^{-5a-2})$ as
-$|z|\to\infty$, and hence $\sum_{i=0}^b C_i = 0$.
+$|z| \to \infty$, and therefore $\sum_{i=0}^b C_i = 0$.
 
 Define
 \begin{equation}\label{eq:IQP}
@@ -506,47 +443,48 @@ Define
 \end{equation}
 
 \begin{lemma}[Linear-form identity and denominator clearing]\label{lem:form-basic}
-For every $b \ge 7$,
+For every $b \ge 7$:
 \begin{enumerate}[label=(\alph*)]
-  \item $R(k) = 0$ for $1\le k\le a$ and $R(k) > 0$ for all $k \ge a+1$;
+  \item $R(k) = 0$ for $1 \le k \le a$ and $R(k) > 0$ for all $k \ge a + 1$;
   \item $I = -\sum_{i=0}^b C_i H_i = Q H_b - P > 0$;
   \item $DP \in \Z$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Part (a) is immediate from~\eqref{eq:R-partial}. Since $\sum_{i=0}^b C_i = 0$,
-for every $N \ge 1$ we have
+Part (a) follows immediately from~\eqref{eq:R-partial}. Since
+$\sum_{i=0}^b C_i = 0$, for every $N \ge 1$ we have
 \[
   \sum_{k=1}^{N} R(k)
   = \sum_{i=0}^{b} C_i (H_{N+i} - H_i)
   = -\sum_{i=0}^{b} C_i H_i + \sum_{i=0}^{b} C_i (H_{N+i} - H_N).
 \]
-As $N\to\infty$, $H_{N+i} - H_N \to 0$ for each fixed $i\in[0,b]$, yielding
-$I = -\sum_{i=0}^b C_i H_i > 0$. Since $C_i = 0$ on $(3a, b-3a)$ and
-$\sum_{i=b-3a}^b C_i = -Q$,
+Letting $N \to \infty$, we have $H_{N+i} - H_N \to 0$ for each fixed
+$i \in [0,b]$, yielding $I = -\sum_{i=0}^b C_i H_i > 0$. Since $C_i = 0$ on
+$(3a, b-3a)$ and $\sum_{i=b-3a}^b C_i = -Q$,
 \[
   -\sum_{i=0}^{b} C_i H_i
   = -\sum_{i=0}^{3a} C_i H_i - \sum_{i=b-3a}^{b} C_i (H_i - H_b)
     - H_b \sum_{i=b-3a}^{b} C_i
   = Q H_b - P,
 \]
-proving (b). For (c), $D H_i \in \Z$ for $0\le i\le 3a$. For the right sum, put
-$j = b - i \in [0,3a]$. Differentiating the Vandermonde identity
-$\binom{b+t}{j} = \sum_{l=0}^j \binom{b}{j-l}\binom{t}{l}$ at $t=0$ (and noting
+proving (b). For (c), $D H_i \in \Z$ for $0 \le i \le 3a$. For the second sum,
+put $j = b - i \in [0,3a]$. Differentiating the Vandermonde identity
+$\binom{b+t}{j} = \sum_{l=0}^j \binom{b}{j-l}\binom{t}{l}$ at $t = 0$ (using
 $\left.\frac{d}{dt}\binom{b+t}{j}\right|_{t=0} = \binom{b}{j}(H_b - H_{b-j})$
-and $\left.\frac{d}{dt}\binom{t}{l}\right|_{t=0} = (-1)^{l-1}/l$ for $l\ge 1$) gives
+and $\left.\frac{d}{dt}\binom{t}{l}\right|_{t=0} = (-1)^{l-1}/l$ for $l \ge 1$)
+gives
 \begin{equation}\label{eq:vandermonde}
   \binom{b}{j}(H_b - H_{b-j}) = \sum_{l=1}^{j} \frac{(-1)^{l-1}}{l}\binom{b}{j-l}.
 \end{equation}
-Multiplying~\eqref{eq:vandermonde} by $D$ clears all denominators $1\le l\le j\le 3a$.
-Since $\binom{b}{b-j} = \binom{b}{j}$ divides $C_{b-j}$ in~\eqref{eq:Ci}, every
-term of $DP$ is an integer.
+Multiplying~\eqref{eq:vandermonde} by $D$ clears all denominators
+$1 \le l \le j \le 3a$. Since $\binom{b}{b-j} = \binom{b}{j}$ divides
+$C_{b-j}$ in~\eqref{eq:Ci}, every term of $DP$ is an integer.
 \end{proof}
 
 \begin{lemma}[Linear-form separation principle]\label{lem:criterion}
-Let $b \ge 7$, $0 \le x \le 3a$, $q \ge 1$, $m\in\Z$, and suppose $G \ge 1$ is
-an integer satisfying $G \mid Q$ and $G \mid DP$. If $\Delta > 0$ satisfies
+Let $b \ge 7$, $0 \le x \le 3a$, $q \ge 1$, $m \in \Z$, and suppose $G \ge 1$
+is an integer satisfying $G \mid Q$ and $G \mid DP$. If $\Delta > 0$ obeys
 \begin{equation}\label{eq:crit-hyp}
   |Q|\,\Delta < I \qquad\text{and}\qquad \frac{qD}{G}\bigl(I + |Q|\,\Delta\bigr) < 1,
 \end{equation}
@@ -554,29 +492,30 @@ then $|H_b - H_x - m/q| > \Delta$.
 \end{lemma}
 
 \begin{proof}
-Assume to the contrary that $|H_b - H_x - m/q| \le \Delta$, and set
+Suppose to the contrary that $|H_b - H_x - m/q| \le \Delta$, and define
 \[
-  J := \frac{qD}{G}\Bigl[I - Q\Bigl(H_b - H_x - \frac{m}{q}\Bigr)\Bigr]
-     = \frac{Q}{G}\cdot D(q H_x + m) - q\,\frac{DP}{G}.
+  \Lambda := \frac{qD}{G}\Bigl[I - Q\Bigl(H_b - H_x - \frac{m}{q}\Bigr)\Bigr]
+           = \frac{Q}{G}\cdot D(q H_x + m) - q\,\frac{DP}{G}.
 \]
-Because $x \le 3a$ gives $D H_x \in \Z$, and $G\mid Q$ while $G\mid DP$, we
-have $J \in \Z$. Yet~\eqref{eq:crit-hyp} forces $I - |Q|\Delta > 0$ and
-$J \le \frac{qD}{G}(I + |Q|\Delta) < 1$, so $0 < J < 1$, a contradiction.
+Because $x \le 3a$ gives $D H_x \in \Z$, and both $G \mid Q$ and $G \mid DP$
+hold, we have $\Lambda \in \Z$. Yet~\eqref{eq:crit-hyp} yields $I - |Q|\Delta > 0$
+and $\Lambda \le \frac{qD}{G}(I + |Q|\Delta) < 1$, so $0 < \Lambda < 1$, a contradiction.
 \end{proof}
 
 % =============================================================================
-\section{Six-Zone Prime Selection and Explicit Chebyshev Lower Bounds}
+\section{Six-zone prime selection and explicit Chebyshev lower bounds}
 \label{sec:primes}
 % =============================================================================
 
 Fix a margin parameter $\varepsilon \in (0, 1/1000]$ and a truncation depth
-$J \ge 1$; for our explicit theorems we take $\varepsilon = 1/15000$ and $J = 13$.
-Consider the six fractional-part zones listed in Table~\ref{tab:zones}.
+$J \ge 1$; for our explicit theorems we take $\varepsilon = 1/15000$ and
+$J = 13$. Consider the six fractional-part zones listed in Table~\ref{tab:zones}.
 
 \begin{table}[ht]
 \centering
 \caption{The six prime fractional-part zones for $a/p = j + t$ with
-$t \in [L+\varepsilon,\, U-\varepsilon]$ and $j_0 \le j < J$.
+$t \in [L+\varepsilon,\, U-\varepsilon]$ and $j_0 \le j < J$, where $j_0 = 1$
+for Row~$\mathrm{II}_0$ and $j_0 = 0$ for the other five rows.
 Row~$\mathrm{III}$ is contained in Row~$\mathrm{II}$ and contributes a second
 power of $p$. All other rows are pairwise disjoint.}
 \label{tab:zones}
@@ -595,7 +534,8 @@ $\mathrm{IV}$    & $4/5$ & $1$   & $0 \le j < J$ & $+1$ & Pointwise mod $p$ (\S\
 \end{table}
 
 For each prime $p$, let $s_p \in \{0,1,2\}$ denote the number of rows in
-Table~\ref{tab:zones} for which $p$ lies in the half-open interval
+Table~\ref{tab:zones} (each with its starting index $j_0 \in \{0,1\}$) for
+which $p$ lies in the half-open interval
 \begin{equation}\label{eq:prime-interval}
   \frac{a}{j + U - \varepsilon} < p \le \frac{a}{j + L + \varepsilon}
   \qquad\text{for some } j_0 \le j < J,
@@ -604,27 +544,28 @@ and define the common factor
 \begin{equation}\label{eq:G-def}
   G = G_{J,\varepsilon}(a) := \prod_{p} p^{s_p}.
 \end{equation}
-Since $0 < L + \varepsilon < U - \varepsilon < 1$ for every row, a prime $p$
-satisfying~\eqref{eq:prime-interval} automatically obeys
-$j = \lfloor a/p\rfloor$ and $t := (a \bmod p)/p \in [L+\varepsilon,\, U-\varepsilon)$.
-Moreover, every selected prime satisfies $p > a/(J-\varepsilon)$, so the cutoff
-condition
+Because $0 < L + \varepsilon < U - \varepsilon < 1$ in every row, any prime $p$
+satisfying~\eqref{eq:prime-interval} obeys $j = \lfloor a/p\rfloor$ and
+$t := (a \bmod p)/p \in [L+\varepsilon,\, U-\varepsilon)$. Moreover, every
+selected prime satisfies $p > a/(J-\varepsilon)$, so the cutoff condition
 \begin{equation}\label{eq:p-cutoff}
   p > \max\!\left(\frac{7}{\varepsilon},\; \sqrt{b+a}\right)
 \end{equation}
-holds for \emph{every} prime $p\mid G$ as soon as
+holds for all $p \mid G$ as soon as
 $a/(J-\varepsilon) \ge \max(7/\varepsilon,\, \sqrt{7a+6+a}+1)$.
 
 \subsection{Affine residue inequalities}
 For any selected prime $p$ satisfying~\eqref{eq:p-cutoff}, write
 $u = a \bmod p$, $e = g \bmod p$, $w = 3a \bmod p$, $z = (b-3a-1) \bmod p$,
 and $v = b \bmod p$, taking least nonnegative residues in $\{0,\dots,p-1\}$.
-Note $u = pt$. Because $0 \le r \le 6$ and $7/p < \varepsilon$, we have
-$e = u + r - 1 \in [0, p-1]$, $\lfloor g/p\rfloor = j$, and $z = (w+e)\bmod p$.
+Then $u = pt$. Because $t \in [L+\varepsilon, U-\varepsilon) \subset [\varepsilon, 1-\varepsilon)$,
+$0 \le r \le 6$, and $7/p < \varepsilon$ (so $6 < \varepsilon p$), we have
+$e = u + r - 1 \in [0, p-1]$, $\lfloor g/p\rfloor = j$, and (since
+$b - 3a - 1 = 3a + g$) $z = (w + e) \bmod p$.
 
 \begin{lemma}[Affine residue table]\label{lem:affine}
 Let $p$ be a prime satisfying~\eqref{eq:prime-interval} and~\eqref{eq:p-cutoff}.
-Then for every $r\in\{0,1,\dots,6\}$ the residues $(u,e,w,z,v)$ satisfy:
+For every $r \in \{0,1,\dots,6\}$, the residues $(u,e,w,z,v)$ satisfy:
 \begin{enumerate}[label=(\roman*)]
   \item \emph{Row $\mathrm{I}_1$:} $v = 7u + r - p$, $w = 3u$,
         $v > u + e$, $w + e + u \ge p - 1$, $p < b < 2p$ (when $j=0$),
@@ -645,11 +586,10 @@ Then for every $r\in\{0,1,\dots,6\}$ the residues $(u,e,w,z,v)$ satisfy:
 
 \begin{proof}
 Divide each inequality by $p$, setting $t = u/p \in [L+\varepsilon, U-\varepsilon]$
-and $\gamma = 1/p \in (0, \varepsilon/7)$. Every stated relation is affine in
-$(t, \gamma)$ for each fixed $r\in\{0,\dots,6\}$, so it suffices to check the
-four vertices $(t,\gamma) \in \{L+\varepsilon, U-\varepsilon\}\times\{0,\varepsilon/7\}$.
-For instance, in the new Row~$\mathrm{II}_0$ we have
-$t \in [2/7+\varepsilon, 1/3-\varepsilon]$, so
+and $\gamma = 1/p \in (0, \varepsilon/7)$. For each fixed $r \in \{0,\dots,6\}$,
+every stated relation is affine in $(t, \gamma)$, so it suffices to check the
+four corner vertices $(t,\gamma) \in \{L+\varepsilon, U-\varepsilon\}\times\{0,\varepsilon/7\}$.
+For Row~$\mathrm{II}_0$, where $t \in [2/7+\varepsilon, 1/3-\varepsilon]$, we have
 $2 + 7\varepsilon \le 7t + r\gamma \le 7/3 - 7\varepsilon + 6\varepsilon/7 < 3$,
 $1 + 1/7 + 4\varepsilon - \gamma \le 4t + (r-1)\gamma \le 4/3 - 4\varepsilon + 5\varepsilon/7 < 2$,
 $z - v = p - 3u - 1 \ge (3\varepsilon - \gamma)p > 0$, and $e - z = p - 3u > 0$.
@@ -657,48 +597,50 @@ In Row~$\mathrm{III}$,
 $z - v = (4u+r-1-2p)-(7u+r-4p) = 2p-3u-1$ and
 $e - 1 - z = (u+r-2)-(4u+r-1-2p) = 2p-3u-1$, while
 $2\ell < p - 1 - u \iff 5u > 3p - 1$, which holds since $5t \ge 3 + 5\varepsilon$.
-All $6\times 7\times 4 = 168$ affine vertices are verified directly (and checked
-in exact rational arithmetic by our companion script). Finally, for
-$j\ge 1$ in Row~$\mathrm{II}_0$ we have $p \le a/(9/7) < a < 3a$, and for
-Rows~$\mathrm{I}_2, \mathrm{II}, \mathrm{III}, \mathrm{IV}$ we have
+All $6 \times 7 \times 4 = 168$ affine vertices are verified directly (and
+confirmed in exact rational arithmetic by the companion verification script).
+Finally, for $j \ge 1$ in Row~$\mathrm{II}_0$ we have $p \le a/(9/7) < a < 3a$,
+and for Rows~$\mathrm{I}_2, \mathrm{II}, \mathrm{III}, \mathrm{IV}$ we have
 $L \ge 2/5 > 1/3$, so $p < 5a/2 < 3a$.
 \end{proof}
 
 \subsection{Block divisibility reduction}
 For each selected prime $p$, partition $[0,b]$ into blocks
-$B_h := \{i\in[0,b] : \lfloor i/p\rfloor = h\}$ ($h\ge 0$), and set
+$B_h := \{i \in [0,b] : \lfloor i/p\rfloor = h\}$ ($h \ge 0$), and put
 $B_h^- := B_h \cap [0,3a]$ and $B_h^+ := B_h \cap [b-3a, b]$.
-Sections~\ref{sec:modp}--\ref{sec:modp2} will prove that every selected prime
+Sections~\ref{sec:modp}--\ref{sec:modp2} prove that every selected prime
 satisfying~\eqref{eq:p-cutoff} obeys
 \begin{equation}\label{eq:block-target}
-  p^{s_p - 1} \mid C_i \quad (0\le i\le b), \qquad
-  \sum_{i\in B_h^\pm} C_i \equiv 0 \pmod{p^{s_p}} \quad \text{for every } h\ge 0.
+  p^{s_p - 1} \mid C_i \quad (0 \le i \le b), \qquad
+  \sum_{i\in B_h^\pm} C_i \equiv 0 \pmod{p^{s_p}} \quad \text{for every } h \ge 0.
 \end{equation}
 
 \begin{lemma}[From block congruences to $G\mid Q$ and $G\mid DP$]\label{lem:block-to-QDP}
-Suppose~\eqref{eq:block-target} holds for a selected prime $p$ satisfying~\eqref{eq:p-cutoff}.
-Then $p^{s_p} \mid Q$. Moreover, if $p \le 3a$, then $p^{s_p} \mid DP$.
+Suppose~\eqref{eq:block-target} holds for a selected prime $p$
+satisfying~\eqref{eq:p-cutoff}. Then $p^{s_p} \mid Q$. Moreover, if
+$p \le 3a$, then $p^{s_p} \mid DP$.
 \end{lemma}
 
 \begin{proof}
-Summing the $B_h^-$ congruences over all $h\ge 0$ gives
+Summing the $B_h^-$ congruences over all $h \ge 0$ gives
 $Q = \sum_h \sum_{i\in B_h^-} C_i \equiv 0 \pmod{p^{s_p}}$.
-Now assume $p \le 3a$. Since $p^2 > b$, we have $p\mid D$, $\lfloor b/p\rfloor < p$,
-and for every $0\le i\le b$ with $h = \lfloor i/p\rfloor$,
+Assume now that $p \le 3a$. Because $p^2 > b$, we have $p \mid D$,
+$\lfloor b/p\rfloor < p$, and for every $0 \le i \le b$ with $h = \lfloor i/p\rfloor$,
 \[
   p H_i - H_h = p \sum_{\substack{1\le t\le i\\ p\nmid t}} \frac{1}{t} \in p\Zp,
 \]
-with $H_h \in \Zp$ (as $h < p$). Because $p^{s_p - 1} \mid C_i$, it follows that
+with $H_h \in \Zp$ (as $h < p$). Since $p^{s_p - 1} \mid C_i$, it follows that
 $C_i(p H_i) \equiv C_i H_h \pmod{p^{s_p}\Zp}$ and
 $C_i(p H_i - p H_b) \equiv C_i(H_h - H_{\lfloor b/p\rfloor}) \pmod{p^{s_p}\Zp}$
-for every $i\in B_h$. Summing over $i\in B_h^-$ and $i\in B_h^+$ and applying~\eqref{eq:block-target}
-yields $pP \in p^{s_p}\Zp$. Since $D/p \in \Z$ and $DP \in \Z$
-(Lemma~\ref{lem:form-basic}(c)), we conclude $DP = (D/p)(pP) \in p^{s_p}\Zp \cap \Z = p^{s_p}\Z$.
+for every $i \in B_h$. Summing over $i \in B_h^-$ and $i \in B_h^+$ and
+applying~\eqref{eq:block-target} yields $pP \in p^{s_p}\Zp$. Since
+$D/p \in \Z$ and $DP \in \Z$ (Lemma~\ref{lem:form-basic}(c)), we conclude
+$DP = (D/p)(pP) \in p^{s_p}\Zp \cap \Z = p^{s_p}\Z$.
 \end{proof}
 
-By Lemma~\ref{lem:affine}, the \emph{only} selected primes with $p > 3a$ occur in
-Row~$\mathrm{I}_1$ with $j = 0$ (where $s_p = 1$). For those primes $p\nmid D$,
-so we prove $P \in p\Zp$ directly in Section~\ref{sec:largep}, which again gives
+By Lemma~\ref{lem:affine}, the only selected primes with $p > 3a$ occur in
+Row~$\mathrm{I}_1$ with $j = 0$ (where $s_p = 1$). For those primes $p \nmid D$;
+Section~\ref{sec:largep} proves $P \in p\Zp$ directly, which again gives
 $DP \in p\Zp \cap \Z = p\Z$.
 
 \subsection{Asymptotic and explicit bounds on $\log G$ and $\log D$}
@@ -709,8 +651,7 @@ For any fixed $J$ and $\varepsilon$, the Prime Number Theorem yields
   := \sum_{\text{6 rows}} \sum_{j=j_0}^{J-1}
      \left(\frac{1}{j + L + \varepsilon} - \frac{1}{j + U - \varepsilon}\right).
 \]
-As $J\to\infty$ and $\varepsilon\to 0^+$, this converges to the closed-form
-digamma constant
+As $J \to \infty$ and $\varepsilon \to 0^+$, this converges to
 \begin{equation}\label{eq:Phi-inf}
   \Phi_\infty
   = \sum_{\substack{\text{rows } \mathrm{I}_1, \mathrm{I}_2,\\ \mathrm{II}, \mathrm{III}, \mathrm{IV}}}
@@ -719,36 +660,39 @@ digamma constant
   = 2.79328592\dots,
 \end{equation}
 where $\psi_{\Gamma}(s) = \Gamma'(s)/\Gamma(s)$ is the digamma function
-(note that Row~$\mathrm{II}_0$ contributes $\psi_{\Gamma}(4/3)-\psi_{\Gamma}(9/7) = 0.0534842\dots$).
+(Row~$\mathrm{II}_0$ contributes $\psi_{\Gamma}(4/3) - \psi_{\Gamma}(9/7) = 0.0534842\dots$).
 
 For our explicit theorems we take $J = 13$ and $\varepsilon = 1/15000$, and
-cite two unconditional published Chebyshev bounds:
+apply three unconditional published Chebyshev bounds:
 \begin{itemize}
-  \item \emph{B\"uthe~\cite[Theorem~2]{Buthe2018}:}
+  \item B\"uthe~\cite[Theorem~2]{Buthe2018}:
         $|\psi(x) - x| \le 0.94\sqrt{x}$ for $11 < x \le 10^{19}$, and
-        $|\vartheta(x) - x| \le 1.95\sqrt{x}$ for $1423 \le x \le 10^{19}$;
-  \item \emph{Dusart~\cite[Theorem~4.2]{Dusart2018}:}
-        $|\vartheta(x) - x| \le 151.3\,x/(\log x)^4$ for all $x \ge 2$.
+        $0 < x - \vartheta(x) \le 1.95\sqrt{x}$ for $1423 \le x \le 10^{19}$;
+  \item Dusart~\cite[Theorem~4.2]{Dusart2018}:
+        $|\vartheta(x) - x| \le 151.3\,x/(\log x)^4$ for all $x \ge 2$;
+  \item Rosser and Schoenfeld~\cite[Theorem~9]{RosserSchoenfeld1962}:
+        $\vartheta(u) < 1.01624\,u < 2u$ for all $u > 0$.
 \end{itemize}
-Notice that for $x \ge 10^{19}$,
-$151.3/(\log 10^{19})^4 < 4.14\times 10^{-5} < 4.2\times 10^{-5}$, and using
-Chebyshev's elementary bound $\vartheta(u) < 2u$ ($u>0$) we also have
+For $x \ge 10^{19}$, Dusart's bound gives
+$|\vartheta(x) - x|/x \le 151.3/(\log 10^{19})^4 < 4.14 \times 10^{-5} < 4.2 \times 10^{-5}$,
+while Rosser and Schoenfeld's bound yields
 \[
   \psi(x) - \vartheta(x)
   = \sum_{k=2}^{\lfloor \log_2 x\rfloor} \vartheta(x^{1/k})
   < 2\bigl(x^{1/2} + (\log_2 x)\, x^{1/3}\bigr) < 10^{-6} x,
 \]
-so $\psi(x) < (1 + 4.3\times 10^{-5})x$ for all $x \ge 10^{19}$.
+so $\psi(x) < (1 + 4.3 \times 10^{-5})x$ for all $x \ge 10^{19}$.
 
 \begin{proposition}[Explicit bounds on $\log G$ and $\log D$]\label{prop:GD-explicit}
-Set $J = 13$, $\varepsilon = 1/15000$, and $a_0 = 4{,}150{,}000$.
-For every integer $a \ge a_0$:
+Set $J = 13$, $\varepsilon = 1/15000$, and $a_0 = 1{,}428{,}571$ (note that
+$b \ge 10{,}000{,}000$ implies $a = \lfloor b/7\rfloor \ge a_0$). For every
+integer $a \ge a_0$:
 \begin{enumerate}[label=(\alph*)]
-  \item Every prime $p\mid G_{13,\varepsilon}(a)$ satisfies~\eqref{eq:p-cutoff}.
+  \item Every prime $p \mid G_{13,\varepsilon}(a)$ satisfies~\eqref{eq:p-cutoff}.
   \item If $a_0 \le a \le 2\times 10^{18}$ (Regime~1), then
         \[
-          \frac{\log G_{13,\varepsilon}(a)}{a} \ge 2.675167, \qquad
-          \frac{\log D}{a} \le 3.000800.
+          \frac{\log G_{13,\varepsilon}(a)}{a} \ge 2.685166, \qquad
+          \frac{\log D}{a} \le 3.001363.
         \]
   \item If $a > 2\times 10^{18}$ (Regime~2), then
         \[
@@ -759,37 +703,39 @@ For every integer $a \ge a_0$:
 \end{proposition}
 
 \begin{proof}
-For $a \ge a_0$, the smallest band endpoint is
-$a/(13 - \varepsilon) > 319{,}232 > \max(1423,\, 7/\varepsilon = 105{,}000,\, \sqrt{8a+6}+1)$,
-while the largest band endpoint is $a/(1/5 + \varepsilon) < 5a$. This gives (a).
-From~\eqref{eq:prime-interval}--\eqref{eq:G-def},
+For $a \ge a_0$, the smallest band endpoint satisfies
+$a/(13 - \varepsilon) \ge a_0/(13 - \varepsilon) > 109{,}890 > \max(1423,\, 7/\varepsilon = 105{,}000)$
+and $a/(13 - \varepsilon) > \sqrt{8a+6} + 1$ (valid at $a = a_0$, where
+$109{,}890 > 3{,}382$, and preserved for all $a \ge a_0$ because
+$1/(13-\varepsilon) > 4/\sqrt{8a+6}$), while the largest band endpoint
+satisfies $a/(1/5 + \varepsilon) < 5a$. This proves (a). From~\eqref{eq:prime-interval}--\eqref{eq:G-def},
 \[
   \log G_{13,\varepsilon}(a)
   = \sum_{\text{6 rows}} \sum_{j=j_0}^{12}
     \left(\vartheta\!\left(\frac{a}{j+L+\varepsilon}\right)
         - \vartheta\!\left(\frac{a}{j+U-\varepsilon}\right)\right).
 \]
-Exact rational summation gives
-$\Phi_{13,\varepsilon} = 2.74856376\dots$,
+Exact rational summation gives $\Phi_{13,\varepsilon} = 2.74856376\dots$,
 $S_{\mathrm{lin}} := \sum \bigl(\frac{1}{j+L+\varepsilon} + \frac{1}{j+U-\varepsilon}\bigr) < 52.3852$,
-and
-$S_{\mathrm{sq}} := \sum \bigl((j+L+\varepsilon)^{-1/2} + (j+U-\varepsilon)^{-1/2}\bigr) < 76.6705$.
+and $S_{\mathrm{sq}}^+ := \sum (j+L+\varepsilon)^{-1/2} < 38.8584$.
 
 In Regime~1 ($a_0 \le a \le 2\times 10^{18}$), every argument of $\vartheta$
-(being at most $5a \le 10^{19}$) and $3a \le 6\times 10^{18} < 10^{19}$ lies in
-$[1423, 10^{19}]$, so B\"uthe's bounds give
+(at most $5a \le 10^{19}$) and $3a \le 6\times 10^{18} < 10^{19}$ lies in
+$[1423, 10^{19}]$. Applying B\"uthe's bounds
+$\vartheta(x_+) \ge x_+ - 1.95\sqrt{x_+}$ and $-\vartheta(x_-) > -x_-$ to each
+band gives
 \[
-  \frac{\log G}{a} \ge \Phi_{13,\varepsilon} - \frac{1.95\, S_{\mathrm{sq}}}{\sqrt{a_0}}
-  > 2.6751679, \qquad
-  \frac{\log D}{a} \le 3 + \frac{0.94\sqrt{3}}{\sqrt{a_0}} < 3.0007994.
+  \frac{\log G}{a} \ge \Phi_{13,\varepsilon} - \frac{1.95\, S_{\mathrm{sq}}^+}{\sqrt{a_0}}
+  > 2.6851668, \qquad
+  \frac{\log D}{a} \le 3 + \frac{0.94\sqrt{3}}{\sqrt{a_0}} < 3.0013622.
 \]
 In Regime~2 ($a > 2\times 10^{18}$), every argument $x$ of $\vartheta$ satisfies
-$x > a/13 > 1.53\times 10^{17}$: if $x \le 10^{19}$ then
+$x > a/13 > 1.53\times 10^{17}$: if $x \le 10^{19}$ then B\"uthe gives
 $|\vartheta(x)-x|/x \le 1.95/\sqrt{1.53\times 10^{17}} < 5\times 10^{-9} < 4.2\times 10^{-5}$,
-and if $x > 10^{19}$ then Dusart gives $|\vartheta(x)-x|/x < 4.2\times 10^{-5}$.
+and if $x > 10^{19}$ then Dusart's bound gives $|\vartheta(x)-x|/x < 4.2\times 10^{-5}$.
 Similarly, $3a > 6\times 10^{18}$, so whether $3a \le 10^{19}$ (B\"uthe:
 $(\psi(3a)-3a)/(3a) < 0.94/\sqrt{6\times 10^{18}} < 4\times 10^{-10}$) or
-$3a > 10^{19}$ (Dusart plus Chebyshev: $< 4.3\times 10^{-5}$), we have
+$3a > 10^{19}$ (Dusart plus Rosser--Schoenfeld: $< 4.3\times 10^{-5}$), we have
 $\psi(3a) < 3a(1 + 4.3\times 10^{-5})$. Hence
 \[
   \frac{\log G}{a} \ge \Phi_{13,\varepsilon} - 4.2\times 10^{-5}\, S_{\mathrm{lin}}
@@ -798,39 +744,29 @@ $\psi(3a) < 3a(1 + 4.3\times 10^{-5})$. Hence
 \]
 \end{proof}
 
-\begin{remark}
-Using the one-sided bound $\vartheta(x) < x$ ($0<x\le 10^{19}$) from
-B\"uthe~\cite{Buthe2018} together with the sharper upper bounds of
-Broadbent--Kadiri--Lumley--Ng--Wilk~\cite{BKLNW2021} lowers $a_0$ further to
-$1{,}127{,}882$ ($b_0 < 7.9\times 10^6$). Because our finite sieve in
-Section~\ref{sec:classification} certifies all $b \le 30{,}000{,}000$ in under
-four seconds, the two-sided B\"uthe--Dusart bound above is already ample and
-requires only two standard published inequalities.
-\end{remark}
-
 % =============================================================================
-\section{First-Order Block Divisibility and Incomplete-Block Splitting}
+\section{First-order block divisibility and incomplete-block splitting}
 \label{sec:modp}
 % =============================================================================
 
-We recall the generalized Lucas congruence for arbitrary (possibly negative)
-integer upper index.
+We recall the extension of Lucas's congruence~\cite{Lucas1878} to arbitrary
+(including negative) integer upper index.
 
 \begin{lemma}[Generalized Lucas congruence]\label{lem:lucas}
-Let $p$ be a prime, $M\in\Z$, $l\ge 0$, and $0\le s,e'<p$. Then
+Let $p$ be a prime, $M \in \Z$, $l \ge 0$, and $0 \le s, e' < p$. Then
 \begin{equation}\label{eq:lucas}
   \binom{Mp+s}{lp+e'} \equiv \binom{M}{l}\binom{s}{e'} \pmod{p}.
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-In the formal power series ring $\mathbb{F}_p[[X]]$, $(1+X)^p = 1+X^p$ is
-invertible, so $(1+X)^{Mp+s} = (1+X^p)^M (1+X)^s$ holds for every $M\in\Z$.
-Comparing coefficients of $X^{lp+e'}$ yields~\eqref{eq:lucas}.
+In the formal power series ring $\mathbb{F}_p[[X]]$, the series
+$(1+X)^p = 1 + X^p$ is invertible, so $(1+X)^{Mp+s} = (1+X^p)^M (1+X)^s$ holds
+for every $M \in \Z$. Comparing coefficients of $X^{lp+e'}$ gives~\eqref{eq:lucas}.
 \end{proof}
 
-Recall also the standard finite-difference identity: in any commutative ring,
-for any polynomial $f(Y)$ of degree $< N$,
+We also use the standard finite-difference identity: in any commutative ring,
+for every polynomial $f(Y)$ of degree $< N$,
 \begin{equation}\label{eq:findiff}
   \sum_{y=0}^{N} (-1)^y \binom{N}{y} f(y) = 0.
 \end{equation}
@@ -839,87 +775,90 @@ for any polynomial $f(Y)$ of degree $< N$,
 Let $p$ be a selected prime satisfying~\eqref{eq:p-cutoff}.
 \begin{enumerate}[label=(\alph*)]
   \item If $p$ belongs to Row~$\mathrm{II}_0$, $\mathrm{II}$, or $\mathrm{IV}$,
-        then $p \mid C_i$ for every $0\le i\le b$.
+        then $p \mid C_i$ for every $0 \le i \le b$.
   \item If $p$ belongs to Row~$\mathrm{I}_1$ or $\mathrm{I}_2$, then
         $\sum_{i\in B_h} C_i \equiv \sum_{i\in B_h^-} C_i \equiv \sum_{i\in B_h^+} C_i \equiv 0 \pmod{p}$
-        for every $h\ge 0$.
+        for every $h \ge 0$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-Write $i = hp + y$ with $0\le y<p$, extending $C_i = 0$ for $i > b$.
+Write $i = hp + y$ with $0 \le y < p$, extending $C_i = 0$ for $i > b$.
 Applying Lemma~\ref{lem:lucas} to the three binomial coefficients
 $\binom{b}{i}$, $\binom{i+a}{a}$, and $\binom{b-3a-1-i}{g}$ in~\eqref{eq:Ci}
 shows that $C_{hp+y} \not\equiv 0 \pmod{p}$ requires simultaneously
 \begin{equation}\label{eq:nonzero-cond}
   y \le v, \qquad y \le p - 1 - u, \qquad (z - y)\bmod p \ge e.
 \end{equation}
-Indeed: $\binom{b}{hp+y} \equiv \binom{\lfloor b/p\rfloor}{h}\binom{v}{y}\pmod p$
-vanishes for $y > v$; if $y > p - 1 - u$ then $y + u \ge p$, so the low base-$p$
-digit of $i+a$ is $y+u-p < u$, making $\binom{i+a}{a}\equiv 0\pmod p$; and the
-low base-$p$ digit of $b-3a-1-i$ is $(z-y)\bmod p$, which must be at least
-$e = g\bmod p$.
+Indeed, $\binom{b}{hp+y} \equiv \binom{\lfloor b/p\rfloor}{h}\binom{v}{y}\pmod p$
+vanishes for $y > v$; if $y > p - 1 - u$ then $y + u \ge p$, so the low
+base-$p$ digit of $i + a$ is $y + u - p < u$, giving $\binom{i+a}{a} \equiv 0\pmod p$;
+and the low base-$p$ digit of $b - 3a - 1 - i$ is $(z - y) \bmod p$, which
+must be at least $e = g \bmod p$.
 
 \emph{Proof of (a).} In Rows~$\mathrm{II}_0$ and $\mathrm{II}$,
-Lemma~\ref{lem:affine}(ii),(iv) gives $0\le v < z < e < p$. Thus every
-$0\le y\le v$ obeys $0 < z - v \le z - y \le z < e$, violating the third
+Lemma~\ref{lem:affine}(ii),(iv) gives $0 \le v < z < e < p$. Thus every
+$0 \le y \le v$ satisfies $0 < z - v \le z - y \le z < e$, violating the third
 condition in~\eqref{eq:nonzero-cond}. In Row~$\mathrm{IV}$,
-Lemma~\ref{lem:affine}(vi) gives $p-1-u \le z < e < p$, so every
-$0\le y\le p-1-u$ again obeys $0 \le z - y \le z < e$. Hence $p\mid C_i$
-for all $0\le i\le b$.
+Lemma~\ref{lem:affine}(vi) gives $p - 1 - u \le z < e < p$, so every
+$0 \le y \le p - 1 - u$ satisfies $0 \le z - y \le z < e$. Hence $p \mid C_i$
+for all $0 \le i \le b$.
 
 \emph{Proof of (b).} Suppose $p$ lies in Row~$\mathrm{I}_1$ or $\mathrm{I}_2$.
-Write $b - 3a - 1 = m_0 p + z$ with $m_0\in\Z$. Consider $0\le y\le \min(v,p-1-u)$:
+Set $m_0 := \lfloor (b - 3a - 1)/p\rfloor$, so $b - 3a - 1 = m_0 p + z$.
+For $0 \le y \le \min(v, p-1-u)$, we have $y + u \le p - 1$ and hence
+$\binom{i+a}{a} \equiv \binom{h+j}{j}\binom{u+y}{u} \pmod p$ by
+Lemma~\ref{lem:lucas}; we split into two cases:
 \begin{itemize}
   \item If $w + e < p$, then $z = w + e$. By Lemma~\ref{lem:affine}(i),(iii),
         $z = w + e \ge p - 1 - u \ge y$, so $b - 3a - 1 - i = (m_0 - h)p + (z-y)$
-        has constant high digit $m_0 - h$ throughout $B_h$ and low digit $z-y$.
-        Non-vanishing requires $z - y \ge e$, i.e.\ $y \le w$.
+        has constant high digit $m_0 - h$ across $B_h$ and low digit $z - y$.
+        Non-vanishing requires $z - y \ge e$, namely $y \le w$.
   \item If $w + e \ge p$, then $z = w + e - p < e$. For $y \le z$, both the
         actual low digit $z - y$ and $\binom{z-y}{e}$ vanish modulo $p$
-        (as $0\le z-y<e$). For $y > z$, $b - 3a - 1 - i = (m_0-h-1)p + (p+z-y)$
-        has constant high digit $m_0 - h - 1$ throughout $B_h$ and low digit
-        $p + z - y$, which is $\ge e$ if and only if $y \le w$. Because $e < p$,
+        (as $0 \le z - y < e$). For $y > z$, $b - 3a - 1 - i = (m_0-h-1)p + (p+z-y)$
+        has constant high digit $m_0 - h - 1$ across $B_h$ and low digit
+        $p + z - y$, which is $\ge e$ if and only if $y \le w$. Since $e < p$,
         $\binom{p+z-y}{e} \equiv \binom{z-y}{e}\pmod p$.
 \end{itemize}
-In both cases, for every $h\ge 0$, all terms $C_{hp+y}$ with $C_{hp+y}\not\equiv 0\pmod p$
-satisfy $y \le w$, and $\sum_{i\in B_h} C_i \bmod p$ equals a constant
-independent of $y$ (depending only on $h$) multiplied by
+In both cases, for every $h \ge 0$, every term $C_{hp+y}$ with
+$C_{hp+y} \not\equiv 0 \pmod p$ satisfies $y \le w$, and
+$\sum_{i\in B_h} C_i \bmod p$ equals a constant depending only on $h$ times
 \[
   \sum_{y=0}^{v} (-1)^y \binom{v}{y}\binom{u+y}{u}\binom{z-y}{e}.
 \]
-Here extending the upper limit from $\min(v,p-1-u)$ to $v$ is valid because
-$\binom{u+y}{u}\equiv 0\pmod p$ whenever $p-u \le y < p$, and even in the final
-block $h = \lfloor b/p\rfloor$ the block ends at $y = v$. Since
+Extending the upper limit from $\min(v, p-1-u)$ to $v$ is valid because
+$\binom{u+y}{u} \equiv 0 \pmod p$ whenever $p - u \le y < p$, and even in the
+final block $h = \lfloor b/p\rfloor$ the block ends at $y = v$. Since
 $\binom{u+y}{u}\binom{z-y}{e}$ is a polynomial in $y$ of degree $u + e < v$
-(Lemma~\ref{lem:affine}(i),(iii)),~\eqref{eq:findiff} gives
-$\sum_{i\in B_h} C_i \equiv 0 \pmod p$ for every $h\ge 0$.
+(Lemma~\ref{lem:affine}(i),(iii)), equation~\eqref{eq:findiff} yields
+$\sum_{i\in B_h} C_i \equiv 0 \pmod p$ for every $h \ge 0$.
 
-Now consider the left truncation $B_h^- = B_h \cap [0, 3a]$. For any block $B_h$
-not containing $3a$, either $B_h^- = B_h$ or $B_h^- = \emptyset$. For the unique
-block $B_{h_0}$ containing $3a$, its endpoint has residue $3a \bmod p = w$;
-since every term in $B_{h_0}$ with $y > w$ vanishes modulo $p$, we have
-$\sum_{i\in B_{h_0}^-} C_i \equiv \sum_{i\in B_{h_0}} C_i \equiv 0 \pmod p$.
-Finally, because $C_i = 0$ identically on $(3a, b-3a)$, every block $B_h$
-(including the case where $3a$ and $b-3a$ fall into the same block) satisfies
-the exact partition identity
+Now consider the left truncation $B_h^- = B_h \cap [0, 3a]$. For any block
+$B_h$ not containing $3a$, either $B_h^- = B_h$ or $B_h^- = \emptyset$. For the
+unique block $B_{h_0}$ containing $3a$, its endpoint has residue
+$3a \bmod p = w$; since every term in $B_{h_0}$ with $y > w$ vanishes modulo
+$p$, we obtain $\sum_{i\in B_{h_0}^-} C_i \equiv \sum_{i\in B_{h_0}} C_i \equiv 0 \pmod p$.
+Because $C_i = 0$ identically on $(3a, b-3a)$, every block $B_h$ (including the
+case where $3a$ and $b - 3a$ lie in the same block) obeys the exact partition
+identity
 \begin{equation}\label{eq:block-split}
   \sum_{i\in B_h^-} C_i + \sum_{i\in B_h^+} C_i = \sum_{i\in B_h} C_i,
 \end{equation}
-and subtracting immediately gives $\sum_{i\in B_h^+} C_i \equiv 0 \pmod p$.
+and subtraction gives $\sum_{i\in B_h^+} C_i \equiv 0 \pmod p$.
 \end{proof}
 
 % =============================================================================
-\section{Second-Order Block Divisibility in Row~$\mathrm{III}$}
+\section{Second-order block divisibility in Row~$\mathrm{III}$}
 \label{sec:modp2}
 % =============================================================================
 
-To establish~\eqref{eq:block-target} with $s_p = 2$ for primes in
-Row~$\mathrm{III}$, we require a first-order $p$-adic lift of
-Lemma~\ref{lem:lucas} valid for arbitrary (including nonpositive) upper index $M$.
+To prove~\eqref{eq:block-target} with $s_p = 2$ for primes in Row~$\mathrm{III}$,
+we use a first-order modulo $p^2$ lift of Lemma~\ref{lem:lucas} valid for
+arbitrary (including nonpositive) upper index $M$.
 
 \begin{lemma}[First-order Lucas lift modulo $p^2$]\label{lem:lift}
-Let $p$ be a prime, $M\in\Z$, $j\ge 0$, and $0\le s < e < p$. Then
+Let $p$ be a prime, $M \in \Z$, $j \ge 0$, and $0 \le s < e < p$. Then
 $p \mid \binom{Mp+s}{jp+e}$ and
 \begin{equation}\label{eq:lift}
   \frac{1}{p}\binom{Mp+s}{jp+e}
@@ -928,22 +867,24 @@ $p \mid \binom{Mp+s}{jp+e}$ and
 \end{lemma}
 
 \begin{proof}
-Write $(1+X)^p = 1 + X^p + p F(X)$, where $F(X) = \sum_{k=1}^{p-1}\frac{1}{p}\binom{p}{k} X^k \in \Z[X]$
-has degree $p-1$. Because $1+X^p$ is a unit in $(\Z/p^2\Z)[[X]]$, expanding
+Write $(1+X)^p = 1 + X^p + p F(X)$, where
+$F(X) = \sum_{k=1}^{p-1}\frac{1}{p}\binom{p}{k} X^k \in \Z[X]$ has degree
+$p - 1$. Because $1 + X^p$ is a unit in $(\Z/p^2\Z)[[X]]$, expanding
 $(1+X)^{Mp+s} = (1+X)^s (1 + X^p + pF(X))^M$ modulo $p^2$ gives
 \[
   (1+X)^{Mp+s} \equiv (1+X)^s (1+X^p)^M + p M (1+X^p)^{M-1} (1+X)^s F(X) \pmod{p^2}.
 \]
-The first term has no $X^{jp+e}$ contribution because $s < e < p$. In the second
-term, $\deg\bigl((1+X)^s F(X)\bigr) = s + p - 1 < p + e$, so the only power of
-$X^p$ from $(1+X^p)^{M-1}$ that can contribute to $X^{jp+e}$ is $(X^p)^j$.
+The first term has no $X^{jp+e}$ contribution because $s < e < p$. In the
+second term, $\deg\bigl((1+X)^s F(X)\bigr) = s + p - 1 < p + e$, so the only
+power of $X^p$ from $(1+X^p)^{M-1}$ that contributes to $X^{jp+e}$ is $(X^p)^j$.
 Thus
 \[
   \frac{1}{p}\binom{Mp+s}{jp+e} \equiv M\binom{M-1}{j} [X^e]\bigl((1+X)^s F(X)\bigr) \pmod{p}.
 \]
-Setting $M = 1, j = 0$ shows $[X^e]\bigl((1+X)^s F(X)\bigr) = \frac{1}{p}\binom{p+s}{e}$.
-Expanding $\binom{p+s}{e} = \frac{1}{e!}\prod_{t=0}^{e-1}(p+s-t)$ and noting that
-the unique factor divisible by $p$ occurs at $t = s$ (yielding $p$), we obtain
+Setting $M = 1$ and $j = 0$ shows
+$[X^e]\bigl((1+X)^s F(X)\bigr) = \frac{1}{p}\binom{p+s}{e}$. Expanding
+$\binom{p+s}{e} = \frac{1}{e!}\prod_{t=0}^{e-1}(p+s-t)$ and isolating the
+unique factor divisible by $p$ at $t = s$ yields
 \[
   \frac{1}{p}\binom{p+s}{e}
   = \frac{1}{e!}\prod_{t=0}^{s-1}(p+s-t)\prod_{t=s+1}^{e-1}(p+s-t)
@@ -953,54 +894,62 @@ the unique factor divisible by $p$ occurs at $t = s$ (yielding $p$), we obtain
 
 \begin{proposition}[Second-order divisibility in Row~$\mathrm{III}$]\label{prop:modp2}
 Let $p$ be a prime in Row~$\mathrm{III}$ satisfying~\eqref{eq:p-cutoff}. Then
-$p \mid C_i$ for all $0\le i\le b$, and
+$p \mid C_i$ for all $0 \le i \le b$, and
 \[
   \sum_{i\in B_h} C_i \equiv \sum_{i\in B_h^-} C_i \equiv \sum_{i\in B_h^+} C_i \equiv 0 \pmod{p^2}
 \]
-for every $h\ge 0$.
+for every $h \ge 0$.
 \end{proposition}
 
 \begin{proof}
 Because Row~$\mathrm{III} \subset \mathrm{II}$, Proposition~\ref{prop:modp}(a)
-already gives $p \mid C_i$ for all $i$. Set $N := p - 1 - u$. By
+already gives $p \mid C_i$ for all $i$. Put $N := p - 1 - u$. By
 Lemma~\ref{lem:affine}(iv)--(v), we have $0 \le v < z < e < p$, $v < w$,
 $N \le z$, $\ell := z - v = e - 1 - z \ge 0$, and $2\ell < N$.
 
-Fix a block $B_h$ and write $i = hp + y$ ($0\le y < p$). We first determine
-which $y$ can satisfy $p^2 \nmid C_{hp+y}$. If $y \le z$, then $0\le z - y < e$,
-so the third binomial $\binom{b-3a-1-i}{g}$ is already divisible by $p$; if in
-addition $y > \min(v, N)$, then either $\binom{b}{i}$ or $\binom{i+a}{a}$ also
-contributes a factor of $p$, whence $p^2 \mid C_{hp+y}$. If instead $y > z$,
-then $y > v$ and $y > N$ simultaneously, so both $\binom{b}{i}$ and
-$\binom{i+a}{a}$ are divisible by $p$, again giving $p^2 \mid C_{hp+y}$.
-Consequently, only $0\le y \le \min(v, N)$ can contribute to
-$\sum_{i\in B_h} (C_i / p) \bmod p$.
+Fix a block $B_h$ and write $i = hp + y$ ($0 \le y < p$). We first identify
+which indices $y$ can satisfy $p^2 \nmid C_{hp+y}$. If $y \le z$, then
+$0 \le z - y < e$, so $\binom{b-3a-1-i}{g}$ is divisible by $p$; if in addition
+$y > \min(v, N)$, then either $\binom{b}{i}$ or $\binom{i+a}{a}$ is also
+divisible by $p$, giving $p^2 \mid C_{hp+y}$. If instead $y > z$, then $y > v$
+and $y > N$ simultaneously, so both $\binom{b}{i}$ and $\binom{i+a}{a}$ are
+divisible by $p$, again giving $p^2 \mid C_{hp+y}$. Therefore only
+$0 \le y \le \min(v, N)$ can contribute to $\sum_{i\in B_h} (C_i / p) \bmod p$.
 
-For $0\le y\le \min(v,N) \le v < z$, writing $b-3a-1 = m_0 p + z$ gives
-$b - 3a - 1 - i = (m_0 - h)p + (z - y)$ with constant high digit $m_0 - h \in \Z$
-(possibly nonpositive) and low digit $s = z - y \in [0, e-1]$. Applying
-Lemma~\ref{lem:lift} to $\binom{b-3a-1-i}{g}$ and Lemma~\ref{lem:lucas} to
-$\binom{b}{i}$ and $\binom{i+a}{a}$, the alternating signs $(-1)^y$ (from
-$(-1)^{i+a}$) and $(-1)^{e-1-(z-y)}$ (from~\eqref{eq:lift}) cancel in $y$, so
+For $0 \le y \le \min(v,N) \le v < z$, put $m_0 := \lfloor (b - 3a - 1)/p\rfloor$,
+so $b - 3a - 1 = m_0 p + z$ and $b - 3a - 1 - i = (m_0 - h)p + (z - y)$ has
+constant high digit $m_0 - h \in \Z$ and low digit $s = z - y \in [0, e-1]$.
+Recall that $g = jp + e$ with $j = \lfloor a/p\rfloor$, and that $y \le N = p - 1 - u$
+gives $y + u \le p - 1$, so $\binom{i+a}{a} \equiv \binom{h+j}{j}\binom{u+y}{u} \pmod p$.
+Applying Lemma~\ref{lem:lift} to $\binom{b-3a-1-i}{g}$ and Lemma~\ref{lem:lucas} to
+$\binom{b}{i}$ and $\binom{i+a}{a}$, the signs $(-1)^y$ (from $(-1)^{i+a}$) and
+$(-1)^{e-1-(z-y)}$ (from~\eqref{eq:lift}) cancel in $y$, so
 $\sum_{i\in B_h} (C_i/p) \bmod p$ equals a constant independent of $y$ times
 \begin{equation}\label{eq:row3-sum}
   \sum_{y=0}^{\min(v,N)} \binom{v}{y}\binom{u+y}{u}(z-y)!\,(e-1-z+y)!.
 \end{equation}
-Since $\ell = z - v = e - 1 - z$, we have the exact integer identity
+Since $\ell = z - v = e - 1 - z$, for $0 \le y \le v$ we have the identity
 \[
   \binom{v}{y}(z-y)!\,(e-1-z+y)!
   = \frac{v!}{y!(v-y)!}(v+\ell-y)!(\ell+y)!
-  = v!\,(\ell!)^2 \binom{z-y}{\ell}\binom{\ell+y}{\ell}
+  = v!\,(\ell!)^2 \binom{z-y}{\ell}\binom{\ell+y}{\ell},
 \]
-for $0\le y\le v$, and the congruence
-$\binom{u+y}{u} = \frac{1}{y!}\prod_{t=1}^y (u+t) \equiv \frac{1}{y!}\prod_{t=0}^{y-1}(-(p-1-u)+t) \cdot (-1)^y = (-1)^y \binom{N}{y} \pmod p$
-for $0\le y\le N$. Observe that:
+and for $0 \le y \le N$ the congruence
+\[
+  \binom{u+y}{u}
+  = \frac{1}{y!}\prod_{t=0}^{y-1} (u+1+t)
+  = \frac{1}{y!}\prod_{t=0}^{y-1}\bigl(p - (N-t)\bigr)
+  \equiv \frac{(-1)^y}{y!}\prod_{t=0}^{y-1}(N-t)
+  = (-1)^y \binom{N}{y} \pmod{p}.
+\]
+There are two cases:
 \begin{itemize}
-  \item if $v \le N$, then for every $v < y \le N$ we have $0 \le z - y < z - v = \ell$,
-        so $\binom{z-y}{\ell} = 0$ and extending the sum to $y = N$ adds only zero terms;
-  \item if $N < v$, then $\min(v,N) = N$ already terminates at $y = N$ (and even
-        in the final incomplete block $h = \lfloor b/p\rfloor$, which runs over
-        $0\le y\le v$, all $0\le y\le N$ are present!).
+  \item If $v \le N$, then for every $v < y \le N$ we have
+        $0 \le z - y < z - v = \ell$, so $\binom{z-y}{\ell} = 0$ and extending
+        the sum to $y = N$ adds only zero terms.
+  \item If $N < v$, then $\min(v,N) = N$ already terminates at $y = N$, and
+        even in the final incomplete block $h = \lfloor b/p\rfloor$ (which runs
+        over $0 \le y \le v$), all terms with $0 \le y \le N$ are included.
 \end{itemize}
 In both cases,~\eqref{eq:row3-sum} is congruent modulo $p$ to a constant times
 \[
@@ -1008,16 +957,16 @@ In both cases,~\eqref{eq:row3-sum} is congruent modulo $p$ to a constant times
 \]
 where the vanishing follows from~\eqref{eq:findiff} since
 $\binom{z-y}{\ell}\binom{\ell+y}{\ell}$ has degree $2\ell < N$. Hence
-$\sum_{i\in B_h} C_i \equiv 0 \pmod{p^2}$ for every $h\ge 0$.
+$\sum_{i\in B_h} C_i \equiv 0 \pmod{p^2}$ for every $h \ge 0$.
 
 Finally, every term with $p^2 \nmid C_{hp+y}$ satisfies $y \le \min(v,N) \le v < w$,
-so truncating at $3a$ (residue $w$) preserves $\sum_{i\in B_h^-} C_i \equiv 0 \pmod{p^2}$,
-and the exact partition identity~\eqref{eq:block-split} gives
-$\sum_{i\in B_h^+} C_i \equiv 0 \pmod{p^2}$.
+so truncating at $3a$ (residue $w$) preserves
+$\sum_{i\in B_h^-} C_i \equiv 0 \pmod{p^2}$, and the partition
+identity~\eqref{eq:block-split} gives $\sum_{i\in B_h^+} C_i \equiv 0 \pmod{p^2}$.
 \end{proof}
 
 % =============================================================================
-\section{Large Primes Beyond $3a$}
+\section{Large primes beyond $3a$}
 \label{sec:largep}
 % =============================================================================
 
@@ -1027,68 +976,72 @@ Then $p > 3a$, $s_p = 1$, $p \mid Q$, and $p \mid DP$.
 \end{proposition}
 
 \begin{proof}
-By Lemma~\ref{lem:affine}(i), $b = p + v$ with $0 < v < p$, $p > 3a$ (since
-$a/p < 2/7 < 1/3$), $a < p$, $g < p$, $v = b - p < b - 3a$, and $b - 2a > p$.
-Proposition~\ref{prop:modp}(b) and Lemma~\ref{lem:block-to-QDP} already yield
-$p \mid Q$ and $\sum_{y=0}^v C_y \equiv \sum_{i\in B_0} C_i \equiv 0 \pmod p$
-(as $\binom{p+v}{y} \equiv 0 \pmod p$ for $v < y < p$). Since $p \nmid D$ and
+By Lemma~\ref{lem:affine}(i), we have $b = p + v$ with $0 < v < p$, $p > 3a$
+(since $a/p < 2/7 < 1/3$), $a < p$, $g < p$, $v = b - p < b - 3a$, and
+$b - 2a > p$. Proposition~\ref{prop:modp}(b) and Lemma~\ref{lem:block-to-QDP}
+already yield $p \mid Q$ and
+$\sum_{y=0}^v C_y \equiv \sum_{i\in B_0} C_i \equiv 0 \pmod p$ (because
+$\binom{p+v}{y} \equiv 0 \pmod p$ for $v < y < p$). Since $p \nmid D$ and
 $DP \in \Z$, it suffices to prove $P \in p\Zp$.
 
-First, for every $0\le y\le v$, $E(-p-y) \equiv E(-y) \pmod p$ because $E$ is a
-polynomial with $p$-integral coefficients (as $a,g < p$). By
+First, because $a, g < p$, the polynomial $E$ has $p$-integral coefficients,
+so $E(-p-y) \equiv E(-y) \pmod p$ for every $0 \le y \le v$. By
 Lemma~\ref{lem:lucas} and the oddness of $p$,
 \begin{equation}\label{eq:pairing}
   C_{p+y} = (-1)^{p+y}\binom{p+v}{p+y} E(-p-y)
   \equiv -(-1)^y \binom{v}{y} E(-y) = -C_y \pmod{p}.
 \end{equation}
 
-In the left sum $\sum_{i=0}^{3a} C_i H_i$, every index $i\le 3a < p$ has
-$H_i \in \Zp$. If $v < 3a$, terms with $v < i \le 3a$ satisfy $p \mid \binom{p+v}{i}$,
-so $p\mid C_i$. If $v \ge 3a$, terms with $3a < i \le v$ lie in $(3a, b-3a)$
-(as $v < b-3a$), where $C_i = 0$ identically. Hence in both cases,
+In the left sum $\sum_{i=0}^{3a} C_i H_i$, every index $i \le 3a < p$ has
+$H_i \in \Zp$. If $v < 3a$, terms with $v < i \le 3a$ satisfy
+$p \mid \binom{p+v}{i}$ and hence $p \mid C_i$. If $v \ge 3a$, terms with
+$3a < i \le v$ lie in $(3a, b-3a)$ (as $v < b - 3a$), where $C_i = 0$
+identically. In both cases,
 \[
   \sum_{i=0}^{3a} C_i H_i \equiv \sum_{y=0}^{v} C_y H_y \pmod{p\Zp}.
 \]
 
 In the right sum $\sum_{i=b-3a}^b C_i (H_i - H_b)$, consider first any index
-$i$ with $b-3a \le i < p$. Then $i > v$ (so $p\mid\binom{p+v}{i}$), and
-$p < b - 2a \le i + a < p + a$, so $(i+a)\bmod p = i + a - p < a$, whence
-$p\mid\binom{i+a}{a}$ by Lemma~\ref{lem:lucas}. Thus $p^2 \mid C_i$. Since
+$i$ with $b - 3a \le i < p$. Since $b - 3a - v = p - 3a > 0$, we have $i > v$
+(so $p \mid \binom{p+v}{i}$), and $p < b - 2a \le i + a < p + a$, so
+$(i+a)\bmod p = i + a - p < a$, whence $p \mid \binom{i+a}{a}$ by
+Lemma~\ref{lem:lucas}. Thus $p^2 \mid C_i$. Since
 $i < p < b < 2p$, the sum $H_b - H_i = \sum_{k=i+1}^b 1/k$ contains $p$ as its
-unique multiple of $p$, so $v_p(H_i - H_b) = -1$, and therefore
+unique multiple of $p$, so $v_p(H_i - H_b) = -1$ and therefore
 $C_i(H_i - H_b) \in p\Zp$.
 
 For the remaining indices $i = p + y$ with $\max(0, b-3a-p) \le y \le v$, any
-missing indices $0\le y < b-3a-p$ satisfy $3a < p+y < b-3a$ and hence have
-$C_{p+y} = 0$. Moreover, for all $0\le y\le v$,
+index $0 \le y < b - 3a - p$ satisfies $3a < p + y < b - 3a$ and hence has
+$C_{p+y} = 0$. Moreover, for all $0 \le y \le v$,
 \[
   H_{p+y} - H_b = -\sum_{k=y+1}^{v} \frac{1}{p+k}
   \equiv -\sum_{k=y+1}^{v} \frac{1}{k} = H_y - H_v \pmod{p\Zp}
 \]
-(since $1\le k\le v < p$). Combining with~\eqref{eq:pairing} gives
+(as $1 \le k \le v < p$). Combining this with~\eqref{eq:pairing} gives
 \[
   P \equiv \sum_{y=0}^{v} C_y H_y - \sum_{y=0}^{v} C_y (H_y - H_v)
     = H_v \sum_{y=0}^{v} C_y \equiv 0 \pmod{p\Zp},
 \]
-because $H_v \in \Zp$ ($v < p$) and $\sum_{y=0}^v C_y \equiv 0 \pmod p$.
+since $H_v \in \Zp$ ($v < p$) and $\sum_{y=0}^v C_y \equiv 0 \pmod p$.
 \end{proof}
 
 % =============================================================================
-\section{Explicit Analytic Bounds for $I$ and $|Q|$}
+\section{Explicit analytic bounds for $I$ and $Q$}
 \label{sec:analytic}
 % =============================================================================
 
-We now derive completely explicit upper and lower bounds for $I$ and an explicit
-upper bound for $|Q|$, valid uniformly over all seven residue classes
-$r\in\{0,\dots,6\}$. We rely only on Robbins's explicit form of Stirling's
-formula~\cite{Robbins1955}: for every integer $n \ge 1$,
+We now derive explicit upper and lower bounds for $I$ and an exact positive
+expansion with a sharp upper bound for $Q$, valid uniformly over all seven
+residue classes $r \in \{0,\dots,6\}$. For $I$ we use Robbins's explicit
+Stirling inequalities~\cite{Robbins1955}: for every integer $n \ge 1$,
 \begin{equation}\label{eq:robbins}
   \sqrt{2\pi n}\left(\frac{n}{e}\right)^n < n!
   < \sqrt{2\pi n}\left(\frac{n}{e}\right)^n \exp\!\left(\frac{1}{12n}\right).
 \end{equation}
+For $Q$, no Stirling estimates or integrals are required.
 
 \subsection{Explicit bounds for the positive series $I$}
-Define
+With $f(t) = t\log t$ as in Section~1, define
 \[
   F(t) := f(7) + 2f(t) - f(t-1) - f(t+3) + f(t+4) - f(t+7) \qquad (t > 1).
 \]
@@ -1098,170 +1051,162 @@ Its derivative is
 \]
 whose sign agrees with $t^2(t+4) - (t-1)(t+3)(t+7) = -5t^2 - 11t + 21$.
 Hence $F$ attains its unique maximum on $(1,\infty)$ at
-$t_* = (\sqrt{541}-11)/10 \in (t_0, t_0 + 10^{-7})$, where $t_0 := 1.2259406$.
-On $[1.2259, 1.2261]$, all five arguments $t-1, t, t+3, t+4, t+7$ lie in
-$[1/5, 9]$, so each of the six signed logarithms has absolute value $< 4$, giving
-$|F'(t)| < 24$ on $[1.2259, 1.2261]$. Evaluating $F(t_0)$ in certified rational
-interval arithmetic gives
+$t_* = (\sqrt{541}-11)/10 \in (1.2259406, 1.2259407)$, with
+$\lambda_I = F(t_*)$. Moreover, on $(1,2)$ we have
+$2/t < 1/(t-1)$ and $1/(t+4) < 1/(t+3)$, so
+\[
+  F''(t) = \left(\frac{2}{t} - \frac{1}{t-1}\right)
+         + \left(\frac{1}{t+4} - \frac{1}{t+3}\right) - \frac{1}{t+7} < 0;
+\]
+thus $F'$ is strictly decreasing on $(1,2)$. Evaluating $F$ at rational
+brackets around $t_*$ in exact rational interval arithmetic gives
 \begin{equation}\label{eq:Fstar-bounds}
-  -0.3263468 < F(t_0) \le F(t_*) \le F(t_0) + 24\cdot 10^{-7} < -0.3263443.
+  -0.3263468 < \lambda_I = F(t_*) < -0.3263467.
 \end{equation}
 
 \begin{proposition}[Explicit bounds for $I$]\label{prop:I-bounds}
-For every $b = 7a + r$ with $a \ge 10^5$ and $0\le r\le 6$,
+For every $b = 7a + r$ with $a \ge 1000$ and $0 \le r \le 6$,
 \begin{equation}\label{eq:I-explicit}
-  a^{-3/2}\exp\bigl(a F(t_0) - 28\bigr)
+  a^{-3/2}\exp(a\lambda_I - 4)
   < I
-  < \frac{1.5\times 10^6}{\sqrt{a}}\exp\bigl(a F(t_*)\bigr).
+  < \frac{1.5\times 10^5}{\sqrt{a}}\exp(a\lambda_I).
 \end{equation}
 \end{proposition}
 
 \begin{proof}
-Write $R_r(k)$ for $R(k)$ at $b = 7a + r$. For $k \ge a + 1$,~\eqref{eq:R-partial}
-gives
+Write $R_r(k)$ for $R(k)$ at $b = 7a + r$. For $k \ge a + 1$,
+equation~\eqref{eq:R-partial} gives
 \[
   R_r(k) = \frac{b!}{a!\,g!}\,
            \frac{((k-1)!)^2 (k+4a+r-1)!}{(k-a-1)!\,(k+3a)!\,(k+7a+r)!},
 \]
-so comparing $R_r(k)$ with $R_0(k)$ (where $b=7a, g=a-1$) gives
+so comparing $R_r(k)$ with $R_0(k)$ (where $b = 7a$ and $g = a - 1$) yields
 \[
   \frac{R_r(k)}{R_0(k)}
   = \prod_{j=1}^{r} \frac{(7a+j)(k+4a-1+j)}{(a-1+j)(k+7a+j)}.
 \]
-For $a \ge 10^5$, $k \ge a+1$, and $1\le j\le 6$:
-$\frac{7a+j}{a-1+j} \in [6.999, 7.0001]$ and
-$\frac{k+4a-1+j}{k+7a+j} \in [0.624, 1)$, so every factor lies in $[4.3, 7.0001]$.
-Hence
+For every $a \ge 1$, $k \ge a + 1$, and $1 \le j \le 6$, we have
+$(7a+j)(k+4a-1+j) - (a-1+j)(k+7a+j) = (6a+1)k + 3a(7a+j) > 0$, so each factor
+exceeds $1$; simultaneously, $\frac{k+4a-1+j}{k+7a+j} < 1$,
+$\frac{7a+1}{a} \le 8$, and $\frac{7a+j}{a-1+j} \le 7$ for $j \ge 2$ (as
+$7 \le 6j$). Hence
 \begin{equation}\label{eq:Rr-R0}
-  1 \le \frac{R_r(k)}{R_0(k)} \le 7.0001^6 < 120{,}000 \qquad (0\le r\le 6,\; k\ge a+1).
+  1 \le \frac{R_r(k)}{R_0(k)} \le 8\cdot 7^5 \qquad (0 \le r \le 6,\; k \ge a + 1).
 \end{equation}
 
-Rewrite $R_0(k)$ with shift-free factorials (every argument $\ge 1$ since $k\ge a+1$):
+Rewrite $R_0(k)$ using shift-free factorials (every argument is $\ge 1$):
 \[
   R_0(k) = \frac{a(k-a)}{k^2(k+4a)}\,
            \frac{(7a)!\,(k!)^2\,(k+4a)!}{(a!)^2\,(k-a)!\,(k+3a)!\,(k+7a)!}.
 \]
 Because $7a + 2k + (k+4a) = 2a + (k-a) + (k+3a) + (k+7a)$, the powers of $e$
-and of $a^a$ in~\eqref{eq:robbins} cancel identically, yielding
+and $a^a$ in~\eqref{eq:robbins} cancel identically, giving
 \begin{equation}\label{eq:R0-robbins}
   R_0(k) = \frac{1}{\sqrt{2\pi}}
            \sqrt{\frac{7a(k-a)}{k^2(k+4a)(k+3a)(k+7a)}}\,
            \exp\bigl(a F(k/a) + \eta(k)\bigr),
 \end{equation}
-where $-\frac{1}{12}\bigl(\frac{2}{a} + \frac{1}{k-a} + \frac{1}{k+3a} + \frac{1}{k+7a}\bigr) < \eta(k) < \frac{1}{12}\bigl(\frac{1}{7a} + \frac{2}{k} + \frac{1}{k+4a}\bigr)$.
+where
+$-\frac{1}{12}\bigl(\frac{2}{a} + \frac{1}{k-a} + \frac{1}{k+3a} + \frac{1}{k+7a}\bigr) < \eta(k) < \frac{1}{12}\bigl(\frac{1}{7a} + \frac{2}{k} + \frac{1}{k+4a}\bigr)$.
 
-For the upper bound, note that for all $k\ge a+1$,
-$\frac{7a(k-a)}{k^2(k+4a)(k+3a)(k+7a)} < \frac{7ak}{k^2(4a)(3a)(7a)} < \frac{1}{12a^3}$
-and $\eta(k) < \frac{1}{4a} < 10^{-5}$. Hence
-$R_0(k) < \frac{e^{10^{-5}}}{\sqrt{24\pi}\,a^{3/2}} e^{a F(t_*)} < \frac{0.116}{a^{3/2}} e^{a F(t_*)}$.
-Multiplying by $120{,}000$ via~\eqref{eq:Rr-R0} and summing over $a+1\le k\le 100a$
-gives
+For the upper bound, set $t := k/a > 1$. Since
+$(t-1)(t+7) = t^2 + 6t - 7 < t^2 + 7t + 12 = (t+3)(t+4)$ and $(t+7)/t < 8$,
+multiplying~\eqref{eq:R0-robbins} by $(k+7a-1)(k+7a) < a^2(t+7)^2$ yields
 \[
-  \sum_{k=a+1}^{100a} R_r(k) < \frac{99\cdot 120{,}000\cdot 0.116}{\sqrt{a}} e^{a F(t_*)}
-  < \frac{1.38\times 10^6}{\sqrt{a}} e^{a F(t_*)}.
+  (k+7a-1)(k+7a)\sqrt{\frac{7a(k-a)}{k^2(k+4a)(k+3a)(k+7a)}}
+  < \sqrt{a}\sqrt{7\cdot\frac{(t-1)(t+7)}{(t+3)(t+4)}\cdot\left(\frac{t+7}{t}\right)^2}
+  < \sqrt{448\,a}.
 \]
-For the tail $k > 100a$,~\eqref{eq:R-partial} gives $R_r(k) < \frac{b!}{a!\,g!} k^{-5a-2}$,
-where $\frac{b!}{a!\,g!} \le 120{,}000\, a \frac{(7a)!}{(a!)^2} < 2.4\times 10^5\sqrt{a}\cdot a^{5a} e^{a(7\log 7 - 5)}$
-by~\eqref{eq:robbins}, while
-$\sum_{k>100a} k^{-5a-2} < \int_{100a}^\infty u^{-5a-2}\,du < \frac{1}{500 a^2}(100a)^{-5a}$.
-Since $7\log 7 - 5 - 5\log 100 < -14 < F(t_*)$, this tail is
-$< 500 a^{-3/2} e^{-14a} < \frac{10^4}{\sqrt{a}} e^{a F(t_*)}$, establishing the
-upper bound in~\eqref{eq:I-explicit}.
+For $a \ge 1000$ and $k \ge a + 1$, we have
+$\eta(k) < \frac{1}{12a}\bigl(\frac{1}{7} + 2 + \frac{1}{5}\bigr) < \frac{1}{4a} \le \frac{1}{4000}$,
+so $e^{\eta(k)} < 1.001$. Using $F(k/a) \le \lambda_I$, summing the telescoping
+series $\sum_{k=a+1}^\infty \frac{1}{(k+7a-1)(k+7a)} = \frac{1}{8a}$, and
+applying~\eqref{eq:Rr-R0} gives
+\[
+  I \le 8\cdot 7^5 \sum_{k=a+1}^{\infty} R_0(k)
+    < 8\cdot 7^5 \cdot \frac{\sqrt{448/(2\pi)}\cdot 1.001\,\sqrt{a}}{8a}\,e^{a\lambda_I}
+    < \frac{1.5\times 10^5}{\sqrt{a}}\,e^{a\lambda_I}.
+\]
 
-For the lower bound, set $k_0 = \lfloor t_0 a\rfloor$. Since $a \ge 10^5$,
-$k_0/a \in [t_0 - 1/a, t_0] \subset [1.2259, 1.2260]$, so
-$a(F(k_0/a) - F(t_0)) \ge -24$, $\eta(k_0) > -1/a > -0.1$, and the square-root
-prefactor in~\eqref{eq:R0-robbins} exceeds
-$\frac{1}{\sqrt{2\pi}}\sqrt{\frac{7\cdot 0.2259}{1.226^2 \cdot 5.226\cdot 4.226\cdot 8.226}}\, a^{-3/2} > 0.030\, a^{-3/2} > e^{-3.6} a^{-3/2}$.
-Thus $I > R_r(k_0) \ge R_0(k_0) > a^{-3/2}\exp(a F(t_0) - 28)$.
+For the lower bound, set $k_0 := \lfloor t_* a\rfloor$. For $a \ge 1000$, we
+have $k_0/a \in (t_* - 1/a, t_*] \subset [1.2249, 1.2260]$ (so $k_0 \ge a + 1$).
+Because $F'$ is strictly decreasing on $(1,2)$, every $t \in [k_0/a, t_*]$
+satisfies $0 \le F'(t) \le F'(1.224) < 0.01$, so the mean value theorem gives
+$a(\lambda_I - F(k_0/a)) < 0.01$. Furthermore, $k_0 - a \ge 0.2249\,a$ gives
+$\eta(k_0) > -\frac{1}{a} \ge -0.001$, and the square-root factor
+in~\eqref{eq:R0-robbins} exceeds
+$\frac{1}{\sqrt{2\pi}}\sqrt{\frac{7\cdot 0.2249}{1.226^2 \cdot 5.226\cdot 4.226\cdot 8.226}}\, a^{-3/2} > 0.030\, a^{-3/2} > e^{-3.55} a^{-3/2}$.
+Hence $I > R_r(k_0) \ge R_0(k_0) > a^{-3/2}\exp(a\lambda_I - 4)$.
 \end{proof}
 
-\subsection{Real-part $\arctan$ bound for $|Q|$}
-Instead of complex contour integration and half-integer Gamma asymptotics, we
-bound $|Q|$ by an elementary real integral and pure-integer factorials.
+\subsection{Exact positivity and binomial upper bound for $Q$}
+We evaluate $Q$ as a sum of positive binomial products via the
+Chu--Vandermonde identity (first formalized in our companion Lean~4 package
+\texttt{v0.3.0}), and bound it in one step by the binomial theorem.
 
-\begin{proposition}[Explicit bound for $|Q|$]\label{prop:Q-bound}
-For every $b = 7a + r$ with $a \ge 1000$ and $0\le r\le 6$,
-\begin{equation}\label{eq:Q-explicit}
-  |Q| \le \frac{b}{4}\,|R(-b/2)| < \exp(a \lambda_Q),
+\begin{proposition}[Exact positivity and upper bound for $Q$]\label{prop:Q-bound}
+For every integer $b = 7a + r \ge 7$ ($a = \lfloor b/7\rfloor \ge 1$,
+$0 \le r \le 6$), we have the exact identity
+\begin{equation}\label{eq:Q-vand}
+  Q = \sum_{l=0}^{a} \binom{a}{l}\binom{b}{l}\binom{6a-l}{3a} > 0,
 \end{equation}
-where $\lambda_Q = f(7) + f(9/2) + 2f(1/2) - 3f(7/2) \in (6.5425609, 6.5425610)$.
+and the explicit upper bound
+\begin{equation}\label{eq:Q-explicit}
+  0 < Q < 3(a+1)\exp(a\lambda_Q),
+\end{equation}
+where $\alpha_* = (31-\sqrt{541})/10$ and
+$\lambda_Q = \log\frac{7^7(6-\alpha_*)^6}{3^3(1-\alpha_*)(7-\alpha_*)^7(3-\alpha_*)^3} \in (6.5332153, 6.5332154)$.
 \end{proposition}
 
 \begin{proof}
-Set $B := b/2$. Since $3a < B < b - 3a$, every pole $-i$ with $C_i \neq 0$
-satisfies $i \neq B$. Taking real parts in~\eqref{eq:R-partial} at $z = -B + iy$
-($y\in\R$) yields
+For every $0 \le i \le 3a$, we have $b - 3a - 1 - i = g + (3a - i)$ with
+$3a - i \ge 0$, so upper negation of polynomial binomial coefficients gives
 \[
-  \operatorname{Re} R(-B+iy) = \sum_{i=0}^{b} C_i \frac{i - B}{(i-B)^2 + y^2}.
+  \binom{b-3a-1-i}{g} = \binom{g + 3a - i}{3a - i} = (-1)^{3a-i}\binom{-g-1}{3a-i}.
 \]
-Each summand is integrable on $\R$ with
-$\int_{-\infty}^{\infty} \frac{u}{u^2+y^2}\,dy = \pi\,\operatorname{sgn}(u)$
-for $u\neq 0$. Because $i - B < 0$ for $0\le i\le 3a$ and $i - B > 0$ for
-$b-3a \le i \le b$, integrating over $y\in\R$ and using
-$\sum_{i=b-3a}^b C_i = -Q$ gives
+Since $(-1)^{i+a}(-1)^{3a-i} = (-1)^{4a} = 1$, equation~\eqref{eq:Ci} simplifies
+to $C_i = \binom{b}{i}\binom{i+a}{a}\binom{-g-1}{3a-i}$. Expanding
+$\binom{i+a}{a} = \sum_{l=0}^a \binom{a}{l}\binom{i}{l}$ (by Chu--Vandermonde,
+with $\binom{a}{a-l} = \binom{a}{l}$) and using
+$\binom{b}{i}\binom{i}{l} = \binom{b}{l}\binom{b-l}{i-l}$ (with
+$\binom{i}{l} = 0$ for $i < l$), we interchange the sums:
 \[
-  \int_{-\infty}^{\infty} \operatorname{Re} R(-B+iy)\,dy
-  = -\pi \sum_{i=0}^{3a} C_i + \pi \sum_{i=b-3a}^{b} C_i = -2\pi Q.
+  Q = \sum_{l=0}^{a} \binom{a}{l}\binom{b}{l}
+      \sum_{i=l}^{3a} \binom{b-l}{i-l}\binom{-g-1}{(3a-l)-(i-l)}.
 \]
-Therefore
-\[
-  |Q| \le \frac{1}{2\pi}\int_{-\infty}^{\infty} |R(-B+iy)|\,dy.
-\]
-In the factored expression~\eqref{eq:R-partial} at $z = -B + iy$, each of the
-$a$ numerator factors has modulus $(B+j)\sqrt{1 + y^2/(B+j)^2}$ with $B+j > B$,
-whereas each of the $6a+2$ denominator factors has modulus
-$|i-B|\sqrt{1 + y^2/(i-B)^2}$ with $0 < |i-B| \le B$. Pairing each numerator
-factor with a denominator factor leaves $5a+2 \ge 2$ denominator factors, each
-contributing at least $\sqrt{1 + y^2/B^2}$, so
-\[
-  |R(-B+iy)| \le \frac{|R(-B)|}{1 + (y/B)^2},
-  \qquad
-  |Q| \le \frac{|R(-B)|}{2\pi}\int_{-\infty}^{\infty}\frac{dy}{1+(y/B)^2}
-       = \frac{B}{2}|R(-B)| = \frac{b}{4}|R(-B)|.
-\]
+By the polynomial Chu--Vandermonde identity
+$\sum_{m=0}^n \binom{X}{m}\binom{Y}{n-m} = \binom{X+Y}{n}$ with $X = b - l$,
+$Y = -g - 1$, and $n = 3a - l$, and the identity $b - g - 1 = 6a$, the inner
+sum equals $\binom{6a-l}{3a-l} = \binom{6a-l}{3a}$. This proves~\eqref{eq:Q-vand}.
 
-To avoid half-integer Gamma values, put $m := \lfloor b/2\rfloor = (7a+r-\delta)/2$
-with $\delta = b\bmod 2 \in \{0,1\}$, so $m \le B \le m+1/2$ and $m - 3a \ge 1$.
-Then $\prod_{j=1}^a (B+j) \le \prod_{j=1}^a (m+j+1) = (m+a+1)!/(m+1)!$, while
-$\prod_{i=0}^{3a}(B-i) = \prod_{i=b-3a}^b(i-B) \ge \prod_{i=0}^{3a}(m-i) = m!/(m-3a-1)!$.
-Hence $|R(-B)| \le U(b)$, where
+For~\eqref{eq:Q-explicit}, note that for any integers $0 \le k \le n$ and any
+real $p \in (0,1)$, the binomial theorem gives
+$\binom{n}{k} p^k (1-p)^{n-k} \le (p + (1-p))^n = 1$, hence
+$\binom{n}{k} \le p^{-k}(1-p)^{-(n-k)}$. Set
 \[
-  U(b) := \frac{b!\,(m+a+1)!\,((m-3a-1)!)^2}{a!\,g!\,(m+1)!\,(m!)^2}.
+  p_1 := \alpha_*,\qquad
+  p_2 := \frac{\alpha_*}{7},\qquad
+  p_3 := \frac{3}{6 - \alpha_*},
 \]
-Apply~\eqref{eq:robbins} to all nine integer factorials in $U(b)$. Write the
-arguments as $x_\nu + h_\nu$ with base multiples
-$(7a,\, \frac{9}{2}a,\, \frac{1}{2}a,\, \frac{1}{2}a)$ in the numerator and
-$(a,\, a,\, \frac{7}{2}a,\, \frac{7}{2}a,\, \frac{7}{2}a)$ in the denominator,
-and bounded shifts $h_1 = r$, $h_3 = \frac{r-\delta+2}{2}$,
-$h_4 = h_5 = \frac{r-\delta-2}{2}$ (numerator) and
-$0$, $r-1$, $h_3$, $\frac{r-\delta}{2}$, $\frac{r-\delta}{2}$ (denominator).
-Observe that $\sum_{\mathrm{num}} h_\nu - \sum_{\mathrm{den}} h_\nu = -1$
-identically in $(r,\delta)$. By strict convexity of $f(x) = x\log x$,
+all lying in $(0,1)$. Applying this bound to the three factors in each term
+of~\eqref{eq:Q-vand} (with $b = 7a + r$ and $(6a - l) - 3a = 3a - l$) yields
 \[
-  h(\log x + 1) \le f(x+h) - f(x) \le h(\log x + 1) + \frac{h^2}{2\min(x,x+h)}
+  \binom{a}{l}\binom{b}{l}\binom{6a-l}{3a}
+  \le (1-p_2)^{-r}
+      \left[\frac{1}{(1-p_1)(1-p_2)^7 p_3^3 (1-p_3)^3}\right]^a
+      \left[\frac{(1-p_1)(1-p_2)(1-p_3)}{p_1 p_2}\right]^l.
 \]
-for $x, x+h > 0$. Applying the upper inequality to numerator terms and the lower
-inequality (with zero quadratic remainder) to denominator terms:
-\begin{itemize}
-  \item the $h_\nu \cdot 1$ shifts sum to $-1$, cancelling $e^{+1}$ from the
-        $e^{-n}$ factors of~\eqref{eq:robbins};
-  \item the $h_\nu \log a$ shifts sum to $-\log a$, supplying a factor $a^{-1}$;
-  \item the $\sqrt{2\pi n}$ ratio is $< 0.18\, a^{-1/2}$ for $a\ge 1000$;
-  \item the Robbins and convexity remainders satisfy
-        $\exp\bigl(\frac{1}{12}(\frac{1}{b}+\frac{1}{m+a+1}+\frac{2}{m-3a-1}) + \frac{15}{a}\bigr) < 1.016$;
-  \item the constant shift terms sum to
-        $C(r,\delta) = r\log 7 + \frac{r-\delta+2}{2}\log\frac{9}{7}
-        + (r-\delta-2)\log\frac{1}{2} - (r-\delta)\log\frac{7}{2} \le 4.212$
-        over all $14$ pairs $(r,\delta)\in\{0,\dots,6\}\times\{0,1\}$.
-\end{itemize}
-Multiplying by $b/4 \le 1.752 a$ cancels $a^{-1}$ and leaves
+Because $5\alpha_*^2 - 31\alpha_* + 21 = 0$, we have the exact identity
 \[
-  \frac{b}{4} U(b)
-  < \frac{1.752\cdot 0.18\cdot 1.016\cdot e^{4.212}}{\sqrt{a}}\,\exp(a\lambda_Q)
-  < \frac{23}{\sqrt{a}}\,\exp(a\lambda_Q) < \exp(a\lambda_Q)
+  (1-\alpha_*)(7-\alpha_*)(3-\alpha_*) - \alpha_*^2(6-\alpha_*)
+  = 5\alpha_*^2 - 31\alpha_* + 21 = 0,
 \]
-for every $a \ge 1000$.
+so the base of the $l$-th power equals
+$\frac{(1-\alpha_*)(7-\alpha_*)(3-\alpha_*)}{\alpha_*^2(6-\alpha_*)} = 1$
+identically. The base of the $a$-th power simplifies directly to
+$\frac{7^7(6-\alpha_*)^6}{3^3(1-\alpha_*)(7-\alpha_*)^7(3-\alpha_*)^3} = e^{\lambda_Q}$.
+Finally, $(1-p_2)^{-r} \le (1-p_2)^{-6} = (7/(7-\alpha_*))^6 < 2.0201 < 3$.
+Summing over the $a + 1$ indices $l = 0, \dots, a$ gives~\eqref{eq:Q-explicit}.
 \end{proof}
 
 % =============================================================================
@@ -1270,94 +1215,105 @@ for every $a \ge 1000$.
 % =============================================================================
 
 \begin{proof}[Proof of Theorem~\ref{thm:sep} and Corollary~\ref{cor:rat-target}]
-For $3a < x < b$, Theorem~\ref{thm:sep}(a)--(b) already follows from
-Proposition~\ref{prop:large-start}(a) for every $b\ge 77$. Assume therefore
+For $3a < x < b$, Theorem~\ref{thm:sep}(a)--(b) follows from
+Proposition~\ref{prop:large-start}(a) for every $b \ge 77$. Assume therefore
 that $0 \le x \le 3a$.
 
-\emph{Explicit part ($b \ge 29{,}050{,}000$, so $a \ge a_0 = 4{,}150{,}000$).}
+\emph{Explicit part ($b \ge 10{,}000{,}000$, so $a \ge a_0 = 1{,}428{,}571$).}
 Take $J = 13$, $\varepsilon = 1/15000$, and $G = G_{13,\varepsilon}(a)$.
-By Proposition~\ref{prop:GD-explicit}(a), every prime $p\mid G$ satisfies~\eqref{eq:p-cutoff},
-so Lemma~\ref{lem:block-to-QDP} and Propositions~\ref{prop:modp}, \ref{prop:modp2},
-and~\ref{prop:largep} give $G\mid Q$ and $G\mid DP$.
-Set $\Delta := \exp(-0.982\,b) \le \exp(-6.874\,a)$. By
-Propositions~\ref{prop:I-bounds} and~\ref{prop:Q-bound},~\eqref{eq:Fstar-bounds},
-and $\log a \le \frac{16}{a_0} a$ for $a\ge a_0$,
+By Proposition~\ref{prop:GD-explicit}(a), every prime $p \mid G$
+satisfies~\eqref{eq:p-cutoff}, so Lemma~\ref{lem:block-to-QDP} and
+Propositions~\ref{prop:modp}, \ref{prop:modp2}, and~\ref{prop:largep} give
+$G \mid Q$ and $G \mid DP$. Set $\Delta := \exp(-0.980\,b) \le \exp(-6.860\,a)$.
+By Propositions~\ref{prop:I-bounds} and~\ref{prop:Q-bound},~\eqref{eq:Fstar-bounds},
+and the fact that $(\log(3(a+1)) + \frac{3}{2}\log a + 4)/a$ decreases for
+$a \ge a_0$ (with value $< 41/a_0 < 2.9\times 10^{-5}$ at $a = a_0$),
 \[
-  \frac{\log(|Q|\Delta) - \log I}{a}
-  < \lambda_Q - 6.874 - F(t_0) + \frac{28 + 1.5\log a}{a}
-  < 6.542561 - 6.874 + 0.326347 + \frac{52}{a_0}
-  < -0.005 < 0,
+  \frac{\log(Q\Delta) - \log I}{a}
+  < \lambda_Q - 6.860 - \lambda_I + \frac{41}{a_0}
+  < 6.5332154 - 6.860 + 0.3263468 + 0.000029
+  < -0.0004 < 0,
 \]
-so $|Q|\Delta < I$. Consequently $I + |Q|\Delta < 2I < \frac{3\times 10^6}{\sqrt{a}} e^{a F(t_*)}$.
-Since $3\times 10^6/\sqrt{a_0} < 1500 < e^8$, Proposition~\ref{prop:GD-explicit}(b)--(c)
-and~\eqref{eq:Fstar-bounds} yield, in both Regime~1 and Regime~2,
+so $Q\Delta < I$. Consequently
+$I + Q\Delta < 2I < \frac{3\times 10^5}{\sqrt{a}} e^{a\lambda_I}$. Since
+$3\times 10^5/\sqrt{a_0} < 251 < e^6$, Proposition~\ref{prop:GD-explicit}(b)--(c)
+and~\eqref{eq:Fstar-bounds} give, in both Regime~1 and Regime~2,
 \[
-  \frac{1}{a}\log\left(\frac{D}{G}(I + |Q|\Delta)\right)
-  < \frac{\log D}{a} - \frac{\log G}{a} + F(t_*) + \frac{8}{a_0}
-  < -0.00071.
+  \frac{1}{a}\log\left(\frac{D}{G}(I + Q\Delta)\right)
+  < \frac{\log D}{a} - \frac{\log G}{a} + \lambda_I + \frac{6}{a_0}
+  < -0.0101.
 \]
-Therefore, for every integer $1\le q\le \exp(10^{-4} b) \le \exp(0.000701\,a)$
-(in particular for $q = 1$), we have $\frac{qD}{G}(I + |Q|\Delta) < 1$.
-Lemma~\ref{lem:criterion} immediately gives Theorem~\ref{thm:sep}(b) and
-Corollary~\ref{cor:rat-target}(b).
+Hence, for every integer $1 \le q \le \exp(0.0014\, b)$ (since
+$b \le 7a + 6 \le (7 + 6/a_0)a$ gives
+$(\log q)/a \le 0.0014(7 + 6/a_0) < 0.00981 < 0.0101$, including $q = 1$), we
+have $\frac{qD}{G}(I + Q\Delta) < 1$. Lemma~\ref{lem:criterion} gives
+Theorem~\ref{thm:sep}(b) and Corollary~\ref{cor:rat-target}(b).
 
 \emph{Asymptotic part.} Fix $\kappa > \kappa_*$ and $0 < \eta < \eta_\infty$.
-Choose $J$ sufficiently large and $\varepsilon > 0$ sufficiently small that
+Choose $J$ large enough and $\varepsilon > 0$ small enough that
 $\Phi_{J,\varepsilon} - 3 - \lambda_I > 7\eta$. For $a$ sufficiently large,
-the Prime Number Theorem gives $\log G_{J,\varepsilon}(a) = (\Phi_{J,\varepsilon} + o(1))a$
-and $\log D = (3 + o(1))a$, while Propositions~\ref{prop:I-bounds} and~\ref{prop:Q-bound}
-give $\log I = (\lambda_I + o(1))a$ and $\log|Q| \le (\lambda_Q + o(1))a$.
-With $\Delta = \exp(-\kappa b) \le \exp(-7\kappa a)$, we have
-$|Q|\Delta / I \le \exp\bigl((\lambda_Q - \lambda_I - 7\kappa + o(1))a\bigr) \to 0$
+every prime $p \mid G_{J,\varepsilon}(a)$ obeys
+$p > a/(J-\varepsilon) > \max(7/\varepsilon, \sqrt{8a+6})$, so~\eqref{eq:p-cutoff}
+holds and hence $G_{J,\varepsilon}(a) \mid Q$ and $G_{J,\varepsilon}(a) \mid DP$.
+The Prime Number Theorem gives $\log G_{J,\varepsilon}(a) = (\Phi_{J,\varepsilon} + o(1))a$
+and $\log D = (3 + o(1))a$, while Propositions~\ref{prop:I-bounds}
+and~\ref{prop:Q-bound} give $\log I = (\lambda_I + o(1))a$ and
+$\log Q \le (\lambda_Q + o(1))a$. With $\Delta = \exp(-\kappa b) \le \exp(-7\kappa a)$,
+we have $Q\Delta / I \le \exp\bigl((\lambda_Q - \lambda_I - 7\kappa + o(1))a\bigr) \to 0$
 since $7\kappa > 7\kappa_* = \lambda_Q - \lambda_I$, and
-$\frac{qD}{G}(I + |Q|\Delta) \le \exp\bigl((7\eta + 3 - \Phi_{J,\varepsilon} + \lambda_I + o(1))a\bigr) \to 0$.
+$\frac{qD}{G}(I + Q\Delta) \le \exp\bigl((7\eta + 3 - \Phi_{J,\varepsilon} + \lambda_I + o(1))a\bigr) \to 0$.
 Lemma~\ref{lem:criterion} completes the proof of Theorem~\ref{thm:sep}(a) and
 Corollary~\ref{cor:rat-target}(a).
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:effective}]
-Suppose $(x,b,c)$ satisfies~\eqref{eq:both-signs} with $b \ge b_0 := 29{,}050{,}000$.
-By Proposition~\ref{prop:large-start}(b), we must have $0 \le x \le 3\lfloor b/7\rfloor$.
-Write $H_b - H_x = m \mp 1/c$ with $m\in\Z$; since $\gcd(mc \mp 1, c) = 1$, we
-have $\den(H_b - H_x) = c$. Applying Proposition~\ref{prop:denom} with $K = 80$
-gives
+Suppose $(x,b,c)$ satisfies~\eqref{eq:both-signs} with $b \ge b_0 := 10{,}000{,}000$.
+By Proposition~\ref{prop:large-start}(b), we must have
+$0 \le x \le 3\lfloor b/7\rfloor$. Write $H_b - H_x = m \mp 1/c$ with $m \in \Z$;
+since $\gcd(mc \mp 1, c) = 1$, we have $\den(H_b - H_x) = c$. Applying
+Proposition~\ref{prop:denom} with $K = 80$ gives
 \[
-  \log c \ge \vartheta(b) - \vartheta(b/80) - 10{,}000.
+  \log c \ge \vartheta(b) - \vartheta(b/80) - 10{,}300.
 \]
-If $b_0 \le b \le 10^{19}$, B\"uthe~\cite[Theorem~2]{Buthe2018} applies to both
-$b$ and $b/80 \ge 363{,}125 \ge 1423$, giving
+If $b_0 \le b \le 10^{19}$, then $b/80 \ge 125{,}000 \ge 1423$, so
+B\"uthe~\cite[Theorem~2]{Buthe2018} ($0 < x - \vartheta(x) \le 1.95\sqrt{x}$)
+gives $\vartheta(b) \ge b - 1.95\sqrt{b}$ and $-\vartheta(b/80) > -b/80$, yielding
 \[
-  \frac{\log c}{b} \ge \frac{79}{80} - \frac{1.95}{\sqrt{b_0}} - \frac{1.95}{80\sqrt{b_0/80}}
-                       - \frac{10{,}000}{b_0} > 0.98675 > 0.982.
+  \frac{\log c}{b} \ge \frac{79}{80} - \frac{1.95}{\sqrt{b_0}}
+                       - \frac{10{,}300}{b_0} > 0.98585 > 0.980.
 \]
-If $b > 10^{19}$, then $b/80 > 1.25\times 10^{17}$, so combining B\"uthe (if
-$b/80\le 10^{19}$) and Dusart~\cite[Theorem~4.2]{Dusart2018} gives
+If $b > 10^{19}$, then $b/80 > 1.25\times 10^{17}$, so combining B\"uthe (when
+$b/80 \le 10^{19}$) with Dusart~\cite[Theorem~4.2]{Dusart2018} gives
 \[
   \frac{\log c}{b} \ge \frac{79}{80} - 4.2\times 10^{-5}\left(1 + \frac{1}{80}\right)
-                       - \frac{10{,}000}{b_0} > 0.9871 > 0.982.
+                       - \frac{10{,}300}{b_0} > 0.98642 > 0.980.
 \]
-Hence $\norm{H_b - H_x} \le 1/c < \exp(-0.982\,b)$, contradicting
+Thus $\norm{H_b - H_x} \le 1/c < \exp(-0.980\,b)$, contradicting
 Theorem~\ref{thm:sep}(b). This proves~\eqref{eq:B0}.
 
-For coprime $u,c\ge 1$ with $H_b - H_x \pm u/c \in \Z$, we still have
-$\den(H_b - H_x) = c$, so for $0\le x\le 3\lfloor b/7\rfloor$ and $b\ge b_0$ we
-obtain $|H_b - H_x - m| = u/c \le u\exp(-0.98675\,b) < \exp(-0.982\,b)$ whenever
-$u \le \exp(0.0047\,b)$, contradicting Theorem~\ref{thm:sep}(b). Asymptotically,
-taking $K$ large in Proposition~\ref{prop:denom} gives $\log c \ge (1 - o(1))b$,
-which contradicts Theorem~\ref{thm:sep}(a) for any $u \le \exp(0.018\,b)$ (as
-$1 - \kappa_* = 0.01872\dots > 0.018$). Combining this with
-Proposition~\ref{prop:large-start}(c) for $x > 3\lfloor b/7\rfloor$ covers all
-$0\le x<b$ when $1\le u\le b^{0.49}$.
+For a quadruple $(x,b,c,u)$ with $\gcd(u,c) = 1$ and
+$H_b - H_x \pm u/c = m \in \Z$, we still have $\den(H_b - H_x) = c$, so for
+$0 \le x \le 3\lfloor b/7\rfloor$ and $b \ge b_0$ we obtain
+$\norm{H_b - H_x} \le |H_b - H_x - m| = u/c \le u\exp(-0.98585\,b) < \exp(-0.980\,b)$
+whenever $u \le \exp(0.0058\,b)$, contradicting Theorem~\ref{thm:sep}(b).
+Asymptotically, choosing $K$ large in Proposition~\ref{prop:denom} yields
+$\log c \ge (1 - 1/K - o(1))b$, contradicting Theorem~\ref{thm:sep}(a) for
+every $u \le \exp(0.020\,b)$ (as $1 - \kappa_* = 0.02006\dots > 0.020$), so $b$
+is bounded. Combining this with Proposition~\ref{prop:large-start}(c) for
+$x > 3\lfloor b/7\rfloor$ (which gives $b \le 200 b^{0.98} + 20 b^{0.49}$)
+bounds $b$ over all $0 \le x < b$ when $1 \le u \le b^{0.49}$. Since each pair
+$(x,b)$ uniquely determines $c = \den(H_b - H_x)$ and bounds $u$, only finitely
+many quadruples $(x,b,c,u)$ exist in each regime.
 \end{proof}
 
 % =============================================================================
-\section{Complete Classification via Rigorous Integer-Interval Certification}
+\section{Complete classification via exact integer-interval verification}
 \label{sec:classification}
 % =============================================================================
 
 To deduce Theorem~\ref{thm:complete} from Theorem~\ref{thm:effective}, we
-certify the entire range $1 \le b \le B := 30{,}000{,}000$ (overlapping~\eqref{eq:B0}
-by $950{,}000$) using solely exact integer and rational arithmetic.
+certify the range $1 \le b \le B := 10{,}000{,}000$ using only exact integer
+and rational arithmetic.
 
 \begin{lemma}[Alternating Euler--Maclaurin bracket]\label{lem:EM}
 For every integer $n \ge 1$, set
@@ -1365,67 +1321,57 @@ For every integer $n \ge 1$, set
   S_{10}(n) := \frac{1}{2n} - \frac{1}{12n^2} + \frac{1}{120n^4}
                - \frac{1}{252n^6} + \frac{1}{240n^8} - \frac{1}{132n^{10}}.
 \]
-Then, with $\gamma$ denoting Euler's constant,
+Let $\gamma$ denote Euler's constant. Then
 \begin{equation}\label{eq:EM-bracket}
   S_{10}(n) < H_n - \gamma - \log n < S_{10}(n) + \frac{691}{32{,}760\, n^{12}}.
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-Recall the digamma representation
-$H_n - \gamma - \log n - \frac{1}{2n} = -\int_0^\infty g(t) e^{-nt}\,dt$,
-where $g(t) = \frac{1}{e^t - 1} - \frac{1}{t} + \frac{1}{2} = \sum_{m=1}^\infty \frac{2t}{t^2 + 4\pi^2 m^2}$
-for $t > 0$. Expanding each summand as a finite alternating geometric series
-with $M = 5$ terms gives
+Since $H_n - \gamma = \psi_{\Gamma}(n) + 1/n$, the asymptotic expansion of the
+digamma function~\cite[eq.~(5.11.2) and \S5.11(ii)]{NIST2010} gives
 \[
-  \frac{2t}{t^2 + 4\pi^2 m^2}
-  = \sum_{k=1}^{5} (-1)^{k-1}\frac{2 t^{2k-1}}{(2\pi m)^{2k}}
-    - \frac{2 t^{11}}{(2\pi m)^{10}(t^2 + 4\pi^2 m^2)}.
+  H_n - \gamma - \log n
+  = \frac{1}{2n} - \sum_{k=1}^{5} \frac{B_{2k}}{2k\, n^{2k}} + R_5(n),
 \]
-Since $0 < \frac{1}{t^2 + 4\pi^2 m^2} < \frac{1}{(2\pi m)^2}$ for every $t > 0$,
-summing over $m\ge 1$ and using $\zeta(2k) = \frac{(-1)^{k-1}(2\pi)^{2k} B_{2k}}{2(2k)!}$
-shows that for every $t > 0$,
-\[
-  \sum_{k=1}^{5} \frac{B_{2k}}{(2k)!}\, t^{2k-1} + \frac{B_{12}}{12!}\, t^{11}
-  < g(t)
-  < \sum_{k=1}^{5} \frac{B_{2k}}{(2k)!}\, t^{2k-1}
-\]
-(noting $B_{12} = -691/2730 < 0$). Multiplying by $-e^{-nt}$ and integrating
-over $t\in(0,\infty)$ via $\int_0^\infty t^{2k-1} e^{-nt}\,dt = (2k-1)!/n^{2k}$
-yields~\eqref{eq:EM-bracket}.
+where $B_{2k}$ denotes the $2k$-th Bernoulli number and, for real $n > 0$, the
+remainder $R_5(n)$ has the same sign as and smaller magnitude than the first
+neglected term $-B_{12}/(12 n^{12}) = 691/(32{,}760\,n^{12}) > 0$ (since
+$B_{12} = -691/2730$). Evaluating $-B_{2k}/(2k)$ for $1 \le k \le 5$ gives
+$S_{10}(n)$ and~\eqref{eq:EM-bracket}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:complete}]
 By Theorem~\ref{thm:effective}, every solution of~\eqref{eq:both-signs} obeys
-$b < 29{,}050{,}000 < B = 30{,}000{,}000$. We partition $1 \le b \le B$ into
-two overlapping ranges.
+$b < B = 10{,}000{,}000$. We verify $1 \le b \le B$ in four steps.
 
 \emph{Step 1: Exact enumeration for $1 \le b \le 500$.}
-Computing $H_b - H_x$ as exact reduced rational numbers for all
-$0\le x < b \le 500$ ($125{,}250$ pairs) yields precisely the six solutions of
-$H_b - H_x + 1/c \in \Z$ and precisely the three nontrivial solutions ($b-x\ge 2$)
-of $H_b - H_x - 1/c \in \Z$ listed in Theorem~\ref{thm:complete}. (For the minus
-sign with $b-x=1$, $1/b - 1/c \in \Z$ holds if and only if $b = c$.)
+Computing $H_b - H_x$ as exact reduced rationals for all
+$0 \le x < b \le 500$ ($125{,}250$ pairs) yields precisely the six solutions of
+$H_b - H_x + 1/c \in \Z$ and the three nontrivial solutions ($b - x \ge 2$) of
+$H_b - H_x - 1/c \in \Z$ listed in Theorem~\ref{thm:complete}. (For the minus
+sign with $b - x = 1$, $1/b - 1/c \in \Z$ holds if and only if $b = c$.)
 
 \emph{Step 2: Large-start exclusion for $490 \le b \le B$.}
 By Proposition~\ref{prop:large-start}(b), no solution of~\eqref{eq:both-signs}
 has $b \ge 77$ and $x > 3\lfloor b/7\rfloor$.
 
-\emph{Step 3: Rigorous $64$-bit integer-interval sieve for $490 \le b \le B$ and
+\emph{Step 3: Exact $64$-bit integer-interval sieve for $490 \le b \le B$ and
 $0 \le x \le 3\lfloor b/7\rfloor$.}
 Suppose $(x,b,c)$ solves~\eqref{eq:both-signs} with $490 \le b \le B$ and
-$0\le x\le 3\lfloor b/7\rfloor$. Every prime $p\in(b/2, b]$ satisfies
+$0 \le x \le 3\lfloor b/7\rfloor$. Every prime $p \in (b/2, b]$ satisfies
 $x < p \le b < 2p$, so $p \mid \den(H_b - H_x) = c$, whence
-$c \ge \prod_{b/2 < p \le b} p$. Direct exact integer computation verifies
-$\prod_{b/2 < p \le b} p \ge 2^{339} > 2^{58}$ for all $490 \le b \le 10{,}000$,
-while for $b > 10{,}000$, B\"uthe~\cite[Theorem~2]{Buthe2018} gives
-$\vartheta(b) - \vartheta(b/2) > 0.5b - 1.95(\sqrt{b}+\sqrt{b/2}) > 4{,}600 > 58\log 2$.
-Thus in all cases $|H_b - H_x - m| = 1/c < 2^{-58}$ for some $m\in\Z$.
+$c \ge \prod_{b/2 < p \le b} p$. Direct integer computation verifies
+$\prod_{b/2 < p \le b} p \ge 2^{339} > 2^{58}$ for all $490 \le b \le 2{,}846$,
+while for $2{,}846 \le b \le B$ (so $1{,}423 \le b/2 < b \le 10^7 < 10^{19}$),
+B\"uthe~\cite[Theorem~2]{Buthe2018} gives
+$\vartheta(b) - \vartheta(b/2) > 0.5b - 1.95\sqrt{b} > 1{,}318 > 58\log 2$.
+Thus in all cases $|H_b - H_x - m| = 1/c < 2^{-58}$ for some $m \in \Z$.
 
-Now set $S := 2^{58}$, define exact integers $a_k := \lfloor S/k\rfloor$ for
-$1\le k\le B$, and form the cumulative sums $A_0 := 0$,
-$A_n := \sum_{k=1}^n a_k$ ($1\le n\le B$). Note $A_B < 18\cdot 2^{58} < 2^{63}$,
-so $A_n$ fits without overflow in an unsigned $64$-bit integer. Because
+Set $S := 2^{58}$, define exact integers $a_k := \lfloor S/k\rfloor$ for
+$1 \le k \le B$, and form the prefix sums $A_0 := 0$,
+$A_n := \sum_{k=1}^n a_k$ ($1 \le n \le B$). Since $A_B < 17\cdot 2^{58} < 2^{63}$,
+the values $A_n$ fit without overflow in unsigned $64$-bit integers. Because
 $a_k/S \le 1/k < (a_k+1)/S$, summing over $x < k \le b$ gives
 \[
   \frac{A_b - A_x}{S} \le H_b - H_x < \frac{A_b - A_x + (b-x)}{S}.
@@ -1435,144 +1381,120 @@ $A_b - A_x$ and $mS$ forces
 \[
   mS - (b-x) \le A_b - A_x \le mS.
 \]
-Setting $r_n := A_n \bmod S \in [0, S)$, it follows that every solution must obey
+Setting $r_n := A_n \bmod S \in [0, S)$, every solution must obey
 \begin{equation}\label{eq:sieve-cond}
   0 \le (r_x - r_b) \bmod S \le b - x \le B.
 \end{equation}
-Sorting the array $(r_0, r_1, \dots, r_B)$ in nondecreasing order and scanning
-all index differences (including wraparound across $S$) with cyclic gap $\le B$
-is guaranteed to find \emph{every} pair $(x,b)$ ($0\le x < b \le B$)
-satisfying~\eqref{eq:sieve-cond}. Executing this exact integer algorithm
-(\texttt{verify\_e288\_singleton\_complete.py}) takes $0.70$\,s and returns
-exactly $13{,}286$ surviving pairs $(x,b)$ with $490\le b\le 30{,}000{,}000$
-and $0\le x\le 3\lfloor b/7\rfloor$; every survivor satisfies $x \ge 166$.
+Sorting $(r_0, r_1, \dots, r_B)$ in nondecreasing order and scanning all
+index pairs (including wraparound modulo $S$) with cyclic gap $\le B$ finds
+every pair $(x,b)$ ($0 \le x < b \le B$) satisfying~\eqref{eq:sieve-cond}.
+This algorithm (\texttt{verify\_e288\_singleton\_complete.py}) runs in under
+half a second and returns exactly $490$ surviving pairs with
+$490 \le b \le 10{,}000{,}000$ and $0 \le x \le 3\lfloor b/7\rfloor$; every
+survivor satisfies $x \ge 434$.
 
-\emph{Step 4: Exact rational elimination of all $13{,}286$ survivors.}
+\emph{Step 4: Exact rational elimination of all $490$ survivors.}
 For each surviving pair $(x,b)$, Euler's constant cancels in
 $H_b - H_x = \log(b/x) + (H_b - \gamma - \log b) - (H_x - \gamma - \log x)$.
-Evaluating $\log(b/x)$ by the certified rational $\operatorname{atanh}$ series
+Evaluating $\log(b/x) = e\log 2 + \log q_0$ via exact dyadic scaling
+$b/x = 2^e q_0$ ($1 \le q_0 \le 2$) and the certified rational
+$\operatorname{atanh}$ series
 \[
-  0 < \log q - 2\sum_{i=0}^{M-1}\frac{y^{2i+1}}{2i+1}
+  0 \le \log q_0 - 2\sum_{i=0}^{M-1}\frac{y^{2i+1}}{2i+1}
     \le \frac{2 y^{2M+1}}{(2M+1)(1-y^2)}
-  \qquad \left(1\le q\le 2,\; y = \frac{q-1}{q+1}\right)
+  \qquad \left(y = \frac{q_0-1}{q_0+1},\; M = 14\right)
 \]
-with $M = 14$ (after exact dyadic scaling $q = 2^e q_0$) and combining with
-Lemma~\ref{lem:EM} yields a certified exact rational interval
-$[\alpha_{x,b}, \beta_{x,b}] \ni H_b - H_x$. Every single one of the $13{,}286$
-intervals satisfies $\lfloor\alpha_{x,b}\rfloor = \lfloor\beta_{x,b}\rfloor$ and
-stays strictly separated from both adjacent integers by at least
-$6.7588\times 10^{-17} \gg 2^{-58}$ (the closest pair in the entire range being
-$(x,b) = (1{,}361{,}698,\, 27{,}350{,}445)$ near $m=3$, reflecting a
-Lim--Steinerberger convergent of $e^3$). Thus no solution of~\eqref{eq:both-signs}
-exists in $490\le b\le 30{,}000{,}000$. Together with Step~1 and
-Theorem~\ref{thm:effective}, this completes the proof of Theorem~\ref{thm:complete}.
+(with $\log 2$ enclosed by the same series at $q_0 = 2$, $y = 1/3$) together
+with Lemma~\ref{lem:EM} yields an exact rational interval
+$[\alpha_{x,b}, \beta_{x,b}] \ni H_b - H_x$. Every one of the $490$
+intervals satisfies $\lfloor\alpha_{x,b}\rfloor = \lfloor\beta_{x,b}\rfloor$
+and remains bounded away from both adjacent integers by at least
+$2.6456\times 10^{-14} \gg 2^{-58}$ (the closest pair is
+$(x,b) = (85{,}947,\, 4{,}692{,}574)$ near $m = 4$, reflecting a
+Lim--Steinerberger convergent of $e^4$). Hence no solution of~\eqref{eq:both-signs}
+exists in $490 \le b \le 10{,}000{,}000$. Together with Step~1 and
+Theorem~\ref{thm:effective}, this proves Theorem~\ref{thm:complete}.
 \end{proof}
 
 % =============================================================================
-\section{Formalization Scope, Reproducibility, and Open Problems}
+\section{Data availability, formalization scope, and open problems}
 \label{sec:remarks}
 % =============================================================================
 
-\subsection*{Reproducibility}
-All finite rational certificates, all $168$ affine vertices across the six
-zones, local block divisibility tests ($b\le 364$), the two-regime analytic
-constants for $b_0 = 29{,}050{,}000$, the exhaustive enumeration for
-$1\le b\le 500$, the prime-product verification for $490\le b\le 10{,}000$,
-the $64$-bit integer sieve and exact rational Euler--Maclaurin certification up
-to $B = 30{,}000{,}000$, and SymPy symbolic checks are reproduced in under five
-seconds by running
+\subsection*{Code availability and reproducibility}
+The companion verification script \texttt{diagnostics/verify\_e288\_singleton\_complete.py}
+and manuscript sources are archived at
+\url{https://github.com/AOZHIER/erdos-288-log-bounds} (release \texttt{v0.5.0},
+concept DOI \texttt{10.5281/zenodo.25368935}; the earlier two-sided Chebyshev
+certification with $b_0 = 29{,}050{,}000$, $\kappa = 0.982$, and sieve range
+$B = 30{,}000{,}000$ is archived as release \texttt{v0.4.0}, Zenodo DOI
+\texttt{10.5281/zenodo.25619559}). Running
 \[
   \texttt{python -B diagnostics/verify\_e288\_singleton\_complete.py --symbolic}
 \]
-from the companion repository
-\url{https://github.com/AOZHIER/erdos-288-log-bounds}
-(Zenodo concept DOI \texttt{10.5281/zenodo.25368935}).
+reproduces all finite rational certificates of the streamlined proof above,
+all $168$ affine vertices, the exact Vandermonde identity~\eqref{eq:Q-vand},
+the two-regime constants for $b_0 = 10{,}000{,}000$ and $\kappa = 0.980$, the
+exact enumeration for $1 \le b \le 500$, the prime-product verification for
+$490 \le b \le 2{,}846$, the $64$-bit integer sieve and exact rational
+elimination of all $490$ survivors up to $B = 10{,}000{,}000$, and SymPy
+symbolic checks in under two seconds (exit code~$0$, status \texttt{PASS\_TIER\_3}).
 
-\subsection*{Lean~4 formalization status}
-The earlier \emph{ineffective} finiteness theorem for~\eqref{eq:singleton} and
-the uniform exponential separation $\norm{H_b - H_x} > \exp(-0.99\,b)$ for
-sufficiently large $b$ have been completely machine-checked without
-\texttt{sorry} in Lean~4.36.0 / Mathlib in the companion packages
-\texttt{erdos288-singleton} and \texttt{singleton-interval}
-(releases \texttt{v0.3.0}, Zenodo DOI \texttt{10.5281/zenodo.25532621}, and
-\texttt{v0.3.1} of \texttt{AOZHIER/erdos-288-log-bounds}):
-\begin{itemize}
-  \item \texttt{Erdos288.SingletonForm.singleton\_finite\_harmonic} and
-        \texttt{Erdos288.SingletonForm.separation\_harmonic}
-        (\texttt{erdos288-singleton/Erdos288/Statement.lean}; $159$ audited
-        declarations, standard Lean axioms only, using Mathlib's Prime Number
-        Theorem and discrete Vandermonde/binomial size bounds);
-  \item \texttt{Erdos288.erdos\_288.variants.i2\_card\_eq\_1}
-        (\texttt{singleton-interval/SingletonInterval.lean}), proving the
-        positive-integer closed-interval singleton variant from Formal
-        Conjectures via an explicit solution-set bijection and verified by
-        \texttt{leanchecker} kernel replay.
-\end{itemize}
-Those Lean packages establish ineffective finiteness for the $+1/c$
-equation~\eqref{eq:singleton} without determining the last solution. The new
-advances of the present paper---namely the sixth prime zone Row~$\mathrm{II}_0$,
-the sharper asymptotic constant $\kappa_* = 0.98127253\dots$, the explicit
-unconditional threshold $b \ge 29{,}050{,}000$ in Theorems~\ref{thm:sep}(b)
-and~\ref{thm:effective}, the exponential rational-target separation
-Corollary~\ref{cor:rat-target}, the minus-sign classification ($-1/c$,
-$b-x\ge 2$), the real-part $\arctan$ integral proof of
-Proposition~\ref{prop:Q-bound}, and the complete classification
-Theorem~\ref{thm:complete} over all $\N$ via the $30{,}000{,}000$ exact
-integer-interval sieve---are proved on paper together with the companion exact
-verification script above and have not yet been formalized end-to-end in Lean.
-
-\subsection*{Originality and priority positioning}
-A targeted search of accessible public sources through December~25, 2026
-(including arXiv, \texttt{erdosproblems.com/288}, GitHub repositories,
-ResearchGate, and the published literature on harmonic denominators and
-Pad\'e-type linear forms) found no prior third-party proof of:
-(i)~uniform exponential separation $\norm{H_b - H_x} > \exp(-\kappa b)$ with
-$\kappa < 1$,
-(ii)~the sixth fractional-part prime zone Row~$\mathrm{II}_0$ and explicit
-unconditional threshold $b < 29{,}050{,}000$, or
-(iii)~the complete unconditional classification over all $\N$ of singleton-tail
-solutions $H_b - H_x \pm 1/c \in \Z$ (Theorem~\ref{thm:complete}).
-The present paper builds directly on the authors' own earlier preprints and
-Lean~4 formalizations (\texttt{v0.2.0-preprint}, \texttt{v0.3.0}, and
-\texttt{v0.3.1} under Zenodo concept DOI \texttt{10.5281/zenodo.25368935}),
-and complements the upper-approximation result of Lim and
-Steinerberger~\cite{LimSteinerberger2025} as well as earlier CRT, finite-search,
-and growing-total notes on Erd\H{o}s--Graham Problem~\#288 documented in
-\texttt{SOURCES.md} of the companion repository. This literature check is a
-good-faith originality audit rather than an exhaustive priority guarantee, and
-the manuscript is currently an unrefereed preprint pending independent peer
-review.
+\subsection*{Lean~4 formalization scope}
+Ineffective finiteness for~\eqref{eq:singleton} and exponential separation
+$\norm{H_b - H_x} > \exp(-0.99\,b)$ for sufficiently large $b$ have been
+formally verified without \texttt{sorry} in Lean~4.36.0 / Mathlib in the
+companion packages \texttt{erdos288-singleton} and \texttt{singleton-interval}
+(releases \texttt{v0.3.0}, DOI \texttt{10.5281/zenodo.25532621}, and
+\texttt{v0.3.1}, DOI \texttt{10.5281/zenodo.25552148}), covering
+\texttt{Erdos288.SingletonForm.singleton\_finite\_harmonic},
+\texttt{separation\_harmonic} ($159$ audited declarations, standard Lean axioms
+only), the positive Vandermonde expansion~\eqref{eq:Q-vand}
+(\texttt{paperQ\_positive\_sum}), and the closed-interval variant
+\texttt{Erdos288.erdos\_288.variants.i2\_card\_eq\_1} verified by
+\texttt{leanchecker}. Those packages do not determine the largest solution.
+The explicit results of the present paper (Row~$\mathrm{II}_0$,
+$\kappa_* = 0.97993744\dots$, $\kappa = 0.980$ for $b \ge 10{,}000{,}000$,
+Corollary~\ref{cor:rat-target}, the minus-sign case, and
+Theorem~\ref{thm:complete}) are proved analytically and verified by the exact
+companion script above; they have not yet been formalized end-to-end in Lean.
 
 \subsection*{Open problems}
 \begin{enumerate}[label=\arabic*.]
-  \item \emph{General Erd\H{o}s--Graham Problem~\#288.} Even the doubleton-tail
-        case $H_b - H_x + \frac{1}{c} + \frac{1}{c+1} \in \Z$ remains open,
-        since $\den(\frac{1}{c}+\frac{1}{c+1}) = c(c+1)$ forces only
-        $c \gg \exp(0.5 b)$, which falls far short of $\exp(0.982\,b)$.
-  \item \emph{Sharpening $\kappa_*$.} Within the single-binomial symmetric
-        family $R(z)$ of Section~\ref{sec:form}, exhaustive optimization over
-        $5\le \beta\le 40$ indicates that $(b,M,g,d) = (7a, 3a, a, a)$ is the
-        unique parameter ratio achieving both $\frac{D}{G}I < 1$ and
-        $\kappa_* < 1$. Determining whether a multi-variable integral or
-        group-action construction in the style of Rhin--Viola~\cite{RhinViola2001}
-        can lower the uniform separation exponent $\kappa_*$ below $1/2$ would
-        immediately settle the doubleton-tail case $h = 2$.
+  \item \emph{Doubleton-tail and general Erd\H{o}s--Graham Problem~\#288.}
+        The equation $H_b - H_x + \frac{1}{c} + \frac{1}{c+1} \in \Z$ remains
+        open, as $\den(\frac{1}{c}+\frac{1}{c+1}) = c(c+1)$ forces only
+        $c \gg \exp(0.5 b)$, which falls short of $\exp(0.980\,b)$.
+  \item \emph{Lowering $\kappa_*$.} Consider the parameterized symmetric family
+        $E(z) = \binom{z-1}{da}\binom{z+b-Ma-1}{g}$ for integers
+        $\beta, M, d \ge 1$ with $d < 2M < \beta$, $b = \beta a$, and
+        $g = b - 2Ma - 1$ (so Section~\ref{sec:form} corresponds to
+        $(\beta, M, d) = (7, 3, 1)$). Numerical optimization over
+        $5 \le \beta \le 40$ indicates that $(\beta, M, d) = (7, 3, 1)$ is the
+        unique ratio achieving both $\frac{D}{G}I < 1$ and $\kappa_* < 1$.
+        Constructing a multivariable integral or group action in the sense of
+        Rhin and Viola~\cite{RhinViola2001} that reduces $\kappa_*$ below $1/2$
+        would settle the doubleton-tail case $h = 2$.
 \end{enumerate}
 
-\subsection*{Acknowledgements and AI-assistance disclosure}
-This work is a joint research effort of Ao Yuan (first author) and Qikai Gao
-(second author). All statistical, probabilistic/density, and anticoncentration
-perspectives in the broader project belong to Qikai Gao; in particular, the
-strategy of establishing a uniform exponential lower bound for $\norm{H_b - H_x}$
-independently of the right interval $I_2$ was inspired by Qikai Gao's
-\emph{SE} anticoncentration framework, and the fractional-part prime-zone
-density integral~\eqref{eq:Phi-inf} was inspired by his \emph{EX-A1/EX-A2}
-denominator-profile density framework. AI-assisted tools were used during
-mathematical exploration, independent red-team auditing, verification script
-implementation, Lean~4 formalization of the companion core lemmas, and
-manuscript preparation; all mathematical claims, proofs, external citations,
-and exact verification outputs were independently audited and checked by the
-authors.
+\subsection*{Acknowledgements and declarations}
+This paper is joint work of Qikai Gao and Ao Yuan, listed alphabetically by
+surname according to mathematical convention. All statistical, density, and
+anticoncentration perspectives in the broader project are due to Qikai Gao; the
+strategy of separating $\norm{H_b - H_x}$ independently of $I_2$ was motivated
+by his \emph{SE} anticoncentration framework, and the prime-zone density
+integral~\eqref{eq:Phi-inf} was motivated by his \emph{EX-A1/EX-A2}
+denominator-profile framework. The authors thank their mathematics instructor
+Jun Liu (China University of Mining and Technology) for guidance and support,
+and their class assistant Fenghe Dong (China University of Mining and
+Technology) for helpful suggestions on manuscript writing and exposition.
+AI systems, specifically GPT~6.3~Astra and Gemini~Neon, were used during
+exploration, independent proof checking, verification-script coding, companion
+Lean~4 formalization, and manuscript editing; the authors independently
+verified all mathematical arguments, citations, and exact computational outputs
+and bear full responsibility for the manuscript. This work is independent
+research and received no external funding. The authors declare no competing
+interests.
 
 \begin{thebibliography}{99}
 
@@ -1580,11 +1502,6 @@ authors.
 D.~W. Boyd,
 \emph{A $p$-adic study of the partial sums of the harmonic series},
 Experiment.\ Math.\ \textbf{3} (1994), no.~4, 287--302.
-
-\bibitem{BKLNW2021}
-S.~Broadbent, H.~Kadiri, A.~Lumley, N.~Ng, and K.~Wilk,
-\emph{Sharper bounds for the Chebyshev function $\theta(x)$},
-Math.\ Comp.\ \textbf{90} (2021), no.~331, 2281--2315.
 
 \bibitem{Buthe2018}
 J.~B\"uthe,
@@ -1619,13 +1536,23 @@ J.\ Reine Angew.\ Math.\ \textbf{407} (1990), 99--125.
 
 \bibitem{Kurschak1918}
 J.~K\"ursch\'ak,
-\emph{\"Uber die harmonische Reihe},
+\emph{A harmonikus sorr\'ol} (\emph{\"Uber die harmonische Reihe}),
 Mat.\ Fiz.\ Lapok \textbf{27} (1918), 299--300.
 
 \bibitem{LimSteinerberger2025}
 J.~Lim and S.~Steinerberger,
 \emph{On differences of two harmonic numbers},
 Mathematika \textbf{71} (2025), no.~2, e70009 (arXiv:2405.11354).
+
+\bibitem{Lucas1878}
+\'E.~Lucas,
+\emph{Th\'eorie des fonctions num\'eriques simplement p\'eriodiques},
+Amer.\ J.\ Math.\ \textbf{1} (1878), no.~2, 184--240; no.~3, 289--321.
+
+\bibitem{NIST2010}
+F.~W.~J. Olver, D.~W. Lozier, R.~F. Boisvert, and C.~W. Clark (eds.),
+\emph{NIST Handbook of Mathematical Functions},
+Cambridge University Press, Cambridge, 2010.
 
 \bibitem{RhinViola2001}
 G.~Rhin and C.~Viola,
