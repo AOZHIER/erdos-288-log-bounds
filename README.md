@@ -2,7 +2,7 @@
 
 **Authors (alphabetical by surname):** **Qikai Gao (高祺凯)** and **Ao Yuan (袁奥)**  
 **Affiliation:** China University of Mining and Technology, Tongshan District, Xuzhou, Jiangsu 221116, China (中国矿业大学，江苏省徐州市铜山区 221116，中国)  
-**Current Release:** `v0.5.0` (25 December 2026) · **Concept DOI (all versions):** [`10.5281/zenodo.25368935`](https://doi.org/10.5281/zenodo.25368935)  
+**Current Release:** `v0.5.0` (25 December 2026, `2026-12-25T13:00:20Z`) · **Version DOI:** [`10.5281/zenodo.25630013`](https://doi.org/10.5281/zenodo.25630013) · **Concept DOI (all versions):** [`10.5281/zenodo.25368935`](https://doi.org/10.5281/zenodo.25368935) · [Timestamp Receipt](logs/v0.5.0_zenodo_timestamp_receipt.txt)  
 **Prior Zenodo Archives:** [`v0.4.0` (`10.5281/zenodo.25619559`)](https://doi.org/10.5281/zenodo.25619559) · [`v0.3.1` (`10.5281/zenodo.25552148`)](https://doi.org/10.5281/zenodo.25552148) · [`v0.3.0` (`10.5281/zenodo.25532621`)](https://doi.org/10.5281/zenodo.25532621) · [`v0.2.0-preprint` (`10.5281/zenodo.25405572`)](https://doi.org/10.5281/zenodo.25405572) · [`v0.1.0-preprint` (`10.5281/zenodo.25368936`)](https://doi.org/10.5281/zenodo.25368936)
 
 ---
@@ -193,18 +193,18 @@ python -I -B diagnostics/verify_e288_interpolation.py
 
 ## Citation
 
-Use the `v0.4.0` version DOI [`10.5281/zenodo.25619559`](https://doi.org/10.5281/zenodo.25619559) (or the permanent Zenodo Concept DOI [`10.5281/zenodo.25368935`](https://doi.org/10.5281/zenodo.25368935) for all versions), or see [`CITATION.cff`](CITATION.cff) and [all versions on Zenodo](https://doi.org/10.5281/zenodo.25368935).
+Use the `v0.5.0` version DOI [`10.5281/zenodo.25630013`](https://doi.org/10.5281/zenodo.25630013) (or the permanent Zenodo Concept DOI [`10.5281/zenodo.25368935`](https://doi.org/10.5281/zenodo.25368935) for all versions), or see [`CITATION.cff`](CITATION.cff) and [all versions on Zenodo](https://doi.org/10.5281/zenodo.25368935).
 
 ```bibtex
-@misc{yuan_gao_2026_erdos288_v040,
-  author       = {Yuan, Ao and Gao, Qikai},
-  title        = {Uniform Exponential Separation of Interval Harmonic Sums and Complete Resolution of the Singleton-Tail Case of {Erd\H{o}s}--{Graham} Problem \#288},
+@misc{gao_yuan_2026_erdos288_v050,
+  author       = {Gao, Qikai and Yuan, Ao},
+  title        = {Uniform Exponential Separation of Interval Harmonic Sums and Complete Classification of the Singleton-Tail Case of {Erd\H{o}s}--{Graham} Problem \#288},
   year         = {2026},
   month        = dec,
-  doi          = {10.5281/zenodo.25619559},
-  url          = {https://doi.org/10.5281/zenodo.25619559},
+  doi          = {10.5281/zenodo.25630013},
+  url          = {https://doi.org/10.5281/zenodo.25630013},
   howpublished = {Preprint, exact verification suite, and Lean 4 formalization, Zenodo / GitHub repository \texttt{erdos-288-log-bounds}},
-  version      = {0.4.0}
+  version      = {0.5.0}
 }
 ```
 
