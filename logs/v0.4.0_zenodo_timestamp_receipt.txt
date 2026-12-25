@@ -1,0 +1,29 @@
+# Zenodo & GitHub Release Timestamp Receipt (v0.4.0)
+
+Repository:          https://github.com/AOZHIER/erdos-288-log-bounds
+Authors:             Ao Yuan (First Author), Qikai Gao (Second Author)
+Release Tag:         v0.4.0
+Annotated Tag SHA:   9995836f5d3ac76bc5a45f57eec8acccdc801e91
+Commit SHA:          4863ce29d9a8c844813ef199733d4cc877f70514
+Tree SHA:            dccf1b8e7ae67f6c26bb76086e8600feb8b6ba0d
+
+GitHub Release URL:  https://github.com/AOZHIER/erdos-288-log-bounds/releases/tag/v0.4.0
+GitHub Published:    2026-12-25T03:29:09Z (2026-12-25 11:29:09 GMT+8)
+
+Zenodo Record URL:   https://zenodo.org/records/25619559
+Zenodo Version DOI:  10.5281/zenodo.25619559 (https://doi.org/10.5281/zenodo.25619559)
+Zenodo Concept DOI:  10.5281/zenodo.25368935 (https://doi.org/10.5281/zenodo.25368935)
+Zenodo datePublished: 2026-12-25
+Zenodo dateCreated:   2026-12-25T03:29:14.125197+00:00
+Zenodo dateModified:  2026-12-25T03:29:14.346349+00:00
+
+Archived Bundle:     AOZHIER/erdos-288-log-bounds-v0.4.0.zip (451.5 kB)
+Archive Root Dir:    AOZHIER-erdos-288-log-bounds-9995836
+Zenodo MD5 Checksum: md5:e558875bedc015bc7835944281a7a0e7
+
+Version Chain under Concept DOI 10.5281/zenodo.25368935:
+- v0.4.0          | 2026-12-25 | 10.5281/zenodo.25619559
+- v0.3.1          | 2026-12-23 | 10.5281/zenodo.25552148
+- v0.3.0          | 2026-12-22 | 10.5281/zenodo.25532621
+- v0.2.0-preprint | 2026-12-19 | 10.5281/zenodo.25405572
+- v0.1.0-preprint | 2026-12-18 | 10.5281/zenodo.25368936

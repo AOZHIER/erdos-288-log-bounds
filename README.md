@@ -1,8 +1,8 @@
 # Harmonic Intervals, Singleton Complete Classification, and Multi-Endpoint Counts (Erdős Problem #288)
 
 **Authors:** **Ao Yuan (袁奥, First Author)** and **Qikai Gao (高祺凯, Second Author)**  
-**Current Release:** `v0.4.0` (25 December 2026) · **Zenodo Concept DOI (all versions):** [`10.5281/zenodo.25368935`](https://doi.org/10.5281/zenodo.25368935)  
-**Prior Zenodo Archives:** [`v0.3.0` (`10.5281/zenodo.25532621`)](https://doi.org/10.5281/zenodo.25532621) · [`v0.2.0-preprint` (`10.5281/zenodo.25405572`)](https://doi.org/10.5281/zenodo.25405572) · [`v0.1.0-preprint` (`10.5281/zenodo.25368936`)](https://doi.org/10.5281/zenodo.25368936)
+**Current Release:** `v0.4.0` (25 December 2026, `2026-12-25T03:29:14Z`) · **Version DOI:** [`10.5281/zenodo.25619559`](https://doi.org/10.5281/zenodo.25619559) · **Concept DOI (all versions):** [`10.5281/zenodo.25368935`](https://doi.org/10.5281/zenodo.25368935)  
+**Prior Zenodo Archives:** [`v0.3.1` (`10.5281/zenodo.25552148`)](https://doi.org/10.5281/zenodo.25552148) · [`v0.3.0` (`10.5281/zenodo.25532621`)](https://doi.org/10.5281/zenodo.25532621) · [`v0.2.0-preprint` (`10.5281/zenodo.25405572`)](https://doi.org/10.5281/zenodo.25405572) · [`v0.1.0-preprint` (`10.5281/zenodo.25368936`)](https://doi.org/10.5281/zenodo.25368936)
 
 ---
 
@@ -161,16 +161,16 @@ python -I -B diagnostics/verify_e288_interpolation.py
 
 ## Citation
 
-Use the permanent Zenodo Concept DOI [`10.5281/zenodo.25368935`](https://doi.org/10.5281/zenodo.25368935) to resolve to the latest archived release (including `v0.4.0`), or see [`CITATION.cff`](CITATION.cff) and [all versions on Zenodo](https://doi.org/10.5281/zenodo.25368935).
+Use the `v0.4.0` version DOI [`10.5281/zenodo.25619559`](https://doi.org/10.5281/zenodo.25619559) (or the permanent Zenodo Concept DOI [`10.5281/zenodo.25368935`](https://doi.org/10.5281/zenodo.25368935) for all versions), or see [`CITATION.cff`](CITATION.cff) and [all versions on Zenodo](https://doi.org/10.5281/zenodo.25368935).
 
 ```bibtex
-@misc{yuan_gao_2026_erdos288,
+@misc{yuan_gao_2026_erdos288_v040,
   author       = {Yuan, Ao and Gao, Qikai},
   title        = {Uniform Exponential Separation of Interval Harmonic Sums and Complete Resolution of the Singleton-Tail Case of {Erd\H{o}s}--{Graham} Problem \#288},
   year         = {2026},
   month        = dec,
-  doi          = {10.5281/zenodo.25368935},
-  url          = {https://doi.org/10.5281/zenodo.25368935},
+  doi          = {10.5281/zenodo.25619559},
+  url          = {https://doi.org/10.5281/zenodo.25619559},
   howpublished = {Preprint, exact verification suite, and Lean 4 formalization, Zenodo / GitHub repository \texttt{erdos-288-log-bounds}},
   version      = {0.4.0}
 }
