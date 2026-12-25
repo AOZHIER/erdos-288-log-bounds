@@ -1,32 +1,48 @@
 cff-version: 1.2.0
-title: "Harmonic Intervals, Singleton Finiteness, and Multi-Endpoint Counts (Erdős Problem #288)"
-message: "If you cite these preprints or Lean 4 formalizations, please use the metadata below."
+title: "Harmonic Intervals, Singleton Finiteness, Complete Classification, and Multi-Endpoint Counts (Erdős Problem #288)"
+message: "If you cite these preprints, journal manuscript, exact verifiers, or Lean 4 formalizations, please use the metadata below."
 type: software
 authors:
   - family-names: Yuan
     given-names: Ao
   - family-names: Gao
     given-names: Qikai
-version: 0.3.1
-date-released: 2026-12-23
+version: 0.4.0
+date-released: 2026-12-25
 repository-code: "https://github.com/AOZHIER/erdos-288-log-bounds"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25368935
+    description: "Concept DOI representing all versions of this repository on Zenodo"
 license: MIT
 keywords:
   - Erdos problem 288
   - Erdos-Graham problem
   - harmonic numbers
   - unit fractions
-  - singleton finiteness
-  - linear forms in harmonic numbers
+  - singleton classification
+  - uniform exponential separation
+  - Pade-type linear forms
+  - generalized Lucas congruences
   - Bombieri-Pila determinant method
   - p-adic multiplicity bound
   - anti-concentration
   - Lean 4
 abstract: >-
   Joint research by Ao Yuan and Qikai Gao on Erdos-Graham Problem 288.
-  Version 0.3.1 adds a Lean proof of the positive-integer closed-interval
-  singleton statement and a bijection with the harmonic-number solution
-  set of version 0.3.0. It includes the declaration-level axiom audit
-  and kernel replay logs. The second interval is a singleton and may
-  overlap the first. The general two-interval case is outside this result.
-  The formalization was prepared with AI assistance.
+  Version 0.4.0 adds a complete journal-submission LaTeX manuscript
+  (manuscript/singleton-complete-classification.tex) and a zero-floating-point
+  exact verifier (diagnostics/verify_e288_singleton_complete.py) that
+  unconditionally classify all singleton-tail solutions over the natural numbers:
+  H_b - H_x + 1/c in Z has exactly six solutions (unique three disjoint:
+  (0,3,6), (1,3,6), (2,6,20)) and H_b - H_x - 1/c in Z (b - x >= 2) has exactly
+  three solutions (unique two disjoint: (0,4,12), (1,4,12)). This is achieved via
+  a newly identified sixth fractional-part prime zone (Row II_0), an explicit
+  unconditional separation bound ||H_b - H_x|| > exp(-0.982 b) for all
+  b >= 29,050,000 (asymptotically kappa_* = 0.9812725...), an explicit effective
+  bound b < 29,050,000, and a rigorous 64-bit integer-interval sorting sieve
+  paired with exact rational Euler-Maclaurin elimination up to b = 30,000,000.
+  Retains the complete Lean 4.36.0 formalization of ineffective +1/c singleton
+  finiteness (v0.3.0/v0.3.1) and all earlier v0.1.0-v0.2.0 preprints and Lean
+  cores. The general two-interval problem (both lengths unbounded) remains open.
+  Prepared with AI assistance.

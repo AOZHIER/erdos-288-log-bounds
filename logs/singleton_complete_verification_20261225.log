@@ -1,0 +1,10 @@
+[1/9] Fixtures, adversarial inputs, and Euler–Maclaurin bracket tests: PASS
+[2/9] 50 direct rational forms, partial fractions, clearing & 3204 mod-p^2 lifts: PASS
+[3/9] All 168 six-zone affine vertices (incl. Row II_0, eps=1/15000, p>=105,000): PASS
+[4/9] Local 6-zone block divisibility (b<=364, all 7 residues hit in every zone): {'I': 362, 'I1_large': 2578, 'II0': 64, 'II': 526, 'III': 345, 'IV': 332} PASS
+[5/9] Pure-Fraction analytic certification (b0=29,050,000, kappa=0.982, margin_R1/a=0.000711, den_R1/b=0.986753): PASS
+[6/9] Exhaustive exact enumeration 1 <= b <= 500: 6 (+1/c) and 3 (-1/c, b-x>=2) solutions: PASS
+[7/9] Exact prime product prod_(b/2<p<=b) p >= 2^339 >> 2^58 for all b >= 490: PASS
+[8/9] Exhaustive 64-bit sieve + exact Fraction elimination (490 <= b <= 30,000,000): 13286 survivors eliminated in 2.35s (sieve 0.54s, cert 1.81s); min ||H_b - H_x|| >= 6.7588e-17 at (1361698, 27350445, 3): PASS
+[9/9] SymPy symbolic identities (partial fractions, Vandermonde, finite diff): PASS
+PASS_TIER_3 (exact finite arithmetic, rational certificates, and b <= 30,000,000 verification)
